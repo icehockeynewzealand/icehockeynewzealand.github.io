@@ -12,8 +12,8 @@ var LAST=['2026-07-24','2026-07-26'],res=(window.HK_GAMES||{games:[]}).games.fil
 function card(g){
   var a=H.by[g.away],h=H.by[g.home],played=g.homeGoals!=null;
   var row=function(c,k,n,o){return '<div class="row">'+(c?H.tile(c):'<span class="tile" style="--c:#39414D"></span>')+'<b>'+esc(c?c.name:g[k+'Label'])+'</b>'+(played?'<span class="n'+(n<o?' lost':'')+'">'+n+'</span>':'')+'</div>';};
-  return '<article class="gm"><div class="meta"><b>'+(a&&h?g.away+' at '+g.home:esc(g.stage))+'</b><span>'+H.date(g.date)+(played?(g.end!=='REG'?' · '+g.end:''):', '+(g.time||'time TBA'))+'</span></div>'+row(a,'away',g.awayGoals,g.homeGoals)+row(h,'home',g.homeGoals,g.awayGoals)+'<p class="venue">'+esc(g.venue||'Rink to be decided')+' · '+esc(g.league)+'</p><div class="acts">'+
-    (a&&h&&!played?H.btn('Roster sheet',H.page('roster','away='+a.slug+'&home='+h.slug)):'')+(played?H.btn('Box score',H.page('game','id='+g.id),'quiet'):'')+'</div></article>';
+  return '<article class="gm"><div class="meta"><b>'+(a&&h?g.home+' v '+g.away:esc(g.stage))+'</b><span>'+H.date(g.date)+(played?(g.end!=='REG'?' · '+g.end:''):', '+(g.time||'time TBA'))+'</span></div>'+row(h,'home',g.homeGoals,g.awayGoals)+row(a,'away',g.awayGoals,g.homeGoals)+'<p class="venue">'+esc(g.venue||'Rink to be decided')+' · '+esc(g.league)+'</p><div class="acts">'+
+    (a&&h&&!played?H.btn('Roster sheet',H.page('roster','home='+h.slug+'&away='+a.slug)):'')+(played?H.btn('Box score',H.page('game','id='+g.id),'quiet'):'')+'</div></article>';
 }
 var first=!H.fixtures.some(function(g){return g.date<now;});
 $('gameday').innerHTML='<div class="sh"><h2>Game day</h2><p>'+(wk.length?(first?'The '+H.season+' season opens on '+H.date(d0)+'.':'The next games start on '+H.date(d0)+'.')+' Every date is on the schedule.':'There are no more games on the '+H.season+' schedule.')+'</p><div class="acts">'+H.btn(H.season+' schedule',H.page('schedule'),'quiet')+'</div></div>'+(wk.length?'<div class="games next">'+wk.map(card).join('')+'</div>':'')+

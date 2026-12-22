@@ -4,9 +4,9 @@ var H=window.HK,T=H.T,esc=H.esc,$=function(i){return document.getElementById(i);
 var c=H.by[document.body.dataset.for];
 document.title=c.name+': broadcast assets';
 var lg=H.leagues[c.lg],rows=(H.S.standings||{})[c.lg]||[],i=rows.findIndex(function(r){return r.team===c.code;}),st=rows[i];
-var field=c.field?'radial-gradient(1200px 700px at 30% 0,#2A1417 0,#0F0E12 62%,#0B0D11 100%)':'radial-gradient(1200px 640px at 26% 0,'+(c.light?c.bar:c.bar)+' 0,'+c.half+' 100%)';
-document.body.style.setProperty('--field',field);document.body.style.setProperty('--fieldbase','linear-gradient(180deg,'+(c.field?'#0B0D11':c.half)+' 0,#0B0D11 1300px)');
-document.body.style.setProperty('--fieldth',c.field?'#15171B':c.half);document.body.style.setProperty('--acc',c.acc);document.body.style.setProperty('--onacc',c.onAcc);
+var field=c.field?'radial-gradient(1200px 700px at 30% 0,#2A1417 0,#0F0E12 62%,#0B0D11 100%)':'radial-gradient(1200px 640px at 26% 0,'+(c.light?c.bar:c.bar)+' 0,'+c.panel+' 100%)';
+document.body.style.setProperty('--field',field);document.body.style.setProperty('--fieldbase','linear-gradient(180deg,'+(c.field?'#0B0D11':c.panel)+' 0,#0B0D11 1300px)');
+document.body.style.setProperty('--fieldth',c.field?'#15171B':c.panel);document.body.style.setProperty('--acc',c.web[0]);document.body.style.setProperty('--onacc',c.web[1]);
 var ORD=['','1st','2nd','3rd','4th','5th','6th'];
 $('mast').innerHTML=H.mast({club:true,plate:c.light?c.tile:'rgba(0,0,0,.28)',marks:'<img src="'+H.crest(c)+'" alt="'+esc(c.name)+' crest">',tab:c.lg+' · '+c.code,title:c.name,
   sub:'<p class="sub">'+(st?ORD[i+1]+' in the '+H.stats+' regular season: '+st.w+'-'+st.otw+'-'+st.otl+'-'+st.l+', '+st.pts+' points':'Development team. Exhibition games only.')+(c.rink?' · '+esc(c.rink):'')+'</p>',right:c.dev?'':H.sampleTag});

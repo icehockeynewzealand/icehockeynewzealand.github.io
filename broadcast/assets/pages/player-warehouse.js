@@ -12,7 +12,7 @@ function statLine(p,code){var r=H.role(p,code);if(!r)return'';
   var g=r.position==='G'?H.line(H.S.goalies,p.slug,code,'regular'):null;if(g)return g.w+'-'+g.l+', '+H.gaa(g)+' GAA, '+H.sv(g);
   if(r.position==='G')return'';
   var s=H.line(H.S.skaters,p.slug,code,'regular');return s?s.gp+' GP, '+s.g+' G, '+s.a+' A, '+(s.g+s.a)+' PTS':'';}
-function pic(p,c,no,big){var u=H.photo(p.slug);return '<span class="'+(big?'big':'pic')+' slr" style="--c:'+(u?'#2B323C':no?c.half:c.tile)+'">'+(u?'<img src="'+u+'" alt="'+(big?'Photo of '+esc(p.name):'')+'" loading="lazy" decoding="async">':no?'#'+no:'<img class="crest" src="'+H.crest(c)+'" alt="">')+'</span>';}
+function pic(p,c,no,big){var u=H.photo(p.slug);return '<span class="'+(big?'big':'pic')+' slr" style="--c:'+(u?'#2B323C':no?c.panel:c.tile)+'">'+(u?'<img src="'+u+'" alt="'+(big?'Photo of '+esc(p.name):'')+'" loading="lazy" decoding="async">':no?'#'+no:'<img class="crest" src="'+H.crest(c)+'" alt="">')+'</span>';}
 function what(r){return r.role==='player'?[r.number?'#'+r.number:'',H.POS[r.position]||'Player'].filter(Boolean).join(' '):T.title(r);}
 function card(p,r,c){var ln=r.role==='player'?statLine(p,c.code):'';
   return '<button class="pc" type="button" data-p="'+esc(p.slug)+'">'+pic(p,c,r.role==='player'?r.number:null)+'<span class="tx"><b>'+esc(p.name)+'</b><span class="m">'+esc(what(r))+(p.age!=null?', age '+p.age:'')+'</span>'+(ln?'<span class="s">'+ln+'</span>':'')+'</span></button>';}
@@ -25,7 +25,7 @@ function draw(){
     l=l.concat(s.staff).filter(function(x){
       return (!q||plain(x.p.name).indexOf(q)>=0||(/^#?\d+$/.test(q)&&x.r.number===q.replace('#','')))&&(!ro||x.r.position===ro||x.r.role===ro)&&(!ph||(x.p.photos.length>0)===(ph==='yes'));});
     if(!l.length)return;l.forEach(function(x){n[x.p.slug]=1;});
-    out+='<div class="club-h slr" style="--bar:'+c.bar+';--half:'+c.half+'">'+H.tile(c)+'<h3><a href="'+H.page(c.slug)+'">'+esc(c.name)+'</a></h3><p>'+all+' players<br>'+(all-miss)+' with a photo</p></div><div class="people">'+l.map(function(x){return card(x.p,x.r,c);}).join('')+'</div>';
+    out+='<div class="club-h slr" style="--bar:'+c.bar+';--half:'+c.panel+'">'+H.tile(c)+'<h3><a href="'+H.page(c.slug)+'">'+esc(c.name)+'</a></h3><p>'+all+' players<br>'+(all-miss)+' with a photo</p></div><div class="people">'+l.map(function(x){return card(x.p,x.r,c);}).join('')+'</div>';
   });
   var k=Object.keys(n).length;$('n').textContent=k+(k===1?' person':' people')+(H.stats!==H.season?'. Figures are from the '+H.stats+' regular season.':'. Regular season figures.');
   $('t').innerHTML=out||'<p class="note">Nobody matches. Change the name or the filters.</p>';

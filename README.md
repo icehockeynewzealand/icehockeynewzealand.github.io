@@ -46,7 +46,7 @@ Old addresses must keep working, so add the new name and keep the old one.
 | `/broadcast/games/` | Every 2026 game |
 | `/broadcast/ops/` | Checks, graphic links, data files |
 | `/broadcast/game/?id=2026-nzihl-47` | One box score |
-| `/broadcast/roster/?away=thunder&home=stampede` | A roster sheet for a game |
+| `/broadcast/roster/?home=stampede&away=thunder` | A roster sheet for a game |
 
 ## Graphics
 
