@@ -3,7 +3,11 @@
 'use strict';
 var H=window.HK,T=H.T,esc=H.esc,$=function(i){return document.getElementById(i);},Q=H.qs;
 var start=document.body.dataset.for||'',plain=function(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();};
-$('mast').innerHTML=H.mast({two:true,marks:H.marks,tab:H.season+' season',title:'Player Warehouse',sub:'<p class="sub">'+H.people.length+' people, '+H.people.filter(function(p){return p.photos.length;}).length+' with a photo.</p>',right:H.sampleTag});
+var players=function(c){return H.team(c.code).filter(function(p){return H.role(p,c.code);});},some=function(l){return l.filter(function(p){return p.photos.length;}).length;},bar=function(c,inner){return '<div class="club-h slr" style="--bar:'+c.bar+';--half:'+c.panel+'">'+H.tile(c)+inner+'</div>';};
+/* the header is the club's when one club is chosen */
+function head(c){var l=c?players(c):0;
+  $('mast').innerHTML=c?H.mast({club:c,tab:'Player Warehouse',title:c.name,sub:'<p class="sub">'+(l.length?l.length+' players, '+some(l)+' with a photo':'There is no roster for this club yet')+'</p>',right:H.sampleTag,kit:'<div class="acts">'+H.btn('Club page',H.page(c.slug),'')+(l.length?H.btn('Roster on screen',H.page(c.slug+'/roster'),'quiet'):'')+H.btn('All clubs',H.pw(''),'quiet')+'</div>'}):
+    H.mast({two:true,marks:H.marks,tab:H.season+' season',title:'Player Warehouse',sub:'<p class="sub">'+H.people.length+' people, '+some(H.people)+' with a photo.</p>',right:H.sampleTag});}
 $('foot').innerHTML='<span>'+esc((window.HK_PLAYERS||{}).basis||'')+'</span><span>Figures through '+H.date(H.S.through,true)+'</span>';
 
 /* players */
@@ -16,18 +20,24 @@ function pic(p,c,no,big){var h=p.images&&p.images.headshot,u=h?H.pwRoot+h.file:H
 function what(r){return r.role==='player'?[r.number?'#'+r.number:'',H.POS[r.position]||'Player'].filter(Boolean).join(' '):T.title(r);}
 function card(p,r,c){var ln=r.role==='player'?statLine(p,c.code):'';
   return '<button class="pc" type="button" data-p="'+esc(p.slug)+'">'+pic(p,c,r.role==='player'?r.number:null)+'<span class="tx"><b>'+esc(p.name)+'</b><span class="m">'+esc(what(r))+(p.age!=null?', age '+p.age:'')+'</span>'+(ln?'<span class="s">'+ln+'</span>':'')+'</span></button>';}
-var f=$('f');
+var f=$('f'),shown;
 function draw(){
   var q=plain(f.q.value.trim()),t=f.team.value,ro=f.role.value,ph=f.photo.value,lg=H.leagues[t.toUpperCase()],one=lg?null:H.by[t],n={},out='';
+  if(shown!==(one||null)){shown=one||null;head(shown);}
   H.clubs.filter(function(c){return !t||(lg?c.lg===lg.code:c===one);}).forEach(function(c){
     var s=T.squad(c.code),l=s.goalies.concat(s.skaters),miss=0,all=l.length;l.forEach(function(x){if(!x.p.photos.length)miss++;});
     l.sort(function(a,b){return T.num(a.r)-T.num(b.r)||a.p.last.localeCompare(b.p.last);});
     l=l.concat(s.staff).filter(function(x){
       return (!q||plain(x.p.name).indexOf(q)>=0||(/^#?\d+$/.test(q)&&x.r.number===q.replace('#','')))&&(!ro||x.r.position===ro||x.r.role===ro)&&(!ph||(x.p.photos.length>0)===(ph==='yes'));});
     if(!l.length)return;l.forEach(function(x){n[x.p.slug]=1;});
-    out+='<div class="club-h slr" style="--bar:'+c.bar+';--half:'+c.panel+'">'+H.tile(c)+'<h3><a href="'+H.page(c.slug)+'">'+esc(c.name)+'</a></h3><p>'+all+' players<br>'+(all-miss)+' with a photo</p></div><div class="people">'+l.map(function(x){return card(x.p,x.r,c);}).join('')+'</div>';
+    out+=(one?'':bar(c,'<h3><a href="'+H.pw(c.slug)+'">'+esc(c.name)+'</a></h3><p>'+all+' players<br>'+(all-miss)+' with a photo</p>'))+'<div class="people">'+l.map(function(x){return card(x.p,x.r,c);}).join('')+'</div>';
   });
-  var k=Object.keys(n).length;$('n').textContent=k+(k===1?' person':' people')+(H.stats!==H.season?'. Figures are from the '+H.stats+' regular season.':'. Regular season figures.');
+  /* nothing chosen: the list of clubs, not all of the people */
+  if(!t&&!q&&!ro&&!ph){
+    $('n').textContent='Choose a club, or type a name or number to look in all of them.';
+    $('t').innerHTML=Object.keys(H.leagues).map(function(k){return '<h2 class="sub3">'+k+'</h2><div class="idx">'+H.clubs.filter(function(c){return c.lg===k&&players(c).length;}).map(function(c){var l=players(c);return '<a href="'+H.pw(c.slug)+'">'+bar(c,'<h3>'+esc(c.name)+'</h3><p>'+l.length+' players<br>'+some(l)+' with a photo</p>')+'</a>';}).join('')+'</div>';}).join('');
+    T.setUrl(H.pw(''),{});return;}
+  var k=Object.keys(n).length;$('n').textContent=k+(k===1?' person':' people')+'. Figures: '+H.stats+' regular season. '+T.ageKey;
   $('t').innerHTML=out||'<p class="note">Nobody matches. Change the name or the filters.</p>';
   T.setUrl(H.pw(t),{q:f.q.value.trim(),role:ro,photo:ph});
 }

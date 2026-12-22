@@ -12,7 +12,8 @@
    "stage": "Regular season",
    "away": "ADM",
    "home": "SCS",
-   "venue": "Queenstown Ice Arena"
+   "venue": "Queenstown Ice Arena",
+   "sheet": "stampede-v-admirals-1"
   },
   {
    "id": "2027-nzihl-01",
@@ -24,7 +25,8 @@
    "stage": "Regular season",
    "away": "DUN",
    "home": "BSW",
-   "venue": "Paradice Botany"
+   "venue": "Paradice Botany",
+   "sheet": "swarm-v-thunder-1"
   },
   {
    "id": "2027-nzihl-04",
@@ -36,7 +38,8 @@
    "stage": "Regular season",
    "away": "ADM",
    "home": "SCS",
-   "venue": "Queenstown Ice Arena"
+   "venue": "Queenstown Ice Arena",
+   "sheet": "stampede-v-admirals-2"
   },
   {
    "id": "2027-nzihl-02",
@@ -48,7 +51,8 @@
    "stage": "Regular season",
    "away": "DUN",
    "home": "BSW",
-   "venue": "Paradice Botany"
+   "venue": "Paradice Botany",
+   "sheet": "swarm-v-thunder-2"
   },
   {
    "id": "2027-nzihl-07",
@@ -60,7 +64,8 @@
    "stage": "Regular season",
    "away": "BSW",
    "home": "DUN",
-   "venue": "Dunedin Ice Stadium"
+   "venue": "Dunedin Ice Stadium",
+   "sheet": "thunder-v-swarm-1"
   },
   {
    "id": "2027-nzihl-05",
@@ -72,7 +77,8 @@
    "stage": "Regular season",
    "away": "CRD",
    "home": "ADM",
-   "venue": "Paradice Avondale"
+   "venue": "Paradice Avondale",
+   "sheet": "admirals-v-red-devils-1"
   },
   {
    "id": "2027-nzihl-08",
@@ -84,7 +90,8 @@
    "stage": "Regular season",
    "away": "BSW",
    "home": "DUN",
-   "venue": "Dunedin Ice Stadium"
+   "venue": "Dunedin Ice Stadium",
+   "sheet": "thunder-v-swarm-2"
   },
   {
    "id": "2027-nzihl-06",
@@ -96,7 +103,8 @@
    "stage": "Regular season",
    "away": "CRD",
    "home": "ADM",
-   "venue": "Paradice Avondale"
+   "venue": "Paradice Avondale",
+   "sheet": "admirals-v-red-devils-2"
   },
   {
    "id": "2027-nzihl-09",
@@ -108,7 +116,8 @@
    "stage": "Regular season",
    "away": "SCS",
    "home": "CRD",
-   "venue": "Alpine Ice Centre"
+   "venue": "Alpine Ice Centre",
+   "sheet": "red-devils-v-stampede-1"
   },
   {
    "id": "2027-nzihl-10",
@@ -120,7 +129,8 @@
    "stage": "Regular season",
    "away": "SCS",
    "home": "CRD",
-   "venue": "Alpine Ice Centre"
+   "venue": "Alpine Ice Centre",
+   "sheet": "red-devils-v-stampede-2"
   },
   {
    "id": "2027-nzihl-13",
@@ -132,7 +142,8 @@
    "stage": "Regular season",
    "away": "DUN",
    "home": "SCS",
-   "venue": "Queenstown Ice Arena"
+   "venue": "Queenstown Ice Arena",
+   "sheet": "stampede-v-thunder-1"
   },
   {
    "id": "2027-nzihl-11",
@@ -144,7 +155,8 @@
    "stage": "Regular season",
    "away": "BSW",
    "home": "ADM",
-   "venue": "Paradice Avondale"
+   "venue": "Paradice Avondale",
+   "sheet": "admirals-v-swarm-1"
   },
   {
    "id": "2027-nzihl-14",
@@ -156,7 +168,8 @@
    "stage": "Regular season",
    "away": "DUN",
    "home": "SCS",
-   "venue": "Queenstown Ice Arena"
+   "venue": "Queenstown Ice Arena",
+   "sheet": "stampede-v-thunder-2"
   },
   {
    "id": "2027-nzihl-12",
@@ -168,7 +181,8 @@
    "stage": "Regular season",
    "away": "BSW",
    "home": "ADM",
-   "venue": "Paradice Avondale"
+   "venue": "Paradice Avondale",
+   "sheet": "admirals-v-swarm-2"
   },
   {
    "id": "2027-nzihl-17",
@@ -180,7 +194,8 @@
    "stage": "Regular season",
    "away": "CRD",
    "home": "DUN",
-   "venue": "Dunedin Ice Stadium"
+   "venue": "Dunedin Ice Stadium",
+   "sheet": "thunder-v-red-devils-1"
   },
   {
    "id": "2027-nzihl-15",
@@ -192,7 +207,8 @@
    "stage": "Regular season",
    "away": "SCS",
    "home": "BSW",
-   "venue": "Paradice Botany"
+   "venue": "Paradice Botany",
+   "sheet": "swarm-v-stampede-1"
   },
   {
    "id": "2027-nzihl-18",
@@ -204,7 +220,8 @@
    "stage": "Regular season",
    "away": "CRD",
    "home": "DUN",
-   "venue": "Dunedin Ice Stadium"
+   "venue": "Dunedin Ice Stadium",
+   "sheet": "thunder-v-red-devils-2"
   },
   {
    "id": "2027-nzihl-16",
@@ -216,7 +233,8 @@
    "stage": "Regular season",
    "away": "SCS",
    "home": "BSW",
-   "venue": "Paradice Botany"
+   "venue": "Paradice Botany",
+   "sheet": "swarm-v-stampede-2"
   },
   {
    "id": "2027-nzihl-19",
@@ -228,7 +246,8 @@
    "stage": "Regular season",
    "away": "DUN",
    "home": "ADM",
-   "venue": "Paradice Avondale"
+   "venue": "Paradice Avondale",
+   "sheet": "admirals-v-thunder-1"
   },
   {
    "id": "2027-nzihl-21",
@@ -240,7 +259,8 @@
    "stage": "Regular season",
    "away": "BSW",
    "home": "CRD",
-   "venue": "Alpine Ice Centre"
+   "venue": "Alpine Ice Centre",
+   "sheet": "red-devils-v-swarm-1"
   },
   {
    "id": "2027-nzihl-20",
@@ -252,7 +272,8 @@
    "stage": "Regular season",
    "away": "DUN",
    "home": "ADM",
-   "venue": "Paradice Avondale"
+   "venue": "Paradice Avondale",
+   "sheet": "admirals-v-thunder-2"
   },
   {
    "id": "2027-nzihl-22",
@@ -264,7 +285,8 @@
    "stage": "Regular season",
    "away": "BSW",
    "home": "CRD",
-   "venue": "Alpine Ice Centre"
+   "venue": "Alpine Ice Centre",
+   "sheet": "red-devils-v-swarm-2"
   },
   {
    "id": "2027-nzihl-23",
@@ -276,7 +298,8 @@
    "stage": "Regular season",
    "away": "CRD",
    "home": "SCS",
-   "venue": "Queenstown Ice Arena"
+   "venue": "Queenstown Ice Arena",
+   "sheet": "stampede-v-red-devils-1"
   },
   {
    "id": "2027-nzihl-24",
@@ -288,7 +311,8 @@
    "stage": "Regular season",
    "away": "CRD",
    "home": "SCS",
-   "venue": "Queenstown Ice Arena"
+   "venue": "Queenstown Ice Arena",
+   "sheet": "stampede-v-red-devils-2"
   },
   {
    "id": "2027-nzihl-25",
@@ -300,7 +324,8 @@
    "stage": "Regular season",
    "away": "ADM",
    "home": "BSW",
-   "venue": "Spark Arena"
+   "venue": "Spark Arena",
+   "sheet": "swarm-v-admirals-1"
   },
   {
    "id": "2027-nzihl-27",
@@ -312,7 +337,8 @@
    "stage": "Regular season",
    "away": "SCS",
    "home": "DUN",
-   "venue": "Dunedin Ice Stadium"
+   "venue": "Dunedin Ice Stadium",
+   "sheet": "thunder-v-stampede-1"
   },
   {
    "id": "2027-nzihl-26",
@@ -324,7 +350,8 @@
    "stage": "Regular season",
    "away": "ADM",
    "home": "BSW",
-   "venue": "Paradice Botany"
+   "venue": "Paradice Botany",
+   "sheet": "swarm-v-admirals-2"
   },
   {
    "id": "2027-nzihl-28",
@@ -336,7 +363,8 @@
    "stage": "Regular season",
    "away": "SCS",
    "home": "DUN",
-   "venue": "Forsyth Barr Stadium"
+   "venue": "Forsyth Barr Stadium",
+   "sheet": "thunder-v-stampede-2"
   },
   {
    "id": "2027-nzihl-29",
@@ -348,7 +376,8 @@
    "stage": "Regular season",
    "away": "SCS",
    "home": "ADM",
-   "venue": "Paradice Avondale"
+   "venue": "Paradice Avondale",
+   "sheet": "admirals-v-stampede-1"
   },
   {
    "id": "2027-nzihl-31",
@@ -360,7 +389,8 @@
    "stage": "Regular season",
    "away": "DUN",
    "home": "CRD",
-   "venue": "Alpine Ice Centre"
+   "venue": "Alpine Ice Centre",
+   "sheet": "red-devils-v-thunder-1"
   },
   {
    "id": "2027-nzihl-30",
@@ -372,7 +402,8 @@
    "stage": "Regular season",
    "away": "SCS",
    "home": "ADM",
-   "venue": "Paradice Avondale"
+   "venue": "Paradice Avondale",
+   "sheet": "admirals-v-stampede-2"
   },
   {
    "id": "2027-nzihl-32",
@@ -384,7 +415,8 @@
    "stage": "Regular season",
    "away": "DUN",
    "home": "CRD",
-   "venue": "Alpine Ice Centre"
+   "venue": "Alpine Ice Centre",
+   "sheet": "red-devils-v-thunder-2"
   },
   {
    "id": "2027-nzihl-35",
@@ -396,7 +428,8 @@
    "stage": "Regular season",
    "away": "ADM",
    "home": "DUN",
-   "venue": "Dunedin Ice Stadium"
+   "venue": "Dunedin Ice Stadium",
+   "sheet": "thunder-v-admirals-1"
   },
   {
    "id": "2027-nzihl-33",
@@ -408,7 +441,8 @@
    "stage": "Regular season",
    "away": "CRD",
    "home": "BSW",
-   "venue": "Paradice Botany"
+   "venue": "Paradice Botany",
+   "sheet": "swarm-v-red-devils-1"
   },
   {
    "id": "2027-nzihl-36",
@@ -420,7 +454,8 @@
    "stage": "Regular season",
    "away": "ADM",
    "home": "DUN",
-   "venue": "Dunedin Ice Stadium"
+   "venue": "Dunedin Ice Stadium",
+   "sheet": "thunder-v-admirals-2"
   },
   {
    "id": "2027-nzihl-34",
@@ -432,7 +467,8 @@
    "stage": "Regular season",
    "away": "CRD",
    "home": "BSW",
-   "venue": "Paradice Botany"
+   "venue": "Paradice Botany",
+   "sheet": "swarm-v-red-devils-2"
   },
   {
    "id": "2027-nzihl-39",
@@ -444,7 +480,8 @@
    "stage": "Regular season",
    "away": "BSW",
    "home": "SCS",
-   "venue": "Queenstown Ice Arena"
+   "venue": "Queenstown Ice Arena",
+   "sheet": "stampede-v-swarm-1"
   },
   {
    "id": "2027-nzihl-37",
@@ -456,7 +493,8 @@
    "stage": "Regular season",
    "away": "ADM",
    "home": "CRD",
-   "venue": "Alpine Ice Centre"
+   "venue": "Alpine Ice Centre",
+   "sheet": "red-devils-v-admirals-1"
   },
   {
    "id": "2027-nzihl-40",
@@ -468,7 +506,8 @@
    "stage": "Regular season",
    "away": "BSW",
    "home": "SCS",
-   "venue": "Queenstown Ice Arena"
+   "venue": "Queenstown Ice Arena",
+   "sheet": "stampede-v-swarm-2"
   },
   {
    "id": "2027-nzihl-38",
@@ -480,7 +519,8 @@
    "stage": "Regular season",
    "away": "ADM",
    "home": "CRD",
-   "venue": "Alpine Ice Centre"
+   "venue": "Alpine Ice Centre",
+   "sheet": "red-devils-v-admirals-2"
   },
   {
    "id": "2027-nzwihl-01",
@@ -492,7 +532,8 @@
    "stage": "Regular season",
    "away": "INF",
    "home": "AST",
-   "venue": "Paradice Botany"
+   "venue": "Paradice Botany",
+   "sheet": "steel-v-inferno-1"
   },
   {
    "id": "2027-nzwihl-03",
@@ -504,7 +545,8 @@
    "stage": "Regular season",
    "away": "WLD",
    "home": "DTW",
-   "venue": "Dunedin Ice Stadium"
+   "venue": "Dunedin Ice Stadium",
+   "sheet": "thunder-women-v-wild-1"
   },
   {
    "id": "2027-nzwihl-02",
@@ -516,7 +558,8 @@
    "stage": "Regular season",
    "away": "INF",
    "home": "AST",
-   "venue": "Paradice Botany"
+   "venue": "Paradice Botany",
+   "sheet": "steel-v-inferno-2"
   },
   {
    "id": "2027-nzwihl-04",
@@ -528,7 +571,8 @@
    "stage": "Regular season",
    "away": "WLD",
    "home": "DTW",
-   "venue": "Dunedin Ice Stadium"
+   "venue": "Dunedin Ice Stadium",
+   "sheet": "thunder-women-v-wild-2"
   },
   {
    "id": "2027-nzihl-41",
@@ -596,7 +640,8 @@
    "stage": "Regular season",
    "away": "AST",
    "home": "WLD",
-   "venue": "Queenstown Ice Arena"
+   "venue": "Queenstown Ice Arena",
+   "sheet": "wild-v-steel-1"
   },
   {
    "id": "2027-nzwihl-05",
@@ -608,7 +653,8 @@
    "stage": "Regular season",
    "away": "DTW",
    "home": "INF",
-   "venue": "Alpine Ice Centre"
+   "venue": "Alpine Ice Centre",
+   "sheet": "inferno-v-thunder-women-1"
   },
   {
    "id": "2027-nzwihl-08",
@@ -620,7 +666,8 @@
    "stage": "Regular season",
    "away": "AST",
    "home": "WLD",
-   "venue": "Queenstown Ice Arena"
+   "venue": "Queenstown Ice Arena",
+   "sheet": "wild-v-steel-2"
   },
   {
    "id": "2027-nzwihl-06",
@@ -632,7 +679,8 @@
    "stage": "Regular season",
    "away": "DTW",
    "home": "INF",
-   "venue": "Alpine Ice Centre"
+   "venue": "Alpine Ice Centre",
+   "sheet": "inferno-v-thunder-women-2"
   },
   {
    "id": "2027-nzihl-45",
@@ -686,7 +734,8 @@
    "stage": "Regular season",
    "away": "DTW",
    "home": "AST",
-   "venue": "Paradice Avondale"
+   "venue": "Paradice Avondale",
+   "sheet": "steel-v-thunder-women-1"
   },
   {
    "id": "2027-nzwihl-11",
@@ -698,7 +747,8 @@
    "stage": "Regular season",
    "away": "WLD",
    "home": "INF",
-   "venue": "Alpine Ice Centre"
+   "venue": "Alpine Ice Centre",
+   "sheet": "inferno-v-wild-1"
   },
   {
    "id": "2027-nzwihl-10",
@@ -710,7 +760,8 @@
    "stage": "Regular season",
    "away": "DTW",
    "home": "AST",
-   "venue": "Paradice Avondale"
+   "venue": "Paradice Avondale",
+   "sheet": "steel-v-thunder-women-2"
   },
   {
    "id": "2027-nzwihl-12",
@@ -722,7 +773,8 @@
    "stage": "Regular season",
    "away": "WLD",
    "home": "INF",
-   "venue": "Alpine Ice Centre"
+   "venue": "Alpine Ice Centre",
+   "sheet": "inferno-v-wild-2"
   },
   {
    "id": "2027-nzwihl-15",
@@ -734,7 +786,8 @@
    "stage": "Regular season",
    "away": "INF",
    "home": "WLD",
-   "venue": "Queenstown Ice Arena"
+   "venue": "Queenstown Ice Arena",
+   "sheet": "wild-v-inferno-1"
   },
   {
    "id": "2027-nzwihl-13",
@@ -746,7 +799,8 @@
    "stage": "Regular season",
    "away": "AST",
    "home": "DTW",
-   "venue": "Dunedin Ice Stadium"
+   "venue": "Dunedin Ice Stadium",
+   "sheet": "thunder-women-v-steel-1"
   },
   {
    "id": "2027-nzwihl-16",
@@ -758,7 +812,8 @@
    "stage": "Regular season",
    "away": "INF",
    "home": "WLD",
-   "venue": "Queenstown Ice Arena"
+   "venue": "Queenstown Ice Arena",
+   "sheet": "wild-v-inferno-2"
   },
   {
    "id": "2027-nzwihl-14",
@@ -770,7 +825,8 @@
    "stage": "Regular season",
    "away": "AST",
    "home": "DTW",
-   "venue": "Dunedin Ice Stadium"
+   "venue": "Dunedin Ice Stadium",
+   "sheet": "thunder-women-v-steel-2"
   },
   {
    "id": "2027-nzwihl-17",
@@ -782,7 +838,8 @@
    "stage": "Regular season",
    "away": "WLD",
    "home": "AST",
-   "venue": "Paradice Avondale"
+   "venue": "Paradice Avondale",
+   "sheet": "steel-v-wild-1"
   },
   {
    "id": "2027-nzwihl-19",
@@ -794,7 +851,8 @@
    "stage": "Regular season",
    "away": "INF",
    "home": "DTW",
-   "venue": "Dunedin Ice Stadium"
+   "venue": "Dunedin Ice Stadium",
+   "sheet": "thunder-women-v-inferno-1"
   },
   {
    "id": "2027-nzwihl-18",
@@ -806,7 +864,8 @@
    "stage": "Regular season",
    "away": "WLD",
    "home": "AST",
-   "venue": "Paradice Botany"
+   "venue": "Paradice Botany",
+   "sheet": "steel-v-wild-2"
   },
   {
    "id": "2027-nzwihl-20",
@@ -818,7 +877,8 @@
    "stage": "Regular season",
    "away": "INF",
    "home": "DTW",
-   "venue": "Dunedin Ice Stadium"
+   "venue": "Dunedin Ice Stadium",
+   "sheet": "thunder-women-v-inferno-2"
   },
   {
    "id": "2027-nzwihl-23",
@@ -830,7 +890,8 @@
    "stage": "Regular season",
    "away": "DTW",
    "home": "WLD",
-   "venue": "Queenstown Ice Arena"
+   "venue": "Queenstown Ice Arena",
+   "sheet": "wild-v-thunder-women-1"
   },
   {
    "id": "2027-nzwihl-21",
@@ -842,7 +903,8 @@
    "stage": "Regular season",
    "away": "AST",
    "home": "INF",
-   "venue": "Alpine Ice Centre"
+   "venue": "Alpine Ice Centre",
+   "sheet": "inferno-v-steel-1"
   },
   {
    "id": "2027-nzwihl-24",
@@ -854,7 +916,8 @@
    "stage": "Regular season",
    "away": "DTW",
    "home": "WLD",
-   "venue": "Queenstown Ice Arena"
+   "venue": "Queenstown Ice Arena",
+   "sheet": "wild-v-thunder-women-2"
   },
   {
    "id": "2027-nzwihl-22",
@@ -866,7 +929,8 @@
    "stage": "Regular season",
    "away": "AST",
    "home": "INF",
-   "venue": "Alpine Ice Centre"
+   "venue": "Alpine Ice Centre",
+   "sheet": "inferno-v-steel-2"
   },
   {
    "id": "2027-nzwihl-25",
@@ -875,7 +939,7 @@
    "date": "2027-10-08",
    "time": null,
    "part": "playoffs",
-   "stage": "Semifinal",
+   "stage": "Semifinal 1",
    "away": null,
    "home": null,
    "awayLabel": "4th place",
@@ -889,7 +953,7 @@
    "date": "2027-10-08",
    "time": null,
    "part": "playoffs",
-   "stage": "Semifinal",
+   "stage": "Semifinal 2",
    "away": null,
    "home": null,
    "awayLabel": "3rd place",
@@ -906,8 +970,8 @@
    "stage": "Bronze medal",
    "away": null,
    "home": null,
-   "awayLabel": "Loser of game 26",
-   "homeLabel": "Loser of game 25",
+   "awayLabel": "Loser of semifinal 2",
+   "homeLabel": "Loser of semifinal 1",
    "venue": "Queenstown Ice Arena"
   },
   {
@@ -920,8 +984,8 @@
    "stage": "Grand Final",
    "away": null,
    "home": null,
-   "awayLabel": "Winner of game 26",
-   "homeLabel": "Winner of game 25",
+   "awayLabel": "Winner of semifinal 2",
+   "homeLabel": "Winner of semifinal 1",
    "venue": "Queenstown Ice Arena"
   }
  ]

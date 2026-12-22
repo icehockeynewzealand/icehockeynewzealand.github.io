@@ -4,7 +4,7 @@ Ice Hockey New Zealand's public site. Static files, with no build step. GitHub P
 
 | Address | What it is |
 |---|---|
-| `/` | A placeholder home page |
+| `/` | The front page, with a link to each part |
 | `/broadcast/` | The broadcast assets portal for the NZIHL and NZWIHL |
 | `/pw27/` | The 2027 Player Warehouse |
 
@@ -32,7 +32,7 @@ Each club also has a roster sheet to print, such as `/broadcast/red-devils/roste
 Old addresses must keep working, so add the new name and keep the old one.
 
 1. In `broadcast/assets/site.js`, change the club's name, colours and `slug`. Put the old slug in `was`, for example `slug:'new-name',was:['wild']`.
-2. Copy the club's folders in `broadcast/` and `pw27/` to the new name. Do the same in `broadcast/graphics/team-leaders/` if the club has one, and for each of its game rosters in `broadcast/rosters/`. Change the `<title>` in each copy.
+2. Copy the club's folders in `broadcast/` and `pw27/` to the new name. Do the same in `broadcast/graphics/team-leaders/` if the club has one, and for each of its game rosters in `broadcast/rosters/`. Change the `<title>` and the sharing text in each copy.
 3. Put the new crest in `broadcast/assets/crests/` and `broadcast/assets/crests/full/`, and the new crest loops in `broadcast/packs/crest-loops/`, with the new name.
 4. Leave every old folder and file where it is.
 
@@ -40,14 +40,16 @@ Old addresses must keep working, so add the new name and keep the old one.
 
 | Address | What it is |
 |---|---|
-| `/broadcast/nzihl/`, `/broadcast/nzwihl/` | One league: standings, playoffs, graphics, leaders, schedule, games |
+| `/broadcast/nzihl/`, `/broadcast/nzwihl/` | One league: its graphics, next games, clubs and 2026 playoffs |
 | `/broadcast/style-guide/` | The 2027 Broadcast Style Guide. This is the approved standard for every graphic |
 | `/broadcast/schedule/` | The 2027 schedule |
 | `/broadcast/games/` | Every 2026 game |
+| `/broadcast/stats/` | Every player with a stat line, to sort. Add `?club=red-devils`, `?show=goalies` or `?part=playoffs` |
 | `/broadcast/ops/` | Checks, graphic links, data files |
 | `/broadcast/game/?id=2026-nzihl-47` | One box score |
 | `/broadcast/rosters/` | The Rosters page for commentators: find the game, open its roster, or download the PDF |
-| `/broadcast/rosters/stampede-v-thunder/` | The roster for a game, home club first. The PDF is `/broadcast/rosters/stampede-v-thunder.pdf` |
+| `/broadcast/rosters/stampede-v-admirals-1/` | The roster for one game, home club first. `-1` is the first of their games at that home rink in the season, `-2` the second, and so on. The PDF is `/broadcast/rosters/stampede-v-admirals-1.pdf` |
+| `/broadcast/rosters/stampede-v-admirals/` | The roster for the next of those games. The PDF is `/broadcast/rosters/stampede-v-admirals.pdf` |
 | `/broadcast/rosters/red-devils.pdf` | The PDF for one club |
 | `/broadcast/roster/` | A roster sheet for any one or two clubs |
 
@@ -67,6 +69,16 @@ Each graphic has a live page and two PNG files. The names never change, so a swi
 - Standings moves slowly in the background. Add `?still=1` to stop it. Add `?crest=patch` for the raised NZIHL crests.
 - A player with no photo in the Player Warehouse shows the jersey number.
 
+## Roster PDFs
+
+Each game has its own page and its own PDF, because the players change from one day to the next. A game keeps its address if the date moves. The number is in `sheet`, in the fixtures file.
+
+A PDF is a picture of the page on the day that it was made. Make the PDFs again after the rosters or figures change. Make only the games that are next, because each full set adds about 9 MB to the repository.
+
+## Pictures for shared links
+
+When somebody pastes a link in a message, the picture comes from `broadcast/assets/share/`. There is one for the portal, one for each league and one for each club, 1200 × 630.
+
 ## When a script, style or data file changes
 
 The links to these files end with a version, such as `site.js?v=2d7c4d15`: the first eight characters of the MD5 of the file. Change it in every page when the file changes, or people see the old file for up to 10 minutes.
@@ -84,6 +96,7 @@ The links to these files end with a version, such as `site.js?v=2d7c4d15`: the f
 | `broadcast/data/2027/` | The 2027 schedule |
 | `broadcast/data/2026/` | Results, box scores and figures from 2026, as stand-ins |
 | `broadcast/assets/crests/full/` | Large crests and league marks |
+| `broadcast/assets/share/` | The pictures for shared links |
 | `broadcast/packs/crest-loops/` | Crest loop videos, one zip for each club |
 | `404.html` | The "page not found" page. GitHub Pages reads it only from the root |
 
@@ -99,6 +112,7 @@ Each `.js` data file holds the same data as the `.json` file beside it. Change b
 ## Photo links are permanent
 
 - Photos: `/pw27/photos-2027/first-last-01.jpg`, then `-02.jpg` and up. These are the files as they came.
+- Cut-outs: `first-last-banner.png` (272 × 168) and `first-last-l3.png` (440 × 280), with a clear background. The first goes in the goal banner, the second in the lower third.
 - Headshots: `/pw27/photos-2027/first-last-headshot.jpg`. One for each player with a photo: 3 wide by 4 high, face in the middle, not enlarged.
 - Lowercase, with hyphens and no macrons or accents. A second person with the same name gets `-2` after the name.
 - Never move, rename or remove a published photo. After a name change, add a new link and keep the old one.
