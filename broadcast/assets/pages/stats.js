@@ -19,7 +19,7 @@ function draw(){
   /* a goalie with one or two games would lead the averages, so those lists have the same minimum as the league graphic */
   var min=kind==='goalies'&&part==='regular'&&(sort==='gaa'||sort==='svp')&&!q;
   var l=S[kind].filter(function(x){return x.part===part&&T.hit(v,x);});
-  l.sort(function(a,b){return (c[1](a)-c[1](b))*down||(kind==='skaters'?(b.g+b.a)-(a.g+a.a)||b.g-a.g||a.gp-b.gp:pct(b)-pct(a))||H.person[a.p].last.localeCompare(H.person[b.p].last);});
+  l.sort(function(a,b){return (c[1](a)-c[1](b))*down||(kind==='skaters'?(b.g+b.a)-(a.g+a.a)||b.g-a.g:pct(b)-pct(a))||H.person[a.p].last.localeCompare(H.person[b.p].last);});
   if(min)l=l.filter(function(x){return x.gp>=H.leagues[H.by[x.team].lg].minGP;});
   /* a tie is a tie only when the second figure is the same too: goals after points, GAA after save percentage */
   var tie=function(x){return text(sort,x)+(sort==='pts'?'|'+x.g:sort==='svp'?'|'+H.gaa(x):'');};

@@ -12,6 +12,22 @@ var EXTRA=FULL?35:0; /* 1920 x 1080 is 35 px taller at this scale: the rows take
 var s=function(h){return '--s:'+(h*K).toFixed(2)+'px';};
 var crest=function(c,h,w){return '<img class="crest" src="'+H.crest(c)+'" alt="" style="height:'+h+'px;'+(w?'max-width:'+w+'px;':'')+'">';};
 var ranks=function(a,key){var r=0,prev=null;return a.map(function(x,i){var v=key(x);if(v!==prev){r=i+1;prev=v;}return r;});};
+/* The top n by points, then goals. Nothing else splits players (12 December 2026): the same points and goals is a tie, and they show in the order of the alphabet. If the last places cut a tie in two, everyone in that tie shares one row */
+function leaders(a,n){
+  a=a.map(person).sort(function(x,y){return y.pts-x.pts||y.g-x.g||x.l.localeCompare(y.l)||x.f.localeCompare(y.f);});
+  var o=[],i=0;
+  while(i<a.length&&o.length<n){var t=a.filter(function(x){return x.pts===a[i].pts&&x.g===a[i].g;});
+    if(t.length<=n-o.length)t.forEach(function(x){x.rk=i+1;o.push(x);});else o.push({tied:t,rk:i+1,g:t[0].g,a:t[0].a,pts:t[0].pts,gp:'',c:t[0].c});
+    i+=t.length;}
+  return o;
+}
+/* a shared row has the last names, up to three if they fit, with their games played in the same order. More than that: "5 tied" */
+function tiedText(t){
+  var nm=t.map(function(x){return (t.some(function(y){return y!==x&&y.l===x.l;})?x.f.charAt(0)+'. ':'')+x.l;}),ok=t.length<4&&nm.join('').length<=26,same=t.every(function(x){return x.gp===t[0].gp;});
+  return {names:ok?nm:null,text:t.length+' tied',gp:same?String(t[0].gp):ok?t.map(function(x){return x.gp;}).join('/'):'\u2013'};
+}
+var tiedName=function(T,fs,soft){return '<span class="up sk" style="font-size:'+fs+'px;font-weight:800">'+(T.names?T.names.map(esc).join('<span style="font-weight:400;padding:0 .3em;color:'+soft+'">/</span>'):esc(T.text))+'</span>';};
+var gpSize=function(v,fs){v=String(v);return v.indexOf('/')<0?fs:Math.round(fs*(v.split('/').length>2?.68:.8));};
 var YEAR=H.stats,SAMPLE=H.stats!==H.season;
 var person=function(x){var p=H.person[x.p]||{},r=H.role(p,x.team)||{};return Object.assign({},x,{f:p.first||'',l:p.last||'',no:r.number,pos:r.position,c:by[x.team],pts:(x.g||0)+(x.a||0)});};
 function photo(p,w,h){
@@ -19,6 +35,15 @@ function photo(p,w,h){
   if(src)return '<div '+st+'><img src="'+src+'" alt=""></div>';
   var no=p.no?'#'+p.no:'',fs=Math.round(Math.min(h*.62,(w-h*K)*.9/(Math.max(1,no.length)*.62)));
   return '<div '+st+'><div class="nophoto" style="font-size:'+fs+'px">'+(no?esc(no):'<span style="opacity:.3">'+crest(p.c,Math.round(h*.5),Math.round(w*.7))+'</span>')+'</div></div>';
+}
+/* The player on Team leaders. The box is I3, the headshot background in the style guide (Photos): its light is made for a face 49 px wide, so it grows with the face. A player with no photo shows the crest. A cut-out stands on the bottom of its place and its head goes over the top edge by up to ov px */
+function cutout(p,w,h,face,ov,cx){
+  var m=(H.person[p.p]||{}).images,f=m&&m.l3,c=p.c,z=face/49,box='<div class="sl" style="'+s(h)+';position:absolute;inset:0;background:radial-gradient('+(48*z).toFixed(1)+'px '+(38*z).toFixed(1)+'px at 50% 26%,rgba(255,255,255,.238) 0%,rgba(255,255,255,.155) 25%,rgba(255,255,255,.084) 50%,rgba(255,255,255,.03) 75%,rgba(255,255,255,0) 100%),linear-gradient(180deg,#16191E,#0A0B0D)"></div>';
+  var wrap=function(x){return '<div style="position:relative;width:'+w+'px;height:'+h+'px">'+box+x+'</div>';};
+  if(!f){var src=c.relief?H.root+'assets/graphics/patch/'+c.slug+'.png':H.crest(c);return wrap('<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center"><img src="'+src+'" alt="" style="max-height:'+(h-8)+'px;max-width:'+(w-30)+'px"></div>');}
+  /* the head goes over the edge by a tenth of the height or more, also with no hair: l3.top is where it starts in the file */
+  var k=Math.max(face/126,h*1.1/(f.height-(f.top||0))),iw=f.width*k,ih=f.height*k,e=ov*K;
+  return wrap('<div style="'+s(h)+';position:absolute;inset:0;clip-path:polygon(calc(var(--s) + '+(e-14)+'px) -'+ov+'px,calc(100% + '+(e+14)+'px) -'+ov+'px,calc(100% + 6px) 0,calc(100% - var(--s)) 100%,0 100%,calc(var(--s) - 6px) 0)"><img src="'+H.pwRoot+f.file+'" alt="" style="position:absolute;left:'+((w-iw)/2+(cx||0)).toFixed(1)+'px;top:'+(h-ih).toFixed(1)+'px;width:'+iw.toFixed(1)+'px;height:'+ih.toFixed(1)+'px;max-width:none"></div>');
 }
 function head(lg,title,tab){
   return '<div class="hd"><div class="mk slr" style="'+s(120)+'"><img src="'+H.crest(lg)+'" alt=""></div><div class="tt"><span class="tab sl" style="'+s(36)+'">'+esc(tab)+'</span><h1>'+esc(title)+'</h1></div><div class="rt">'+(SAMPLE?'<span class="si">Stand-in · '+YEAR+' data</span>':'')+'</div></div>';
@@ -52,15 +77,18 @@ function rowBase(y,i,L0,RW,RKW,h,rank,fs,pad){
 function nudge(c){return c.nudge?'transform:translate('+c.nudge[0]/2+'px,'+c.nudge[1]/2+'px)':'';}
 function scorers(lg){
   var tab=YEAR+' · Regular season · Points';
-  var a=H.S.skaters.filter(function(x){return x.part==='regular'&&by[x.team].lg===lg.code&&x.g+x.a>0;}).map(person).sort(function(x,y){return y.pts-x.pts||y.g-x.g||x.gp-y.gp||x.l.localeCompare(y.l);}).slice(0,10);
+  var a=H.S.skaters.filter(function(x){return x.part==='regular'&&by[x.team].lg===lg.code&&x.g+x.a>0;});a=leaders(a,10);
   if(!a.length)return none(lg,'Scoring leaders',tab,'No points scored yet');
-  var rk=ranks(a,function(x){return x.pts+'|'+x.g;}),Z=64/60,R=function(v){return Math.round(v*Z);};
+  var Z=64/60,R=function(v){return Math.round(v*Z);};
   var top=258+(FULL?4:0),h=R(60),gap=6+(FULL?3:0),RW=R(1270),L0=Math.round((1840-RW)/2),RKW=R(96),TW=R(110),xT=L0+RKW,PW=R(96),xP=xT+TW,xN=xP+PW+R(24),NW=R(540),x0=L0+R(880),cw=R(90),PTW=R(110),xPts=L0+RW-PTW,cols=[['GP','gp'],['G','g'],['A','a']];
   var o=BACK+head(lg,'Scoring leaders',tab)+cols.map(function(c,i){return '<div class="lab" style="position:absolute;top:222px;left:'+(x0+i*cw)+'px;width:'+cw+'px;text-align:center">'+c[0]+'</div>';}).join('')+'<div class="lab" style="position:absolute;top:222px;left:'+xPts+'px;width:'+PTW+'px;text-align:center">PTS</div>';
-  a.forEach(function(p,i){var y=top+i*(h+gap);
-    o+=rowBase(y,i,L0,RW,RKW,h,rk[i],R(30),R(10))+plate(p.c,xT,y,TW,h,'<div class="scCrest" style="display:flex;align-items:center;'+nudge(p.c)+'">'+crest(p.c,R(44),R(70))+'</div>','-6px 10px')+'<div style="position:absolute;left:'+xP+'px;top:'+y+'px">'+photo(p,PW,h)+'</div>';
-    o+='<div class="fitx" data-w="'+NW+'" style="position:absolute;left:'+xN+'px;top:'+y+'px;height:'+h+'px;display:flex;align-items:center;gap:'+R(16)+'px;white-space:nowrap"><span class="up" style="font-size:'+R(22)+'px;font-weight:400;color:var(--lab);width:'+R(20)+'px;text-align:center">'+esc(p.pos)+'</span><span class="up" style="font-size:'+R(24)+'px;font-weight:600;color:#C9CED6;letter-spacing:.04em">'+esc(p.f)+'</span><span class="up sk" style="font-size:'+R(36)+'px;font-weight:800">'+esc(p.l)+'</span></div>';
-    o+=cols.map(function(cc,j){return '<div class="num" style="position:absolute;top:'+y+'px;height:'+h+'px;left:'+(x0+j*cw)+'px;width:'+cw+'px;display:flex;align-items:center;justify-content:center;font-size:'+R(32)+'px;'+(j===0?'font-weight:500':'')+'">'+p[cc[1]]+'</div>';}).join('');
+  a.forEach(function(p,i){var y=top+i*(h+gap),TT=p.tied&&tiedText(p.tied),clubs=TT?p.tied.map(function(x){return x.c;}).filter(function(c,k,z){return z.indexOf(c)===k;}):[p.c];
+    o+=rowBase(y,i,L0,RW,RKW,h,p.rk,R(30),R(10));
+    /* a shared row has the crest of each club in it, with no tile and no photo */
+    if(TT)o+='<div style="position:absolute;left:'+xT+'px;top:'+y+'px;width:'+(TW+PW)+'px;height:'+h+'px;display:flex;align-items:center;justify-content:center;gap:'+R(10)+'px">'+clubs.map(function(c){var w=Math.min(R(70),Math.floor((TW+PW-R(30))/clubs.length)-R(10));return crest(c,Math.min(R(44),w),w);}).join('')+'</div>';
+    else o+=plate(p.c,xT,y,TW,h,'<div class="scCrest" style="display:flex;align-items:center;'+nudge(p.c)+'">'+crest(p.c,R(44),R(70))+'</div>','-6px 10px')+'<div style="position:absolute;left:'+xP+'px;top:'+y+'px">'+photo(p,PW,h)+'</div>';
+    o+='<div class="fitx" data-w="'+NW+'" style="position:absolute;left:'+xN+'px;top:'+y+'px;height:'+h+'px;display:flex;align-items:center;gap:'+R(16)+'px;white-space:nowrap">'+(TT?tiedName(TT,R(36),'var(--lab)'):'<span class="up" style="font-size:'+R(22)+'px;font-weight:400;color:var(--lab);width:'+R(20)+'px;text-align:center">'+esc(p.pos)+'</span><span class="up" style="font-size:'+R(24)+'px;font-weight:600;color:#C9CED6;letter-spacing:.04em">'+esc(p.f)+'</span><span class="up sk" style="font-size:'+R(36)+'px;font-weight:800">'+esc(p.l)+'</span>')+'</div>';
+    o+=cols.map(function(cc,j){return '<div class="num" style="position:absolute;top:'+y+'px;height:'+h+'px;left:'+(x0+j*cw)+'px;width:'+cw+'px;display:flex;align-items:center;justify-content:center;font-size:'+(j?R(32):gpSize(TT?TT.gp:p.gp,R(32)))+'px;'+(j===0?'font-weight:500':'')+'">'+(TT&&!j?TT.gp:p[cc[1]])+'</div>';}).join('');
     o+='<div class="sl" style="'+s(h)+';position:absolute;left:'+xPts+'px;top:'+y+'px;width:'+PTW+'px;height:'+h+'px;background:#2E353F;display:flex;align-items:center;justify-content:center"><span class="num" style="font-size:'+R(36)+'px;font-weight:900">'+p.pts+'</span></div>';
   });
   return o;
@@ -88,24 +116,27 @@ function teamLeaders(c){
   var o='<div style="position:absolute;inset:0;z-index:-1;background:'+(c.field||'radial-gradient(1300px 900px at 38% 58%,'+mx('color-mix(in srgb,'+c.half+' 78%,'+c.bar+')')+' 0%,'+mx(c.half)+' 60%,'+mx('color-mix(in srgb,'+c.half+' 70%,#000)')+' 100%)')+'"></div>';
   if(c.relief){var r=c.relief;o+='<div class="'+(STILL?'':'drift')+'" style="position:absolute;left:'+r.l+'px;top:'+r.t+'px;width:'+r.w+'px;height:'+r.h+'px;transform:rotate(12deg);mix-blend-mode:hard-light;opacity:'+r.op+';pointer-events:none"><img src="'+H.root+'assets/graphics/relief/'+c.slug+'.png" alt="" style="width:100%;height:100%;display:block"></div>';}
   o+='<div class="hd"><div class="mk slr" style="'+s(120)+';background:'+(c.light?c.tile:'rgba(0,0,0,.28)')+'"><img class="crest" src="'+H.crest(c)+'" alt=""></div><div class="tt"><span class="tab sl" style="'+s(36)+';background:'+c.acc+';color:'+c.onAcc+'">'+esc(tab)+'</span><h1>Team leaders</h1></div><div class="rt">'+(SAMPLE?'<span class="si" style="color:'+soft0+';border-color:rgba(255,255,255,.4)">Stand-in · '+YEAR+' data</span>':'')+'<div class="sub up" style="color:#fff">'+esc(c.name)+'</div></div></div>';
-  var sk=H.S.skaters.filter(function(x){return x.team===c.code&&x.part==='regular'&&x.g+x.a>0;}).map(person).sort(function(x,y){return y.pts-x.pts||y.g-x.g||x.gp-y.gp||x.l.localeCompare(y.l);}).slice(0,8),rk=ranks(sk,function(x){return x.pts+'|'+x.g;});
+  var sk=H.S.skaters.filter(function(x){return x.team===c.code&&x.part==='regular'&&x.g+x.a>0;});sk=leaders(sk,7);
   var gl=H.S.goalies.filter(function(x){return x.team===c.code&&x.part==='regular'&&x.gp>0;}).map(person).sort(function(x,y){return y.gp-x.gp||y.secs-x.secs;}).slice(0,2);
-  var LT=244,T0=304,RH=76,PITCH=84+(FULL?4:0),PW=92,GH=Math.floor((8*PITCH-8-16-(FULL?4:0))/2),cols=[['GP','gp',740],['G','g',840],['A','a',940]];
+  var LT=244,T0=308,RH=76,PITCH=98+(FULL?4:0),Z=RH/66,PW=106,END=7*PITCH-(PITCH-RH),GH=250,NY=GH-RH,FACE=NY/1.54,GW=Math.round(NY*1.04),MID=85,GY=[(END-2*GH-MID)/2,(END+MID)/2],cols=[['GP','gp',740],['G','g',840],['A','a',940]];
   o+='<div class="sl" style="'+s(44)+';position:absolute;left:80px;top:'+LT+'px;width:1140px;height:44px;background:rgba(0,0,0,.40)"></div><div class="sl" style="'+s(44)+';position:absolute;left:1260px;top:'+LT+'px;width:500px;height:44px;background:rgba(0,0,0,.40)"></div>';
   var hd=function(t,x,w){return '<div class="sk" style="position:absolute;left:'+x+'px;top:'+LT+'px;width:'+w+'px;height:44px;line-height:44px;text-align:center;font-size:18px;font-weight:800;letter-spacing:.14em">'+t+'</div>';};
   o+='<div class="up sk" style="position:absolute;left:110px;top:'+LT+'px;height:44px;line-height:44px;font-size:20px;font-weight:800;letter-spacing:.16em">Scoring</div>'+cols.map(function(q){return hd(q[0],q[2],100);}).join('')+hd('PTS',1070,120)+'<div class="up sk" style="position:absolute;left:1290px;top:'+LT+'px;height:44px;line-height:44px;font-size:20px;font-weight:800;letter-spacing:.16em">In goal</div>';
   if(!sk.length)o+='<div class="up sk" style="position:absolute;left:130px;top:'+(T0+16)+'px;font-size:30px;font-weight:800;color:'+soft0+'">No points scored yet</div>';
   if(!gl.length)o+='<div class="up sk" style="position:absolute;left:1300px;top:'+(T0+16)+'px;font-size:26px;font-weight:800;color:'+soft0+'">No goalie games yet</div>';
-  sk.forEach(function(p,i){var y=T0+i*PITCH,t=rk[i]===1,ink=t?c.onAcc:'#fff',soft=t?c.onAcc:soft0,nm=function(x){return '<span class="up" style="'+x;};
-    o+='<div class="sl" style="'+s(RH)+';position:absolute;left:80px;top:'+y+'px;width:1140px;height:'+RH+'px;background:'+(t?c.acc:row)+'"></div><div class="num" style="position:absolute;left:104px;top:'+y+'px;width:56px;height:'+RH+'px;display:flex;align-items:center;justify-content:center;font-size:28px;color:'+ink+'">'+rk[i]+'</div>';
-    o+='<div style="position:absolute;left:168px;top:'+y+'px">'+(H.photo(p.p)?photo(p,PW,RH):'<div class="sl" style="'+s(RH)+';width:'+PW+'px;height:'+RH+'px;background:'+c.half+';display:flex;align-items:center;justify-content:center"><img src="'+(c.relief?H.root+'assets/graphics/patch/'+c.slug+'.png':H.crest(c))+'" alt="" style="max-height:'+(RH-14)+'px;max-width:'+(PW-30)+'px"></div>')+'</div>';
-    o+='<div class="fitx" data-w="458" style="position:absolute;left:282px;top:'+y+'px;height:'+RH+'px;display:flex;align-items:center;gap:12px;white-space:nowrap"><span class="num" style="font-size:32px;font-weight:400;color:'+soft+'">'+esc(p.no)+'</span>'+nm('font-size:20px;font-weight:400;color:'+soft+'">')+esc(p.pos)+'</span>'+nm('font-size:21px;font-weight:600;color:'+soft+'">')+esc(p.f)+'</span><span class="up sk" style="font-size:32px;font-weight:800;color:'+ink+'">'+esc(p.l)+'</span></div>';
-    o+=cols.map(function(q,j){return '<div class="num" style="position:absolute;left:'+q[2]+'px;top:'+y+'px;width:100px;height:'+RH+'px;display:flex;align-items:center;justify-content:center;font-size:30px;'+(j===0?'font-weight:500;':'')+'color:'+ink+'">'+p[q[1]]+'</div>';}).join('')+'<div class="num" style="position:absolute;left:1070px;top:'+y+'px;width:120px;height:'+RH+'px;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;color:'+ink+'">'+p.pts+'</div>';
+  sk.forEach(function(p,i){var y=T0+i*PITCH,t=p.rk===1,TT=p.tied&&tiedText(p.tied),ink=t?c.onAcc:'#fff',soft=t?c.onAcc:soft0,nm=function(x){return '<span class="up" style="'+x;};
+    o+='<div class="sl" style="'+s(RH)+';position:absolute;left:80px;top:'+y+'px;width:1140px;height:'+RH+'px;background:'+(t?c.acc:row)+'"></div><div class="num" style="position:absolute;left:104px;top:'+y+'px;width:56px;height:'+RH+'px;display:flex;align-items:center;justify-content:center;font-size:28px;color:'+ink+'">'+p.rk+'</div>';
+    o+='<div style="position:absolute;left:168px;top:'+y+'px">'+cutout(p,PW,RH,43*Z,18*Z)+'</div>';
+    o+='<div class="fitx" data-w="446" style="position:absolute;left:296px;top:'+y+'px;height:'+RH+'px;display:flex;align-items:center;gap:12px;white-space:nowrap;color:'+ink+'">'+(TT?tiedName(TT,32,soft):'<span class="num" style="font-size:32px;font-weight:400;color:'+soft+'">'+esc(p.no)+'</span>'+nm('font-size:20px;font-weight:400;color:'+soft+'">')+esc(p.pos)+'</span>'+nm('font-size:21px;font-weight:600;color:'+soft+'">')+esc(p.f)+'</span><span class="up sk" style="font-size:32px;font-weight:800;color:'+ink+'">'+esc(p.l)+'</span>')+'</div>';
+    o+=cols.map(function(q,j){return '<div class="num" style="position:absolute;left:'+q[2]+'px;top:'+y+'px;width:100px;height:'+RH+'px;display:flex;align-items:center;justify-content:center;'+(j===0?'font-size:'+gpSize(TT?TT.gp:p.gp,32)+'px;font-weight:500;':'font-size:42px;')+'color:'+ink+'">'+(TT&&!j?TT.gp:p[q[1]])+'</div>';}).join('')+'<div class="num" style="position:absolute;left:1070px;top:'+y+'px;width:120px;height:'+RH+'px;display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:900;color:'+ink+'">'+p.pts+'</div>';
   });
-  gl.forEach(function(p,k){var y=T0+k*(GH+16+(FULL?4:0));
-    o+='<div class="sl" style="'+s(GH)+';position:absolute;left:1260px;top:'+y+'px;width:500px;height:'+GH+'px;background:'+row+'"></div><div style="position:absolute;left:1318px;top:'+(y+52)+'px">'+photo(p,176,146)+'</div>';
-    o+='<div style="position:absolute;left:1528px;top:'+(y+52)+'px;width:196px;height:146px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;align-content:center">'+[['GP',p.gp],['W-L',p.w+'-'+p.l_],['SV%',H.sv(p)],['GAA',H.gaa(p)]].map(function(t,j){return '<div style="transform:translateX('+((.5-(j>>1))*K*73).toFixed(1)+'px)"><div class="sk" style="font-size:16px;font-weight:800;letter-spacing:.14em;color:'+soft0+'">'+t[0]+'</div><div class="num" style="font-size:36px;line-height:1.05;font-weight:500">'+t[1]+'</div></div>';}).join('')+'</div>';
-    o+='<div class="fitx" data-w="372" style="position:absolute;left:1316px;top:'+(y+222)+'px;height:44px;display:flex;align-items:center;gap:12px;white-space:nowrap"><span class="num" style="font-size:32px;font-weight:400;color:'+soft0+'">'+esc(p.no)+'</span><span class="up" style="font-size:20px;font-weight:400;color:'+soft0+'">G</span><span class="up" style="font-size:21px;font-weight:600;color:'+soft0+'">'+esc(p.f)+'</span><span class="up sk" style="font-size:32px;font-weight:800">'+esc(p.l)+'</span></div>';
+  gl.forEach(function(p,k){var y=T0+GY[k];
+    o+='<div class="sl" style="'+s(GH)+';position:absolute;left:1260px;top:'+y+'px;width:500px;height:'+GH+'px;background:'+row+'"></div>';
+    /* the goalie stands on the name strip, which is as high as a row */
+    var gx=1260+RH*K+28,sx=gx+GW+10;
+    o+='<div class="sl" style="'+s(RH)+';position:absolute;left:1260px;top:'+(y+NY)+'px;width:'+(500-NY*K).toFixed(1)+'px;height:'+RH+'px;background:rgba(0,0,0,.34)"></div><div style="position:absolute;left:'+gx.toFixed(1)+'px;top:'+y+'px">'+cutout(p,GW,NY,FACE,Math.round(FACE*.5))+'</div>';
+    o+='<div style="position:absolute;left:'+sx.toFixed(1)+'px;top:'+y+'px;width:'+(1728-sx).toFixed(1)+'px;height:'+NY+'px;display:grid;grid-template-columns:1fr 1fr;row-gap:'+6+'px;align-content:center">'+[['GP',p.gp],['W-L',p.w+'-'+p.l_],['SV%',H.sv(p)],['GAA',H.gaa(p)]].map(function(t,j){return '<div style="transform:translateX('+((.5-(j>>1))*K*73).toFixed(1)+'px)"><div class="sk" style="font-size:16px;font-weight:800;letter-spacing:.14em;color:'+soft0+'">'+t[0]+'</div><div class="num" style="font-size:'+40+'px;line-height:1.05;font-weight:700">'+t[1]+'</div></div>';}).join('')+'</div>';
+    o+='<div class="fitx" data-w="380" style="position:absolute;left:1300px;top:'+(y+NY)+'px;height:'+RH+'px;display:flex;align-items:center;gap:12px;white-space:nowrap"><span class="num" style="font-size:32px;font-weight:400;color:'+soft0+'">'+esc(p.no)+'</span><span class="up" style="font-size:20px;font-weight:400;color:'+soft0+'">G</span><span class="up" style="font-size:21px;font-weight:600;color:'+soft0+'">'+esc(p.f)+'</span><span class="up sk" style="font-size:32px;font-weight:800">'+esc(p.l)+'</span></div>';
   });
   return o;
 }

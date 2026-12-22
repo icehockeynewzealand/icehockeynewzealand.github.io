@@ -66,6 +66,7 @@ Each graphic has a live page and two PNG files. The names never change, so a swi
 
 - `1920` is 1920 × 1080, for the whole screen. `1840` is 1840 × 1000 with round corners, to sit over game video.
 - Live pages are 1840 × 1000. Add `?size=1920` for the other size.
+- Team leaders shows seven skaters and two goalies. Scoring leaders shows ten skaters. More goals breaks a tie in points, and nothing else does. If a tie does not fit in the last places, those players share one row.
 - Live pages move, and the PNG files are still. The league graphics have slow bars behind them, all the same. On Team leaders the club watermark drifts along the slash. Add `?still=1` to stop the motion.
 - Add `?crest=patch` to Standings for the raised NZIHL crests.
 - A player with no photo in the Player Warehouse shows the jersey number.
@@ -113,7 +114,7 @@ Each `.js` data file holds the same data as the `.json` file beside it. Change b
 ## Photo links are permanent
 
 - Photos: `/pw27/photos-2027/first-last-26.jpg`. The number is the season of the photo, so a photo for 2027 is `first-last-27.jpg`. A second photo from the same season is `first-last-27-2.jpg`. These are the files as they came.
-- Cut-outs: `first-last-banner.png` (272 × 168) and `first-last-l3.png` (440 × 280), with a clear background. The first goes in the goal banner, the second in the lower third.
+- Cut-outs: `first-last-banner.png` (272 × 168) and `first-last-l3.png` (440 × 280), with a clear background. The first goes in the goal banner, the second in the lower third and on Team leaders. In the player data, `top` is where the head starts in that second file, in px.
 - Headshots: `/pw27/photos-2027/first-last-headshot.jpg`. One for each player with a photo: 3 wide by 4 high, face in the middle, not enlarged.
 - Lowercase, with hyphens and no macrons or accents. A second person with the same name gets `-2` after the name.
 - Never move, rename or remove a published photo. After a name change, add a new link and keep the old one.
