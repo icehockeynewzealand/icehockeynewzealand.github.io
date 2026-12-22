@@ -201,6 +201,18 @@ dialog::backdrop{background:rgba(4,5,7,.8)}
 .foot{margin-top:72px;border-top:1px solid var(--line);color:var(--lab);font-size:14px;padding:22px 0 44px}
 .foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 30px}
 
+/* Rosters: the page for commentators, and the bar over a game roster */
+.ros-g{grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr))}
+.ros .legs{padding:4px 16px 16px;display:grid;gap:10px}
+.ros .legs b{display:block;font-weight:800;font-size:24px;line-height:1.1}
+.ros .legs span{color:var(--lab);font-weight:600;font-size:16px}
+.ros .acts{padding-top:16px}
+.ros-c{display:grid;gap:1px;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr))}
+.ros-club{display:flex;align-items:center;gap:14px;background:var(--row);padding-right:16px}
+.ros-club b{flex:1;min-width:0;font-weight:800}
+.ros-club a{padding:12px 2px}
+.ros-bar{display:flex;flex-wrap:wrap;gap:12px;padding-top:22px;padding-bottom:16px}
+
 /* box score */
 .score{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:20px;align-items:center;padding:30px 0 0}
 .score .tm{display:flex;align-items:center;gap:20px;text-decoration:none;min-width:0}
@@ -272,4 +284,5 @@ dialog::backdrop{background:rgba(4,5,7,.8)}
 .sheet.test .cols{flex:none}
 @media screen and (max-width:760px){.sheet{--k:1!important;padding:16px;min-height:0}.sheet.pair .cols{grid-template-columns:minmax(0,1fr)}.sheet td,.sheet th{padding:5px 3px}.sheet>footer{flex-direction:column;gap:2px}.sheet.test{padding:8mm 9mm 6mm}}
 @page{size:A4 portrait;margin:0}
+@media screen and (max-width:360px){.sheet{padding:14px 8px}.sheet td,.sheet th{padding-left:2px;padding-right:2px}}
 @media print{html,body.sheet-page{background:#fff}.sheet{margin:0;max-width:none;min-height:0;height:296mm;overflow:hidden}.sheet.test{display:none}}

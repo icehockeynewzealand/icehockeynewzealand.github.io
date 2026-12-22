@@ -32,7 +32,7 @@ Each club also has a roster sheet to print, such as `/broadcast/red-devils/roste
 Old addresses must keep working, so add the new name and keep the old one.
 
 1. In `broadcast/assets/site.js`, change the club's name, colours and `slug`. Put the old slug in `was`, for example `slug:'new-name',was:['wild']`.
-2. Copy the club's folders in `broadcast/` and `pw27/` to the new name. Do the same in `broadcast/graphics/team-leaders/` if the club has one. Change the `<title>` in each copy.
+2. Copy the club's folders in `broadcast/` and `pw27/` to the new name. Do the same in `broadcast/graphics/team-leaders/` if the club has one, and for each of its game rosters in `broadcast/rosters/`. Change the `<title>` in each copy.
 3. Put the new crest in `broadcast/assets/crests/` and `broadcast/assets/crests/full/`, and the new crest loops in `broadcast/packs/crest-loops/`, with the new name.
 4. Leave every old folder and file where it is.
 
@@ -46,7 +46,10 @@ Old addresses must keep working, so add the new name and keep the old one.
 | `/broadcast/games/` | Every 2026 game |
 | `/broadcast/ops/` | Checks, graphic links, data files |
 | `/broadcast/game/?id=2026-nzihl-47` | One box score |
-| `/broadcast/roster/?home=stampede&away=thunder` | A roster sheet for a game |
+| `/broadcast/rosters/` | The Rosters page for commentators: find the game, open its roster, or download the PDF |
+| `/broadcast/rosters/stampede-v-thunder/` | The roster for a game, home club first. The PDF is `/broadcast/rosters/stampede-v-thunder.pdf` |
+| `/broadcast/rosters/red-devils.pdf` | The PDF for one club |
+| `/broadcast/roster/` | A roster sheet for any one or two clubs |
 
 ## Graphics
 

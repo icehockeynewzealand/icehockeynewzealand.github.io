@@ -75,6 +75,9 @@ function strip(dir,opt){opt=opt||{};
   var list=C.filter(function(c){return !opt.only||opt.only(c);});
   return '<div class="strip">'+list.map(function(c){return '<a class="tile sl" style="--c:'+c.tile+'" href="'+(dir==='pw'?pw(c.slug):page(c.slug,'',opt.hash))+'" title="'+esc(c.name)+'"><img src="'+crest(c)+'" alt="'+esc(c.name)+'"'+(c.nudge?' class="nud"':'')+'></a>';}).join('')+'</div>';
 }
+/* game rosters: /broadcast/rosters/<home>-v-<away>/ and .pdf. One club: /broadcast/<club>/roster/ and /broadcast/rosters/<club>.pdf */
+function gameRoster(h,a){return h.lg===a.lg&&!h.dev&&!a.dev?page('rosters/'+h.slug+'-v-'+a.slug):page('roster','home='+h.slug+'&away='+a.slug);}
+function rosterPdf(h,a){return 'rosters/'+h.slug+(a?'-v-'+a.slug:'')+'.pdf';}
 function btn(label,href,cls,attr){return '<a class="btn sl '+(cls||'')+'" href="'+href+'"'+(attr||'')+'>'+esc(label)+'</a>';}
 function cbtn(label,url,said,cls){return '<button class="btn sl '+(cls==null?'quiet':cls)+'" type="button" data-copy="'+esc(url)+'"'+(said?' data-said="'+esc(said)+'"':'')+'>'+esc(label)+'</button>';}
 var GRAPHIC={'standings':'Standings','scoring-leaders':'Scoring leaders','goaltenders':'Goaltenders','team-leaders':'Team leaders'};
@@ -105,6 +108,6 @@ function bar(){
   var n=document.createElement('nav');n.className='topbar';n.setAttribute('aria-label','Portal, leagues, clubs and Ops');n.innerHTML='<div class="tb-w">'+h+'</div>';document.body.prepend(n);
   var a=n.querySelector('[aria-current]'),w=n.firstChild;if(a)w.scrollLeft=a.offsetLeft-(w.clientWidth-a.offsetWidth)/2;
 }
-window.HK={season:SEASON,stats:STATS,fixtures:FX,announcers:ANN,clubs:C,by:by,leagues:LG,root:ROOT,site:SITE,page:page,pw:pw,abs:abs,pwAbs:pwAbs,top:TOP,pwRoot:TOP+PW+'/',crest:crest,qs:qs,esc:esc,people:PEOPLE,person:bySlug,photo:photo,role:role,team:team,line:line,S:S,sv:sv,gaa:gaa,date:date,today:today,PART:PART,POS:POS,toast:toast,copy:copy,tile:tile,strip:strip,btn:btn,cbtn:cbtn,figure:figure,png:png,mast:mast,marks:MARKS,sampleTag:sampleTag,GRAPHIC:GRAPHIC};
+window.HK={season:SEASON,stats:STATS,fixtures:FX,announcers:ANN,clubs:C,by:by,leagues:LG,root:ROOT,site:SITE,page:page,pw:pw,abs:abs,pwAbs:pwAbs,top:TOP,pwRoot:TOP+PW+'/',crest:crest,qs:qs,esc:esc,people:PEOPLE,person:bySlug,photo:photo,role:role,team:team,line:line,S:S,sv:sv,gaa:gaa,date:date,today:today,PART:PART,POS:POS,toast:toast,copy:copy,tile:tile,strip:strip,gameRoster:gameRoster,rosterPdf:rosterPdf,btn:btn,cbtn:cbtn,figure:figure,png:png,mast:mast,marks:MARKS,sampleTag:sampleTag,GRAPHIC:GRAPHIC};
 if(!document.body.hasAttribute('data-bare'))bar();
 })();

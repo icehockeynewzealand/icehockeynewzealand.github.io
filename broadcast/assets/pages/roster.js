@@ -1,11 +1,16 @@
-/* Roster sheet: one club (/broadcast/<club>/roster/) or a game (/broadcast/roster/?home=&away=). Made for A4. */
+/* Roster sheet, made for A4: one club (/broadcast/<club>/roster/), a game (/broadcast/rosters/<home>-v-<away>/), or any two clubs (/broadcast/roster/?home=&away=). */
 (function(){
 'use strict';
 var H=window.HK,T=H.T,esc=H.esc,Q=H.qs,m=document.getElementById('main'),d=document.body;
 d.classList.add('sheet-page');
-var one=H.by[d.dataset.for||''],a=H.by[Q.get('away')||''],h=H.by[Q.get('home')||''],cl=one?[one]:a&&h?[h,a]:[];
+var one=H.by[d.dataset.for||''],fixed=!!d.dataset.home,a=H.by[d.dataset.away||Q.get('away')||''],h=H.by[d.dataset.home||Q.get('home')||''],cl=one?[one]:a&&h?[h,a]:[];
 var o=function(cur){return '<option value="">Choose a club</option>'+H.clubs.filter(function(c){return H.team(c.code).length;}).map(function(c){return '<option value="'+c.slug+'"'+(cur===c?' selected':'')+'>'+esc(c.name)+'</option>';}).join('');};
 var bar='<form class="wrap fl no-print" id="f" style="padding-top:22px"><label class="grow">Home, or one club<select name="h">'+o(cl[0])+'</select></label><label class="grow">Away<select name="a">'+o(cl[1])+'</select></label><button class="btn sl" type="button" id="p" style="--h:44px"'+(cl.length?'':' disabled')+'>Print or save as PDF</button></form>';
+var pdf=cl.length?cl.length===1?(H.team(cl[0].code).length?H.rosterPdf(cl[0]):''):cl[0].lg===cl[1].lg?H.rosterPdf(cl[0],cl[1]):'':'';
+var get=pdf?'<a class="btn sl" style="--h:44px" href="'+H.root+pdf+'" download>Download PDF</a>':'';
+/* a game from the Rosters page: no menus, only the way back, the PDF and print */
+if(fixed)bar='<nav class="wrap ros-bar no-print" aria-label="Roster"><a class="btn sl quiet" style="--h:44px" href="'+H.page('rosters')+'">All rosters</a>'+get+'<button class="btn sl quiet" type="button" id="p" style="--h:44px">Print</button></nav>';
+else if(get)bar=bar.replace('</form>',get+'</form>');
 function table(c){
   var s=T.squad(c.code),L=function(p){return H.line(H.S.skaters,p.slug,c.code,'regular');},G=function(p){return H.line(H.S.goalies,p.slug,c.code,'regular');};
   var pts=s.skaters.map(function(x){var l=L(x.p);return l?l.g+l.a:0;}).sort(function(x,y){return y-x;}),third=Math.max(1,pts[2]||1);
@@ -19,7 +24,7 @@ function table(c){
    '<table><thead><tr><th>No</th><th></th><th class="w">Skaters</th><th>Age</th><th>GP</th><th>G</th><th>A</th><th>PTS</th></tr></thead><tbody>'+on.map(row).join('')+(off.length?'<tr class="off"><td colspan="8" class="w">No '+H.stats+' regular season games</td></tr>'+off.map(function(x){return '<tr class="dim"><td class="n">'+esc(x.r.number)+'</td><td class="p">'+esc(x.r.position)+'</td><td class="w">'+name(x.p)+'</td><td>'+(x.p.age==null?'':x.p.age)+'</td><td></td><td></td><td></td><td></td></tr>';}).join(''):'')+'</tbody></table></section>';
 }
 document.title=cl.length?(cl.length===2?cl[0].name+' v '+cl[1].name:cl[0].name)+', roster sheet':'Roster sheet';
-m.innerHTML=bar+(cl.length?'<div class="sheet'+(cl.length===2?' pair':'')+'"><div class="cols">'+cl.map(table).join('')+'</div><footer><span>'+(cl.length===2?esc(cl[0].name)+' v '+esc(cl[1].name):esc(cl[0].name))+'</span><span>Figures: '+H.stats+' regular season. Yellow marks the top three in points.</span></footer></div>':'<div class="wrap"><p class="note">Choose one club, or a home and an away club for a game.</p></div>');
+m.innerHTML=bar+(cl.length?'<div class="sheet'+(cl.length===2?' pair':'')+'"><div class="cols">'+cl.map(table).join('')+'</div><footer><span>'+(cl.length===2?esc(cl[0].name)+' v '+esc(cl[1].name):esc(cl[0].name))+'</span><span>'+(H.stats!==H.season?'Rosters and figures: '+H.stats+'. Regular season only.':'Figures: '+H.stats+' regular season.')+' Yellow marks the top three in points.</span></footer></div>':'<div class="wrap"><p class="note">Choose one club, or a home and an away club for a game.</p></div>');
 /* measure at A4 size, and make the type smaller until it fits one page */
 function fit(){
   var sh=m.querySelector('.sheet');if(!sh)return;
@@ -30,7 +35,7 @@ function fit(){
 }
 (document.fonts&&document.fonts.ready||Promise.resolve()).then(fit);
 var f=document.getElementById('f');
-f.addEventListener('change',function(){var x=f.h.value,y=f.a.value;if(!x&&y){x=y;y='';}location.href=y&&y!==x?H.page('roster','home='+x+'&away='+y):x?H.page(x+'/roster'):H.page('roster');});
-f.addEventListener('submit',function(e){e.preventDefault();});
+if(f)f.addEventListener('change',function(){var x=f.h.value,y=f.a.value;if(!x&&y){x=y;y='';}location.href=y&&y!==x?H.page('roster','home='+x+'&away='+y):x?H.page(x+'/roster'):H.page('roster');});
+if(f)f.addEventListener('submit',function(e){e.preventDefault();});
 document.getElementById('p').addEventListener('click',function(){window.print();});
 })();

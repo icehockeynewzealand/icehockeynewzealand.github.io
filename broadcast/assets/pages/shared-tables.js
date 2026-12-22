@@ -17,7 +17,7 @@ T.clubGames=function(list,code){
 /* the schedule: one club's (code) or a whole league's */
 T.side=function(g,k){var c=H.by[g[k]];return c?'<span class="hide-s">'+esc(c.name)+'</span><span class="show-s">'+c.code+'</span>':'<span class="note" style="font-size:inherit">'+esc(g[k+'Label']||'To be decided')+'</span>';};
 T.time=function(g){return g.time?esc(g.time):'TBA';};
-T.sheet=function(g){return g.home&&g.away?'<a href="'+H.page('roster','home='+H.by[g.home].slug+'&away='+H.by[g.away].slug)+'" title="Roster sheet for this game">Roster</a>':'';};
+T.sheet=function(g){return g.home&&g.away?'<a href="'+H.gameRoster(H.by[g.home],H.by[g.away])+'" title="Roster sheet for this game">Roster</a>':'';};
 T.clubSchedule=function(list,code){
   return '<div class="tw scroll cg"><table><thead><tr><th class="l">Date</th><th class="l">Opponent</th><th class="l">Time</th><th class="l hide-s">Rink</th><th></th></tr></thead><tbody>'+list.map(function(g){var home=g.home===code,o=H.by[home?g.away:g.home];
     return '<tr><td class="l nw">'+H.date(g.date)+'</td><td class="l"><span class="note">'+(home?'v':'at')+'</span> <b class="hide-s">'+esc(o.name)+'</b><b class="show-s">'+esc(o.nick)+'</b></td><td class="l nw">'+T.time(g)+'</td><td class="l hide-s">'+esc(g.venue)+'</td><td class="nw">'+T.sheet(g)+'</td></tr>';}).join('')+'</tbody></table></div>';

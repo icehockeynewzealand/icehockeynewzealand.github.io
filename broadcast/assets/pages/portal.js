@@ -13,10 +13,10 @@ function card(g){
   var a=H.by[g.away],h=H.by[g.home],played=g.homeGoals!=null;
   var row=function(c,k,n,o){return '<div class="row">'+(c?H.tile(c):'<span class="tile" style="--c:#39414D"></span>')+'<b>'+esc(c?c.name:g[k+'Label'])+'</b>'+(played?'<span class="n'+(n<o?' lost':'')+'">'+n+'</span>':'')+'</div>';};
   return '<article class="gm"><div class="meta"><b>'+(a&&h?g.home+' v '+g.away:esc(g.stage))+'</b><span>'+H.date(g.date)+(played?(g.end!=='REG'?' · '+g.end:''):', '+(g.time||'time TBA'))+'</span></div>'+row(h,'home',g.homeGoals,g.awayGoals)+row(a,'away',g.awayGoals,g.homeGoals)+'<p class="venue">'+esc(g.venue||'Rink to be decided')+' · '+esc(g.league)+'</p><div class="acts">'+
-    (a&&h&&!played?H.btn('Roster sheet',H.page('roster','home='+h.slug+'&away='+a.slug)):'')+(played?H.btn('Box score',H.page('game','id='+g.id),'quiet'):'')+'</div></article>';
+    (a&&h&&!played?H.btn('Roster sheet',H.gameRoster(h,a)):'')+(played?H.btn('Box score',H.page('game','id='+g.id),'quiet'):'')+'</div></article>';
 }
 var first=!H.fixtures.some(function(g){return g.date<now;});
-$('gameday').innerHTML='<div class="sh"><h2>Game day</h2><p>'+(wk.length?(first?'The '+H.season+' season opens on '+H.date(d0)+'.':'The next games start on '+H.date(d0)+'.')+' Every date is on the schedule.':'There are no more games on the '+H.season+' schedule.')+'</p><div class="acts">'+H.btn(H.season+' schedule',H.page('schedule'),'quiet')+'</div></div>'+(wk.length?'<div class="games next">'+wk.map(card).join('')+'</div>':'')+
+$('gameday').innerHTML='<div class="sh"><h2>Game day</h2><p>'+(wk.length?(first?'The '+H.season+' season opens on '+H.date(d0)+'.':'The next games start on '+H.date(d0)+'.')+' Every date is on the schedule.':'There are no more games on the '+H.season+' schedule.')+'</p><div class="acts">'+H.btn('Rosters',H.page('rosters'),'quiet')+H.btn(H.season+' schedule',H.page('schedule'),'quiet')+'</div></div>'+(wk.length?'<div class="games next">'+wk.map(card).join('')+'</div>':'')+
   (H.stats!==H.season&&res.length?'<h3 class="sub3">'+H.stats+' results, '+H.date(LAST[0])+' to '+H.date(LAST[1])+'</h3><div class="games">'+res.map(card).join('')+'</div>':'');
 
 /* Graphics */
@@ -28,7 +28,7 @@ $('graphics').innerHTML='<div class="sh"><h2>League graphics</h2><p>1920 × 1080
 var has=function(c){return !!c.relief;},full=function(c){return H.team(c.code).length>0;};
 var cards=[
  ['Team leaders','The top eight scorers and both goalies. NZIHL clubs first; the NZWIHL set comes later.','graphics',has],
- ['Rosters','Every player and coach, with how to say the name. Print one club, or two for a game.','roster',full],
+ ['Rosters','Every player and coach, with how to say the name. The Rosters page has both clubs for each game.','roster',full],
  ['Schedule and results','The '+H.season+' schedule, and every '+H.stats+' league game with a full box score.','games',function(c){return !c.dev;}],
  ['Crest and colours','The crest as a large PNG, and the club colours to copy.','brand'],
  ['Crest loops','The crest moving around a black screen, for intermissions. Four versions for each club.','loops'],
