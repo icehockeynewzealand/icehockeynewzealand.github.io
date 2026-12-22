@@ -67,6 +67,10 @@ Each graphic has a live page and two PNG files. The names never change, so a swi
 - Standings moves slowly in the background. Add `?still=1` to stop it. Add `?crest=patch` for the raised NZIHL crests.
 - A player with no photo in the Player Warehouse shows the jersey number.
 
+## When a script, style or data file changes
+
+The links to these files end with a version, such as `site.js?v=2d7c4d15`: the first eight characters of the MD5 of the file. Change it in every page when the file changes, or people see the old file for up to 10 minutes.
+
 ## Files
 
 | Path | What it is |
