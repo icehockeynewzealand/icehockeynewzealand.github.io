@@ -24,7 +24,14 @@
      "height": 600,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/stefan-amston-headshot.jpg",
+     "width": 366,
+     "height": 488
+    }
+   }
   },
   {
    "slug": "reiley-andrews",
@@ -98,7 +105,14 @@
      "height": 900,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/michael-attwell-headshot.jpg",
+     "width": 456,
+     "height": 608
+    }
+   }
   },
   {
    "slug": "ian-audas",
@@ -121,7 +135,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/ian-audas-headshot.jpg",
+     "width": 69,
+     "height": 92
+    }
+   }
   },
   {
    "slug": "abby-barnett",
@@ -145,7 +166,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/abby-barnett-headshot.jpg",
+     "width": 90,
+     "height": 120
+    }
+   }
   },
   {
    "slug": "jack-barton",
@@ -185,7 +213,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/william-bary-headshot.jpg",
+     "width": 63,
+     "height": 84
+    }
+   }
   },
   {
    "slug": "cole-beckstead",
@@ -208,7 +243,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/cole-beckstead-headshot.jpg",
+     "width": 93,
+     "height": 124
+    }
+   }
   },
   {
    "slug": "polly-bennetts",
@@ -247,7 +289,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/morgan-blair-headshot.jpg",
+     "width": 87,
+     "height": 116
+    }
+   }
   },
   {
    "slug": "darren-blong",
@@ -302,7 +351,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/lachlan-boniface-headshot.jpg",
+     "width": 81,
+     "height": 108
+    }
+   }
   },
   {
    "slug": "lucy-boniface",
@@ -343,7 +399,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/haydn-boul-headshot.jpg",
+     "width": 93,
+     "height": 124
+    }
+   }
   },
   {
    "slug": "aston-brookes",
@@ -415,7 +478,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/shaun-brown-headshot.jpg",
+     "width": 132,
+     "height": 176
+    }
+   }
   },
   {
    "slug": "kelli-burstein",
@@ -470,7 +540,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/cody-byck-headshot.jpg",
+     "width": 84,
+     "height": 112
+    }
+   }
   },
   {
    "slug": "aaron-byfield",
@@ -527,7 +604,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/harry-campbell-headshot.jpg",
+     "width": 141,
+     "height": 188
+    }
+   }
   },
   {
    "slug": "logan-campbell",
@@ -550,7 +634,14 @@
      "height": 600,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/logan-campbell-headshot.jpg",
+     "width": 300,
+     "height": 400
+    }
+   }
   },
   {
    "slug": "timothy-carey",
@@ -574,7 +665,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/timothy-carey-headshot.jpg",
+     "width": 144,
+     "height": 192
+    }
+   }
   },
   {
    "slug": "oliver-carian",
@@ -598,7 +696,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/oliver-carian-headshot.jpg",
+     "width": 129,
+     "height": 172
+    }
+   }
   },
   {
    "slug": "jordan-challis",
@@ -621,7 +726,14 @@
      "height": 600,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/jordan-challis-headshot.jpg",
+     "width": 318,
+     "height": 424
+    }
+   }
   },
   {
    "slug": "tyler-challoner",
@@ -644,7 +756,14 @@
      "height": 600,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/tyler-challoner-headshot.jpg",
+     "width": 423,
+     "height": 564
+    }
+   }
   },
   {
    "slug": "sebastian-chamberlin",
@@ -668,7 +787,14 @@
      "height": 750,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/sebastian-chamberlin-headshot.jpg",
+     "width": 270,
+     "height": 360
+    }
+   }
   },
   {
    "slug": "aidan-chaney",
@@ -692,7 +818,14 @@
      "height": 750,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/aidan-chaney-headshot.jpg",
+     "width": 297,
+     "height": 396
+    }
+   }
   },
   {
    "slug": "emma-child",
@@ -732,7 +865,14 @@
      "height": 750,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/vinny-cistrone-headshot.jpg",
+     "width": 321,
+     "height": 428
+    }
+   }
   },
   {
    "slug": "rico-clamor",
@@ -756,7 +896,14 @@
      "height": 750,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/rico-clamor-headshot.jpg",
+     "width": 327,
+     "height": 436
+    }
+   }
   },
   {
    "slug": "lydia-clarke",
@@ -828,7 +975,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/hannah-cross-headshot.jpg",
+     "width": 117,
+     "height": 156
+    }
+   }
   },
   {
    "slug": "coco-cruickshank",
@@ -852,7 +1006,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/coco-cruickshank-headshot.jpg",
+     "width": 78,
+     "height": 104
+    }
+   }
   },
   {
    "slug": "eleanor-cunningham",
@@ -893,7 +1054,14 @@
      "height": 750,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/justin-daigle-headshot.jpg",
+     "width": 291,
+     "height": 388
+    }
+   }
   },
   {
    "slug": "ivan-dalmatau",
@@ -917,7 +1085,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/ivan-dalmatau-headshot.jpg",
+     "width": 135,
+     "height": 180
+    }
+   }
   },
   {
    "slug": "tristan-darling",
@@ -940,7 +1115,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/tristan-darling-headshot.jpg",
+     "width": 75,
+     "height": 100
+    }
+   }
   },
   {
    "slug": "shamil-daudov",
@@ -1014,7 +1196,14 @@
      "height": 528,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/dylan-devlin-headshot.jpg",
+     "width": 387,
+     "height": 516
+    }
+   }
   },
   {
    "slug": "benjamin-dixon",
@@ -1103,7 +1292,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/chris-eaden-headshot.jpg",
+     "width": 93,
+     "height": 124
+    }
+   }
   },
   {
    "slug": "roscoe-eade",
@@ -1160,7 +1356,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/lucy-eccleton-allen-headshot.jpg",
+     "width": 87,
+     "height": 116
+    }
+   }
   },
   {
    "slug": "bartek-ewertowski",
@@ -1184,7 +1387,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/bartek-ewertowski-headshot.jpg",
+     "width": 132,
+     "height": 176
+    }
+   }
   },
   {
    "slug": "niall-fanning",
@@ -1208,7 +1418,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/niall-fanning-headshot.jpg",
+     "width": 129,
+     "height": 172
+    }
+   }
   },
   {
    "slug": "noah-finlay",
@@ -1248,7 +1465,14 @@
      "height": 600,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/jackson-flight-headshot.jpg",
+     "width": 294,
+     "height": 392
+    }
+   }
   },
   {
    "slug": "jackson-fontaine",
@@ -1272,7 +1496,14 @@
      "height": 199,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/jackson-fontaine-headshot.jpg",
+     "width": 114,
+     "height": 152
+    }
+   }
   },
   {
    "slug": "lucas-fontaine",
@@ -1295,7 +1526,14 @@
      "height": 750,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/lucas-fontaine-headshot.jpg",
+     "width": 432,
+     "height": 576
+    }
+   }
   },
   {
    "slug": "cam-frear",
@@ -1333,7 +1571,14 @@
      "height": 600,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/lachlan-frear-headshot.jpg",
+     "width": 321,
+     "height": 428
+    }
+   }
   },
   {
    "slug": "mitchell-frear",
@@ -1356,7 +1601,14 @@
      "height": 600,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/mitchell-frear-headshot.jpg",
+     "width": 315,
+     "height": 420
+    }
+   }
   },
   {
    "slug": "alex-gagnon",
@@ -1380,7 +1632,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/alex-gagnon-headshot.jpg",
+     "width": 129,
+     "height": 172
+    }
+   }
   },
   {
    "slug": "seamus-gallagher",
@@ -1404,7 +1663,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/seamus-gallagher-headshot.jpg",
+     "width": 135,
+     "height": 180
+    }
+   }
   },
   {
    "slug": "joel-gerard",
@@ -1427,7 +1693,14 @@
      "height": 600,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/joel-gerard-headshot.jpg",
+     "width": 342,
+     "height": 456
+    }
+   }
   },
   {
    "slug": "bridie-gibbings",
@@ -1451,7 +1724,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/bridie-gibbings-headshot.jpg",
+     "width": 111,
+     "height": 148
+    }
+   }
   },
   {
    "slug": "alexa-gibson",
@@ -1481,7 +1761,14 @@
      "height": 900,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/alexa-gibson-headshot.jpg",
+     "width": 519,
+     "height": 692
+    }
+   }
   },
   {
    "slug": "angela-godfrey",
@@ -1505,7 +1792,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/angela-godfrey-headshot.jpg",
+     "width": 87,
+     "height": 116
+    }
+   }
   },
   {
    "slug": "austin-goh",
@@ -1529,7 +1823,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/austin-goh-headshot.jpg",
+     "width": 78,
+     "height": 104
+    }
+   }
   },
   {
    "slug": "felicia-goile",
@@ -1570,7 +1871,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/lyani-goodman-headshot.jpg",
+     "width": 111,
+     "height": 148
+    }
+   }
   },
   {
    "slug": "nerhys-gordon",
@@ -1594,7 +1902,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/nerhys-gordon-headshot.jpg",
+     "width": 87,
+     "height": 116
+    }
+   }
   },
   {
    "slug": "owen-gouin",
@@ -1651,7 +1966,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/gabrielle-guerin-headshot.jpg",
+     "width": 81,
+     "height": 108
+    }
+   }
   },
   {
    "slug": "mikael-guerin",
@@ -1740,7 +2062,14 @@
      "height": 600,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/connor-harrison-headshot.jpg",
+     "width": 306,
+     "height": 408
+    }
+   }
   },
   {
    "slug": "grace-harrison",
@@ -1779,7 +2108,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/rosie-harris-headshot.jpg",
+     "width": 102,
+     "height": 136
+    }
+   }
   },
   {
    "slug": "chloe-harrop",
@@ -1887,7 +2223,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/andrew-hay-headshot.jpg",
+     "width": 117,
+     "height": 156
+    }
+   }
   },
   {
    "slug": "craig-hayes",
@@ -1928,7 +2271,14 @@
      "height": 750,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/oliver-hay-headshot.jpg",
+     "width": 489,
+     "height": 652
+    }
+   }
   },
   {
    "slug": "flynn-hayward-jones",
@@ -1952,7 +2302,14 @@
      "height": 750,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/flynn-hayward-jones-headshot.jpg",
+     "width": 297,
+     "height": 396
+    }
+   }
   },
   {
    "slug": "nash-hayward-jones",
@@ -1976,7 +2333,14 @@
      "height": 750,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/nash-hayward-jones-headshot.jpg",
+     "width": 306,
+     "height": 408
+    }
+   }
   },
   {
    "slug": "abbey-heale",
@@ -1999,7 +2363,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/abbey-heale-headshot.jpg",
+     "width": 108,
+     "height": 144
+    }
+   }
   },
   {
    "slug": "gracie-hellmrich",
@@ -2040,7 +2411,14 @@
      "height": 900,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/nico-hemming-headshot.jpg",
+     "width": 480,
+     "height": 640
+    }
+   }
   },
   {
    "slug": "garth-henare",
@@ -2064,7 +2442,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/garth-henare-headshot.jpg",
+     "width": 138,
+     "height": 184
+    }
+   }
   },
   {
    "slug": "lochlyn-henry",
@@ -2094,7 +2479,14 @@
      "height": 750,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/lochlyn-henry-headshot.jpg",
+     "width": 285,
+     "height": 380
+    }
+   }
   },
   {
    "slug": "scott-henry",
@@ -2118,7 +2510,14 @@
      "height": 750,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/scott-henry-headshot.jpg",
+     "width": 309,
+     "height": 412
+    }
+   }
   },
   {
    "slug": "lili-hidvegi",
@@ -2159,7 +2558,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/kieran-higgins-headshot.jpg",
+     "width": 114,
+     "height": 152
+    }
+   }
   },
   {
    "slug": "addison-hodge",
@@ -2183,7 +2589,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/addison-hodge-headshot.jpg",
+     "width": 102,
+     "height": 136
+    }
+   }
   },
   {
    "slug": "ivar-hoglund",
@@ -2223,7 +2636,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/jacinta-hoglund-headshot.jpg",
+     "width": 120,
+     "height": 160
+    }
+   }
   },
   {
    "slug": "caitlin-hollyer",
@@ -2246,7 +2666,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/caitlin-hollyer-headshot.jpg",
+     "width": 117,
+     "height": 156
+    }
+   }
   },
   {
    "slug": "tuhi-mareikura-hopa-thomson",
@@ -2286,7 +2713,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/george-hopkins-headshot.jpg",
+     "width": 126,
+     "height": 168
+    }
+   }
   },
   {
    "slug": "ritchie-hopkinson",
@@ -2310,7 +2744,14 @@
      "height": 750,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/ritchie-hopkinson-headshot.jpg",
+     "width": 354,
+     "height": 472
+    }
+   }
   },
   {
    "slug": "jasmine-horner-pascoe",
@@ -2367,7 +2808,14 @@
      "height": 900,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/nathan-hufnagel-headshot.jpg",
+     "width": 462,
+     "height": 616
+    }
+   }
   },
   {
    "slug": "keira-hunter",
@@ -2422,7 +2870,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/max-hurring-headshot.jpg",
+     "width": 63,
+     "height": 84
+    }
+   }
   },
   {
    "slug": "jake-hutchins",
@@ -2461,7 +2916,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/jesse-hutchins-headshot.jpg",
+     "width": 114,
+     "height": 152
+    }
+   }
   },
   {
    "slug": "katsuto-ikai",
@@ -2532,7 +2994,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/sophie-jefferies-headshot.jpg",
+     "width": 93,
+     "height": 124
+    }
+   }
   },
   {
    "slug": "sam-johnston",
@@ -2571,7 +3040,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/sef-johnston-headshot.jpg",
+     "width": 102,
+     "height": 136
+    }
+   }
   },
   {
    "slug": "jaime-jones",
@@ -2629,7 +3105,14 @@
      "height": 900,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/kyle-jonsson-headshot.jpg",
+     "width": 543,
+     "height": 724
+    }
+   }
   },
   {
    "slug": "carole-kalnins",
@@ -2668,7 +3151,14 @@
      "height": 600,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/maxim-kaluzhny-headshot.jpg",
+     "width": 339,
+     "height": 452
+    }
+   }
   },
   {
    "slug": "alan-kazhenov",
@@ -2692,7 +3182,14 @@
      "height": 900,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/alan-kazhenov-headshot.jpg",
+     "width": 468,
+     "height": 624
+    }
+   }
   },
   {
    "slug": "mana-keefe",
@@ -2732,7 +3229,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/laney-keenan-headshot.jpg",
+     "width": 126,
+     "height": 168
+    }
+   }
   },
   {
    "slug": "meimei-keith",
@@ -2772,7 +3276,14 @@
      "height": 750,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/mason-kennedy-headshot.jpg",
+     "width": 300,
+     "height": 400
+    }
+   }
   },
   {
    "slug": "joel-keogh-cope",
@@ -2796,7 +3307,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/joel-keogh-cope-headshot.jpg",
+     "width": 135,
+     "height": 180
+    }
+   }
   },
   {
    "slug": "csaba-kercso-magos",
@@ -2821,7 +3339,14 @@
      "height": 750,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/csaba-kercso-magos-headshot.jpg",
+     "width": 300,
+     "height": 400
+    }
+   }
   },
   {
    "slug": "lennox-king",
@@ -2845,7 +3370,14 @@
      "height": 750,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/lennox-king-headshot.jpg",
+     "width": 300,
+     "height": 400
+    }
+   }
   },
   {
    "slug": "isaac-koh",
@@ -2901,7 +3433,14 @@
      "height": 900,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/dima-koptev-headshot.jpg",
+     "width": 474,
+     "height": 632
+    }
+   }
   },
   {
    "slug": "stephanie-koviessen",
@@ -2926,7 +3465,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/stephanie-koviessen-headshot.jpg",
+     "width": 93,
+     "height": 124
+    }
+   }
   },
   {
    "slug": "steph-koviessen",
@@ -2966,7 +3512,14 @@
      "height": 750,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/ondrej-kozak-headshot.jpg",
+     "width": 384,
+     "height": 512
+    }
+   }
   },
   {
    "slug": "wilson-kushniruk",
@@ -2990,7 +3543,14 @@
      "height": 900,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/wilson-kushniruk-headshot.jpg",
+     "width": 477,
+     "height": 636
+    }
+   }
   },
   {
    "slug": "catriona-lamb",
@@ -3030,7 +3590,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/tessa-langman-headshot.jpg",
+     "width": 81,
+     "height": 108
+    }
+   }
   },
   {
    "slug": "rudolfs-lapsa",
@@ -3054,7 +3621,14 @@
      "height": 900,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/rudolfs-lapsa-headshot.jpg",
+     "width": 534,
+     "height": 712
+    }
+   }
   },
   {
    "slug": "jc-lavoie",
@@ -3093,7 +3667,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/edward-lawrence-headshot.jpg",
+     "width": 102,
+     "height": 136
+    }
+   }
   },
   {
    "slug": "isla-lawrence",
@@ -3214,7 +3795,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/indie-lewis-headshot.jpg",
+     "width": 123,
+     "height": 164
+    }
+   }
   },
   {
    "slug": "jack-lewis",
@@ -3237,7 +3825,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/jack-lewis-headshot.jpg",
+     "width": 111,
+     "height": 148
+    }
+   }
   },
   {
    "slug": "rebecca-lilly",
@@ -3261,7 +3856,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/rebecca-lilly-headshot.jpg",
+     "width": 120,
+     "height": 160
+    }
+   }
   },
   {
    "slug": "camryn-linton",
@@ -3284,7 +3886,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/camryn-linton-headshot.jpg",
+     "width": 111,
+     "height": 148
+    }
+   }
   },
   {
    "slug": "samuel-loiselle",
@@ -3308,7 +3917,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/samuel-loiselle-headshot.jpg",
+     "width": 57,
+     "height": 76
+    }
+   }
   },
   {
    "slug": "harry-louw",
@@ -3332,7 +3948,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/harry-louw-headshot.jpg",
+     "width": 132,
+     "height": 176
+    }
+   }
   },
   {
    "slug": "joshua-louw",
@@ -3356,7 +3979,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/joshua-louw-headshot.jpg",
+     "width": 147,
+     "height": 196
+    }
+   }
   },
   {
    "slug": "markus-macdonald",
@@ -3380,7 +4010,14 @@
      "height": 750,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/markus-macdonald-headshot.jpg",
+     "width": 495,
+     "height": 660
+    }
+   }
   },
   {
    "slug": "harrison-macharg",
@@ -3470,7 +4107,14 @@
      "height": 750,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/stephen-mawson-headshot.jpg",
+     "width": 312,
+     "height": 416
+    }
+   }
   },
   {
    "slug": "rikki-lee-mclean",
@@ -3558,7 +4202,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/james-moore-headshot.jpg",
+     "width": 81,
+     "height": 108
+    }
+   }
   },
   {
    "slug": "sierra-morgulis",
@@ -3582,7 +4233,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/sierra-morgulis-headshot.jpg",
+     "width": 78,
+     "height": 104
+    }
+   }
   },
   {
    "slug": "michael-morrissey",
@@ -3606,7 +4264,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/michael-morrissey-headshot.jpg",
+     "width": 132,
+     "height": 176
+    }
+   }
   },
   {
    "slug": "evelyn-mu",
@@ -3729,7 +4394,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/joe-orr-headshot.jpg",
+     "width": 69,
+     "height": 92
+    }
+   }
   },
   {
    "slug": "kristyn-ouimet",
@@ -3770,7 +4442,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/eli-seo-jun-paek-headshot.jpg",
+     "width": 144,
+     "height": 192
+    }
+   }
   },
   {
    "slug": "makayla-pang",
@@ -3810,7 +4489,14 @@
      "height": 750,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/shakayden-pang-headshot.jpg",
+     "width": 381,
+     "height": 508
+    }
+   }
   },
   {
    "slug": "rachel-park",
@@ -3866,7 +4552,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/steph-patchett-headshot.jpg",
+     "width": 75,
+     "height": 100
+    }
+   }
   },
   {
    "slug": "brooke-patron",
@@ -3924,7 +4617,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/manuella-sanches-pedrosa-headshot.jpg",
+     "width": 99,
+     "height": 132
+    }
+   }
   },
   {
    "slug": "tayla-potter",
@@ -3996,7 +4696,14 @@
      "height": 750,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/eythan-prendergast-headshot.jpg",
+     "width": 282,
+     "height": 376
+    }
+   }
   },
   {
    "slug": "caleb-price",
@@ -4019,7 +4726,14 @@
      "height": 750,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/caleb-price-headshot.jpg",
+     "width": 438,
+     "height": 584
+    }
+   }
   },
   {
    "slug": "anton-purver",
@@ -4074,7 +4788,14 @@
      "height": 900,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/leon-quigley-headshot.jpg",
+     "width": 480,
+     "height": 640
+    }
+   }
   },
   {
    "slug": "declan-quinn",
@@ -4132,7 +4853,14 @@
      "height": 900,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/joshua-rawiri-headshot.jpg",
+     "width": 474,
+     "height": 632
+    }
+   }
   },
   {
    "slug": "daniel-reason",
@@ -4156,7 +4884,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/daniel-reason-headshot.jpg",
+     "width": 147,
+     "height": 196
+    }
+   }
   },
   {
    "slug": "mason-rees",
@@ -4180,7 +4915,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/mason-rees-headshot.jpg",
+     "width": 135,
+     "height": 180
+    }
+   }
   },
   {
    "slug": "liliana-reeves",
@@ -4221,7 +4963,14 @@
      "height": 750,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/alexander-regan-headshot.jpg",
+     "width": 306,
+     "height": 408
+    }
+   }
   },
   {
    "slug": "noah-reid",
@@ -4307,7 +5056,14 @@
      "height": 600,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/jack-robbie-headshot.jpg",
+     "width": 318,
+     "height": 424
+    }
+   }
   },
   {
    "slug": "kaleb-rock",
@@ -4378,7 +5134,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/ollie-rout-headshot.jpg",
+     "width": 114,
+     "height": 152
+    }
+   }
   },
   {
    "slug": "axel-ruski-jones",
@@ -4419,7 +5182,14 @@
      "height": 199,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/ollie-ruski-jones-headshot.jpg",
+     "width": 114,
+     "height": 152
+    }
+   }
   },
   {
    "slug": "jessica-ryall",
@@ -4443,7 +5213,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/jessica-ryall-headshot.jpg",
+     "width": 108,
+     "height": 144
+    }
+   }
   },
   {
    "slug": "paige-salay",
@@ -4531,7 +5308,14 @@
      "height": 750,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/remy-sandoy-headshot.jpg",
+     "width": 387,
+     "height": 516
+    }
+   }
   },
   {
    "slug": "bridey-sangster",
@@ -4570,7 +5354,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/toby-schuck-headshot.jpg",
+     "width": 123,
+     "height": 164
+    }
+   }
   },
   {
    "slug": "andrei-serikov",
@@ -4594,7 +5385,14 @@
      "height": 900,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/andrei-serikov-headshot.jpg",
+     "width": 480,
+     "height": 640
+    }
+   }
   },
   {
    "slug": "vadim-sevenier",
@@ -4635,7 +5433,14 @@
      "height": 199,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/reagyn-shattock-headshot.jpg",
+     "width": 93,
+     "height": 124
+    }
+   }
   },
   {
    "slug": "hannah-shields",
@@ -4690,7 +5495,14 @@
      "height": 900,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/luke-simon-headshot.jpg",
+     "width": 519,
+     "height": 692
+    }
+   }
   },
   {
    "slug": "jaden-skipper",
@@ -4735,7 +5547,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/millicent-smith-headshot.jpg",
+     "width": 93,
+     "height": 124
+    }
+   }
   },
   {
    "slug": "josh-steen",
@@ -4774,7 +5593,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/luke-stegmann-headshot.jpg",
+     "width": 81,
+     "height": 108
+    }
+   }
   },
   {
    "slug": "benjamin-stephen",
@@ -4798,7 +5624,14 @@
      "height": 750,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/benjamin-stephen-headshot.jpg",
+     "width": 297,
+     "height": 396
+    }
+   }
   },
   {
    "slug": "cameron-stephen",
@@ -4837,7 +5670,14 @@
      "height": 750,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/sebastian-stephen-headshot.jpg",
+     "width": 288,
+     "height": 384
+    }
+   }
   },
   {
    "slug": "zachery-stephen",
@@ -4861,7 +5701,14 @@
      "height": 750,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/zachery-stephen-headshot.jpg",
+     "width": 294,
+     "height": 392
+    }
+   }
   },
   {
    "slug": "quintin-steytler",
@@ -4917,7 +5764,14 @@
      "height": 199,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/jessie-strain-headshot.jpg",
+     "width": 84,
+     "height": 112
+    }
+   }
   },
   {
    "slug": "joanna-styles",
@@ -4988,7 +5842,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/luc-taillon-headshot.jpg",
+     "width": 99,
+     "height": 132
+    }
+   }
   },
   {
    "slug": "luke-tappin",
@@ -5012,7 +5873,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/luke-tappin-headshot.jpg",
+     "width": 117,
+     "height": 156
+    }
+   }
   },
   {
    "slug": "erin-thomas",
@@ -5069,7 +5937,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/timothy-thomas-headshot.jpg",
+     "width": 123,
+     "height": 164
+    }
+   }
   },
   {
    "slug": "jake-thompson",
@@ -5141,7 +6016,14 @@
      "height": 900,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/stefan-thueler-headshot.jpg",
+     "width": 495,
+     "height": 660
+    }
+   }
   },
   {
    "slug": "zoe-thurston",
@@ -5197,7 +6079,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/cameron-trew-headshot.jpg",
+     "width": 105,
+     "height": 140
+    }
+   }
   },
   {
    "slug": "sabina-tunnicliffe",
@@ -5238,7 +6127,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/jaan-turia-headshot.jpg",
+     "width": 147,
+     "height": 196
+    }
+   }
   },
   {
    "slug": "kate-vernal",
@@ -5261,7 +6157,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/kate-vernal-headshot.jpg",
+     "width": 120,
+     "height": 160
+    }
+   }
   },
   {
    "slug": "max-vesper",
@@ -5285,7 +6188,14 @@
      "height": 750,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/max-vesper-headshot.jpg",
+     "width": 288,
+     "height": 384
+    }
+   }
   },
   {
    "slug": "zac-vince",
@@ -5308,7 +6218,14 @@
      "height": 750,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/zac-vince-headshot.jpg",
+     "width": 294,
+     "height": 392
+    }
+   }
   },
   {
    "slug": "sabine-vockins",
@@ -5503,7 +6420,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/logan-willis-headshot.jpg",
+     "width": 141,
+     "height": 188
+    }
+   }
   },
   {
    "slug": "regan-wilson",
@@ -5526,7 +6450,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/regan-wilson-headshot.jpg",
+     "width": 126,
+     "height": 168
+    }
+   }
   },
   {
    "slug": "lennart-wimmer",
@@ -5550,7 +6481,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/lennart-wimmer-headshot.jpg",
+     "width": 111,
+     "height": 148
+    }
+   }
   },
   {
    "slug": "nicholas-winchester",
@@ -5573,7 +6511,14 @@
      "height": 900,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/nicholas-winchester-headshot.jpg",
+     "width": 462,
+     "height": 616
+    }
+   }
   },
   {
    "slug": "samantha-winder",
@@ -5597,7 +6542,14 @@
      "height": 200,
      "season": 2026
     }
-   ]
+   ],
+   "images": {
+    "headshot": {
+     "file": "photos-2027/samantha-winder-headshot.jpg",
+     "width": 138,
+     "height": 184
+    }
+   }
   },
   {
    "slug": "peter-zhang",

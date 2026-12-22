@@ -12,7 +12,7 @@ function statLine(p,code){var r=H.role(p,code);if(!r)return'';
   var g=r.position==='G'?H.line(H.S.goalies,p.slug,code,'regular'):null;if(g)return g.w+'-'+g.l+', '+H.gaa(g)+' GAA, '+H.sv(g);
   if(r.position==='G')return'';
   var s=H.line(H.S.skaters,p.slug,code,'regular');return s?s.gp+' GP, '+s.g+' G, '+s.a+' A, '+(s.g+s.a)+' PTS':'';}
-function pic(p,c,no,big){var u=H.photo(p.slug);return '<span class="'+(big?'big':'pic')+' slr" style="--c:'+(u?'#2B323C':no?c.panel:c.tile)+'">'+(u?'<img src="'+u+'" alt="'+(big?'Photo of '+esc(p.name):'')+'" loading="lazy" decoding="async">':no?'#'+no:'<img class="crest" src="'+H.crest(c)+'" alt="">')+'</span>';}
+function pic(p,c,no,big){var h=p.images&&p.images.headshot,u=h?H.pwRoot+h.file:H.photo(p.slug);return '<span class="'+(big?'big':'pic')+' slr" style="--c:'+(u?'#2B323C':no?c.panel:c.tile)+'">'+(u?'<img src="'+u+'" alt="'+(big?'Photo of '+esc(p.name):'')+'" loading="lazy" decoding="async">':no?'#'+no:'<img class="crest" src="'+H.crest(c)+'" alt="">')+'</span>';}
 function what(r){return r.role==='player'?[r.number?'#'+r.number:'',H.POS[r.position]||'Player'].filter(Boolean).join(' '):T.title(r);}
 function card(p,r,c){var ln=r.role==='player'?statLine(p,c.code):'';
   return '<button class="pc" type="button" data-p="'+esc(p.slug)+'">'+pic(p,c,r.role==='player'?r.number:null)+'<span class="tx"><b>'+esc(p.name)+'</b><span class="m">'+esc(what(r))+(p.age!=null?', age '+p.age:'')+'</span>'+(ln?'<span class="s">'+ln+'</span>':'')+'</span></button>';}
@@ -33,19 +33,35 @@ function draw(){
 }
 f.addEventListener('input',draw);f.addEventListener('submit',function(e){e.preventDefault();});
 
+/* pop-up: every picture of a player, in this order: headshot, photos, banner cut-out, lower third cut-out */
+function shots(p){var m=p.images||{},l=[];function add(f,label,cut){if(f)l.push({f:f,label:label,cut:cut});}
+  add(m.headshot,'Headshot');p.photos.forEach(function(f,i){add(f,'Photo '+(i+1));});add(m.banner,'Banner cut-out',true);add(m.l3,'Lower third cut-out',true);return l;}
+function shot(x,p){var f=x.f,u=H.pwRoot+f.file,n=f.file.split('/').pop();
+  return '<li><a class="im'+(x.cut?' cut':'')+'" href="'+esc(u)+'" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="'+esc(u)+'" width="'+f.width+'" height="'+f.height+'" alt=""></a><p class="lb"><b>'+x.label+'</b><span>'+f.width+' × '+f.height+' px'+(f.season?', '+f.season:'')+'</span></p><p class="fn"><a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(n)+'</a></p><p class="acts">'+
+    H.cbtn('Copy link',H.pwAbs(f.file),n+': link copied','').replace('<button ','<button aria-label="Copy link to '+esc(n)+'" ')+'<a class="btn sl quiet" href="'+esc(u)+'" download="'+esc(n)+'" aria-label="Download '+esc(n)+'">Download</a></p></li>';}
+/* pictures in a row, by the width of the window. When it does not all fit, the pop-up is a full page (class full), and that page scrolls */
+function fit(){if(!dlg||!dlg.open||!dlg.classList.contains('px'))return;var n=+dlg.dataset.n,r=Math.ceil(n/Math.max(1,Math.floor((innerWidth-50)/190)));
+  dlg.classList.remove('full');dlg.style.setProperty('--r',r);dlg.style.setProperty('--n',Math.ceil(n/r));
+  if(innerWidth<=760||innerHeight<560||dlg.scrollHeight>dlg.clientHeight+1)dlg.classList.add('full');}
+addEventListener('resize',fit);
 var dlg;
 function open(slug){
   var p=H.person[slug];if(!p)return;
   if(!dlg){dlg=document.createElement('dialog');dlg.setAttribute('aria-labelledby','dn');document.body.appendChild(dlg);dlg.addEventListener('click',function(e){if(e.target===dlg||e.target.closest('.x'))dlg.close();});}
-  var r0=p.roles[0],c0=H.by[r0.team],ph=p.photos[0],tb='';
+  var r0=p.roles[0],c0=H.by[r0.team],ss=shots(p),n=ss.length,tb='';
   var sk=[],gl=[];['regular','playoffs'].forEach(function(part){p.roles.forEach(function(r){if(r.role!=='player')return;var lab=H.PART[part]+(p.roles.filter(function(x){return x.role==='player';}).length>1?', '+r.team:'');
     if(r.position==='G'){var g=H.line(H.S.goalies,slug,r.team,part);if(g)gl.push('<tr><td class="l">'+lab+'</td><td>'+g.gp+'</td><td>'+g.w+'-'+g.l+'</td><td>'+H.sv(g)+'</td><td>'+H.gaa(g)+'</td><td>'+g.so+'</td></tr>');}
     else{var s=H.line(H.S.skaters,slug,r.team,part);if(s)sk.push('<tr><td class="l">'+lab+'</td><td>'+s.gp+'</td><td>'+s.g+'</td><td>'+s.a+'</td><td><b>'+(s.g+s.a)+'</b></td><td>'+s.pim+'</td></tr>');}});});
   if(gl.length)tb+='<table><thead><tr><th class="l">'+H.stats+'</th><th>GP</th><th>W-L</th><th>SV%</th><th>GAA</th><th>SO</th></tr></thead><tbody>'+gl.join('')+'</tbody></table>';
   if(sk.length)tb+='<table><thead><tr><th class="l">'+H.stats+'</th><th>GP</th><th>G</th><th>A</th><th>PTS</th><th>PIM</th></tr></thead><tbody>'+sk.join('')+'</tbody></table>';
-  dlg.innerHTML='<div class="dl">'+pic(p,c0,r0.role==='player'?r0.number:null,true)+'<div class="tx"><h2 id="dn" tabindex="-1" autofocus>'+esc(p.name)+'</h2>'+(p.say?'<p class="say">'+esc(p.say)+(p.say_note?' ('+esc(p.say_note)+')':'')+'</p>':'')+'<div class="roles">'+p.roles.map(function(r){return '<div><a href="'+H.page(H.by[r.team].slug)+'">'+esc(H.by[r.team].name)+'</a>, '+esc(what(r))+'</div>';}).join('')+(p.age!=null?'<div>Age '+p.age+'</div>':'')+'</div>'+tb+
-    '<div class="acts">'+(ph?'<a class="btn sl" href="'+H.pwRoot+ph.file+'" download>Download photo</a>'+H.cbtn('Copy photo link',H.pwAbs(ph.file),'Photo link copied'):'')+H.cbtn('Copy player link',H.pwAbs('?player='+slug),'Player link copied')+'</div><p class="fine">'+(ph?ph.season+' photo, '+ph.width+' × '+ph.height+' px':'No photo yet.')+'</p></div></div><button class="x" type="button" aria-label="Close"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16" stroke="currentColor" stroke-width="2.6"/></svg></button>';
-  dlg.showModal();
+  var name='<h2 id="dn" tabindex="-1" autofocus>'+esc(p.name)+'</h2>'+(p.say?'<p class="say">'+esc(p.say)+(p.say_note?' ('+esc(p.say_note)+')':'')+'</p>':''),
+    about='<div class="roles">'+p.roles.map(function(r){return '<div><a href="'+H.page(H.by[r.team].slug)+'">'+esc(H.by[r.team].name)+'</a>, '+esc(what(r))+'</div>';}).join('')+(p.age!=null?'<div>Age '+p.age+'</div>':'')+'</div>',
+    link='<div class="acts">'+H.cbtn('Copy player link',H.pwAbs('?player='+slug),'Player link copied')+'</div>',
+    x='<button class="x" type="button" aria-label="Close"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16" stroke="currentColor" stroke-width="2.6"/></svg></button>';
+  dlg.className=n?'px':'';dlg.dataset.n=n;dlg.style.setProperty('--t',sk.length+gl.length+(sk.length?1:0)+(gl.length?1:0));
+  dlg.innerHTML=n?'<div class="px-h" style="--bar:'+c0.bar+';--half:'+c0.panel+'">'+H.tile(c0)+'<div>'+name+'</div>'+x+'</div><ul class="px-g">'+ss.map(function(q){return shot(q,p);}).join('')+'</ul><div class="px-f"><div>'+about+link+'</div>'+(tb?'<div>'+tb+'</div>':'')+'</div>'
+    :'<div class="dl">'+pic(p,c0,r0.role==='player'?r0.number:null,true)+'<div class="tx">'+name+about+tb+link+'<p class="fine">No photo yet.</p></div></div>'+x;
+  dlg.showModal();dlg.scrollTop=0;fit();
 }
 document.addEventListener('click',function(e){var b=e.target.closest('[data-p]');if(b)open(b.dataset.p);});
 draw();

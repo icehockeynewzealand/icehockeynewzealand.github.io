@@ -98,7 +98,8 @@ Each `.js` data file holds the same data as the `.json` file beside it. Change b
 
 ## Photo links are permanent
 
-- Photos: `/pw27/photos-2027/first-last-01.jpg`, then `-02.jpg` and up.
+- Photos: `/pw27/photos-2027/first-last-01.jpg`, then `-02.jpg` and up. These are the files as they came.
+- Headshots: `/pw27/photos-2027/first-last-headshot.jpg`. One for each player with a photo: 3 wide by 4 high, face in the middle, not enlarged.
 - Lowercase, with hyphens and no macrons or accents. A second person with the same name gets `-2` after the name.
 - Never move, rename or remove a published photo. After a name change, add a new link and keep the old one.
 - Next season gets its own folder, `/pw28/`. This one stays.

@@ -286,3 +286,52 @@ dialog::backdrop{background:rgba(4,5,7,.8)}
 @page{size:A4 portrait;margin:0}
 @media screen and (max-width:360px){.sheet{padding:14px 8px}.sheet td,.sheet th{padding-left:2px;padding-right:2px}}
 @media print{html,body.sheet-page{background:#fff}.sheet{margin:0;max-width:none;min-height:0;height:296mm;overflow:hidden}.sheet.test{display:none}}
+
+/* ==== player pop-up: all pictures of a player (start) ==== */
+.pc .pic img:not(.crest){object-position:50% 12%}
+dialog.px{width:min(calc(100vw - 24px),max(760px,calc(var(--n)*282px + 40px)));overflow:hidden;--im:clamp(104px,calc((100dvh - 336px - var(--t)*32px - (var(--r) - 1)*124px)/var(--r)),330px)}
+.px-h{display:flex;align-items:center;gap:18px;min-height:72px;background:linear-gradient(90deg,var(--bar) 0,var(--bar) 55%,var(--half))}
+.px-h .tile{--h:72px;width:118px;clip-path:polygon(0 0,100% 0,calc(100% - var(--s)) 100%,0 100%);padding-right:10px}
+.px-h>div{min-width:0;padding:10px 64px 10px 0}
+.px-h h2{font-weight:800;font-size:29px;line-height:1.02;text-transform:uppercase;transform:skewX(-12deg);transform-origin:0 100%;overflow-wrap:anywhere}
+.px-h h2:focus-visible,.dl h2:focus-visible{outline:0}
+.px-h .say{font-size:15px;font-weight:600;color:rgba(255,255,255,.9);margin-top:5px}
+.px-h .x{top:14px;right:14px;background:rgba(7,8,11,.55)}
+.px-h .x:hover{background:rgba(7,8,11,.85)}
+.px-g{display:grid;gap:16px 14px;grid-template-columns:repeat(var(--n),minmax(0,1fr));padding:16px 20px 0}
+.px-g li{min-width:0;display:flex;flex-direction:column}
+.px-g .im{display:grid;place-items:center;height:var(--im);background:#2B323C;overflow:hidden}
+.px-g .im img{display:block;width:100%;height:100%;min-height:0;object-fit:contain}
+/* light and dark squares under a cut-out: they show what is transparent, and every edge */
+.px-g .im.cut{background:repeating-conic-gradient(#8D97A4 0 25%,#A9B2BD 0 50%) 0 0/18px 18px}
+.px-g .lb{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;margin-top:9px;font-size:14px;line-height:1.25}
+.px-g .lb b{font-weight:800;font-size:15px}
+.px-g .lb span{color:var(--lab);font-weight:600;font-variant-numeric:tabular-nums}
+.px-g .fn{margin:3px 0 9px;font-size:15px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
+.px-g .fn a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.px-g .fn a:hover{color:#fff;text-decoration-thickness:2px}
+.px-g .acts{margin-top:auto;gap:5px}
+.px-g .btn{--h:36px;padding:0 16px;font-size:14px}
+.px-f{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:14px 28px;align-items:start;margin-top:16px;padding:14px 20px 18px;background:#0F1217}
+.px-f .roles{display:grid;gap:2px;font-weight:700;font-size:15px}
+.px-f .roles a{font-weight:800}
+.px-f .acts{margin-top:10px}
+.px-f table{font-size:15px}
+.px-f table+table{margin-top:10px}
+.px-f th{padding:6px 8px}
+.px-f td{padding:5px 8px}
+/* a phone, a very low window, or many pictures: the pop-up is a full page, and that page scrolls */
+html:has(dialog.full[open]){overflow:hidden}
+dialog.px.full{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;overflow:auto;--im:min(62vw,260px)}
+.full .px-h{gap:12px;min-height:64px}
+.full .px-h .tile{--h:64px;width:84px}
+.full .px-h h2{font-size:23px}
+.full .px-h .say{font-size:14px}
+.full .px-h .x{position:fixed;z-index:2;top:10px;right:10px;background:#0B0D11}
+.full .px-g{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:26px 14px;padding:16px 16px 0}
+.full .px-g .btn{--h:44px;padding:0 20px;font-size:15px}
+.full .px-f{margin-top:26px;padding:18px 16px 28px}
+.full .px-f .btn{--h:44px}
+@media (max-width:760px){.px-f{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:420px){.px-f table{font-size:14px}.px-f th,.px-f td{padding:6px 4px}}
+/* ==== player pop-up (end) ==== */
