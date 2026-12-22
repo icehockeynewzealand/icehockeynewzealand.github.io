@@ -39,7 +39,7 @@ body.window{background:#07080B}
 .num{font-weight:800;font-variant-numeric:tabular-nums}
 .hd{position:absolute;left:0;top:0;width:1840px;height:200px}
 .hd .mk{position:absolute;left:0;top:52px;height:120px;width:360px;background:var(--graph);display:flex;align-items:center;justify-content:center;padding-right:30px}
-.hd .mk img{max-height:74px;max-width:250px}
+.hd .mk img:not(.crest){height:57px;width:auto} /* both league marks: the same letter height */
 .hd .mk img.crest{max-height:112px;max-width:300px}
 .hd .tt{position:absolute;left:400px;top:48px}
 .hd .tab{display:inline-block;background:var(--ice);color:var(--base);font-size:21px;font-weight:800;letter-spacing:.12em;padding:7px 22px 6px;text-transform:uppercase}

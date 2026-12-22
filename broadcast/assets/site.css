@@ -24,7 +24,8 @@ img{max-width:100%}
 .tb-w{max-width:1280px;margin:0 auto;padding:0 12px;display:flex;align-items:stretch}
 .tb{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;height:52px;padding:0 8px;font-size:14px;font-weight:700;color:var(--lab);text-decoration:none;box-shadow:inset 0 0 0 0 var(--c,var(--ice))}
 .tb img{width:22px;height:22px;object-fit:contain}
-.tb.lgx img{width:auto;height:19px}.tb.lgx[href*=nzwihl] img{height:15px}
+/* league marks: always the same letter height, so the only difference is the W */
+.tb.lgx img{width:auto;height:15px}
 .tb:hover{color:#fff;background:var(--graph)}
 .tb[aria-current]{color:#fff;background:var(--graph);box-shadow:inset 0 -4px 0 0 var(--c,var(--ice))}
 .tb:focus-visible{outline-offset:-3px}
@@ -50,10 +51,9 @@ img{max-width:100%}
 .mast>i:nth-child(3){right:40%;width:44px;background:rgba(255,255,255,.02)}
 .mast .in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px 34px;align-items:center;padding-block:18px}
 .mast .mk{--h:92px;height:var(--h);--b:max(24px,calc((100vw - 1280px)/2 + 24px));min-width:calc(212px + var(--b));margin-left:calc(var(--b)*-1);padding:0 40px 0 var(--b);display:flex;align-items:center;justify-content:center;gap:16px;background:var(--graph)}
-.mast .mk img{height:50px;width:auto;object-fit:contain}
+.mast .mk img{height:39px;width:auto;object-fit:contain}
 .mast .mk.two-marks{flex-direction:column;gap:8px;align-items:flex-start}
-.mast .mk.two-marks img{height:32px}
-.mast .mk.two-marks img+img{height:23px}
+.mast .mk.two-marks img{height:26px}
 .tab{--h:30px;display:inline-flex;align-items:center;height:var(--h);padding:0 20px;background:var(--acc,var(--ice));color:var(--onacc,var(--base));font-size:15px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
 .mast h1{font-weight:800;font-size:clamp(28px,3.6vw,46px);line-height:.98;letter-spacing:-.01em;text-transform:uppercase;transform:skewX(-12deg);transform-origin:0 100%;margin-top:7px;text-wrap:balance}
 .mast .sub{margin-top:8px;font-size:16px;font-weight:600;color:var(--ice)}
@@ -319,8 +319,7 @@ dialog::backdrop{background:rgba(4,5,7,.8)}
 .front{overflow:hidden;min-height:100vh;display:grid;place-items:center;background:radial-gradient(900px 520px at 30% 20%,#20262F 0,rgba(32,38,47,0) 70%),var(--base)}
 .front main{width:min(720px,100% - 48px);overflow:hidden;padding:48px 0}
 .front .marks{display:flex;flex-wrap:wrap;gap:18px 34px;align-items:center}
-.front .marks img{height:52px;width:auto}
-.front .marks img+img{height:38px}
+.front .marks img{height:42px;width:auto}
 .front h1{width:fit-content;text-wrap:balance;font-weight:800;font-size:clamp(34px,7vw,60px);line-height:1;text-transform:uppercase;transform:skewX(-12deg);transform-origin:0 100%;margin-top:34px}
 .front ul{display:grid;gap:8px;margin-top:34px}
 .front li a{display:block;background:var(--graph);padding:20px 24px;text-decoration:none}
@@ -367,8 +366,8 @@ dialog::backdrop{background:rgba(4,5,7,.8)}
  .mast .in,.mast.club .in{grid-template-columns:auto minmax(0,1fr);gap:14px 18px;padding-block:18px 20px}
  .mast .tt{display:contents}.mast .tab{justify-self:start}.mast h1,.mast.club h1{grid-column:1/-1;margin-top:4px;width:fit-content;max-width:calc(100% - 16px);font-size:clamp(27px,7.8vw,42px)}.mast .sub,.mast.club .sub{grid-column:1/-1;margin-top:0;font-size:16px}
  .mast .mk{--h:64px;min-width:0;margin-left:-16px;padding:0 26px 0 16px;gap:10px}
- .mast .mk img{height:32px}
- .mast .mk.two-marks img{height:22px}.mast .mk.two-marks img+img{height:16px}
+ .mast .mk img{height:28px}
+ .mast .mk.two-marks img{height:18px}
  .mast.club .mk{--h:76px}.mast.club .mk img{height:60px;max-width:96px}
  .mast .rt{grid-column:1/-1;justify-items:start;text-align:left;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:0}
  .mast .rt:empty{display:none}

@@ -95,7 +95,7 @@ The links to these files end with a version, such as `site.js?v=2d7c4d15`: the f
 | `broadcast/assets/pages/` | One script for each kind of page |
 | `broadcast/data/2027/` | The 2027 schedule |
 | `broadcast/data/2026/` | Results, box scores and figures from 2026, as stand-ins |
-| `broadcast/assets/crests/full/` | Large crests and league marks |
+| `broadcast/assets/crests/full/` | Large crests and league marks. The league marks are the letters alone, at the same letter height in both leagues. `nzihl-full-name.png` is the NZIHL mark with its full name under it. No page uses it |
 | `broadcast/assets/share/` | The pictures for shared links |
 | `broadcast/packs/crest-loops/` | Crest loop videos, one zip for each club |
 | `404.html` | The "page not found" page. GitHub Pages reads it only from the root |
