@@ -26,7 +26,13 @@ img{max-width:100%}
 .tb img{width:22px;height:22px;object-fit:contain}
 /* league marks: always the same letter height, so the only difference is the W */
 .tb.lgx img{width:auto;height:15px}
+/* every tab has slanted ends. A club's tab is its dark half, side by side, so the bar shows through as a slanted line between them */
+.tb{--h:52px;--s:calc(var(--h)*.2126);clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%)}
+.tb.cl{padding:0 11px 0 13px;margin-left:-8px;background:var(--dk);color:#fff}
+.tb.lgx+.tb.cl{margin-left:0}
 .tb:hover{color:#fff;background:var(--graph)}
+/* hover and the open page: the main colour behind the code. The crest keeps the dark one, so a red crest never sits on red */
+.tb.cl:hover,.tb.cl[aria-current]{background:linear-gradient(102deg,var(--dk) 41px,var(--bar) 41.7px)}
 .tb[aria-current]{color:#fff;background:var(--graph);box-shadow:inset 0 -4px 0 0 var(--c,var(--ice))}
 .tb:focus-visible{outline-offset:-3px}
 .tb-d{flex:0 0 1px;align-self:center;height:22px;background:var(--line);margin:0 6px;transform:skewX(-12deg)}
@@ -39,7 +45,8 @@ img{max-width:100%}
 .menu h2{font-weight:800;font-size:15px;color:var(--lab);margin:0 0 10px}
 .menu .mc{display:grid;gap:6px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
 .menu a{display:flex;align-items:center;gap:12px;min-height:52px;padding-right:12px;background:var(--graph);text-decoration:none;font-weight:800}
-.menu a:hover{background:#29303A}
+.menu a.cl{background:var(--dk)}
+.menu a:hover{background:#29303A}.menu a.cl:hover{background:var(--bar)}
 .menu a .tile{--h:52px;width:74px;clip-path:polygon(0 0,100% 0,calc(100% - var(--s)) 100%,0 100%)}
 .menu a.pl{padding:0 16px}
 
@@ -108,6 +115,11 @@ section.first{padding-top:28px}
 .acts{display:flex;flex-wrap:wrap;gap:6px}
 .btn{--h:38px;font:700 15px/1 "Clarity City",system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;min-height:var(--h);padding:0 20px;border:0;border-radius:0;background:var(--ice);color:var(--base);text-decoration:none;cursor:pointer;white-space:nowrap}
 .btn:hover{background:#fff}
+/* still or motion: a tiny mark under the words of a button, or beside a heading. A square is a picture, a triangle plays */
+.mk-still,.mk-motion{font-style:normal;display:flex;align-items:center;justify-content:center;gap:4px;font-size:10px;line-height:1;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-top:4px;opacity:.82}
+.mk-still::before{content:"";width:7px;height:6px;border:1.5px solid currentColor}
+.mk-motion::before{content:"";border-left:7px solid currentColor;border-top:4px solid transparent;border-bottom:4px solid transparent}
+.btn>span{text-align:center}th .mk-still,th .mk-motion{margin-top:3px}th.l .mk-motion{justify-content:flex-start}
 .btn.quiet{background:#313944;color:var(--fg)}
 .btn.quiet:hover{background:#434D5B}
 .tile{--h:58px;display:grid;place-items:center;height:var(--h);width:84px;background:linear-gradient(180deg,rgba(0,0,0,.26),rgba(0,0,0,0) 26%),var(--c);flex:0 0 auto}

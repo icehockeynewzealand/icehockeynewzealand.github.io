@@ -78,7 +78,9 @@ function sheet(g){return g.sheet?page('rosters/'+g.sheet):'';}
 function sheetPdf(g){return g.sheet?ROOT+'rosters/'+g.sheet+'.pdf':'';}
 function clubPdf(c){return ROOT+'rosters/'+c.slug+'.pdf';}
 function btn(label,href,cls,attr){return '<a class="btn sl '+(cls||'')+'" href="'+href+'"'+(attr||'')+'>'+esc(label)+'</a>';}
-function cbtn(label,url,said,cls){return '<button class="btn sl '+(cls==null?'quiet':cls)+'" type="button" data-copy="'+esc(url)+'"'+(said?' data-said="'+esc(said)+'"':'')+'>'+esc(label)+'</button>';}
+/* the tiny mark on a graphic's button: a still picture, or motion */
+var mark=function(k){return '<i class="mk-'+k+'">'+(k==='still'?'Still':'Motion')+'</i>';};
+function cbtn(label,url,said,cls,k){return '<button class="btn sl '+(cls==null?'quiet':cls)+'" type="button" data-copy="'+esc(url)+'"'+(said?' data-said="'+esc(said)+'"':'')+'>'+(k?'<span>'+esc(label)+mark(k)+'</span>':esc(label))+'</button>';}
 var GRAPHIC={'standings':'Standings','scoring-leaders':'Scoring leaders','goaltenders':'Goaltenders','team-leaders':'Team leaders'};
 function png(kind,who,size){return 'graphics/png/'+kind+'-'+who+'-'+size+'.png';}
 /* what the figures in the graphics cover: the season is over, or the date of the last game in them */
@@ -86,7 +88,7 @@ function fresh(){return S.regularFinal?STATS+' regular season, final':S.through?
 /* figure(kind, league key or club slug, name): preview, then the links a producer needs */
 function figure(kind,who,name){
   var live='graphics/'+kind+'/'+who,t=GRAPHIC[kind]+', '+name;
-  return '<figure class="fig"><a href="'+page(live)+'" title="Open the live page"><img src="'+ROOT+png(kind,who,1840)+'" width="1840" height="1000" loading="lazy" alt="'+esc(t)+'"></a>'+(kind==='standings'&&window.HK.T?'<div class="ph">'+window.HK.T.standings(LG[who.toUpperCase()])+'</div>':'')+'<figcaption><b>'+esc(name)+'<small>'+fresh()+'</small>'+'</b><span class="cpy"><em class="hide-s">Copy link</em>'+cbtn('1920 × 1080',abs(png(kind,who,1920)),t+': 1920 × 1080 link copied','')+cbtn('1840 × 1000',abs(png(kind,who,1840)),t+': 1840 × 1000 link copied')+cbtn('Live page',abs(live+'/'),t+': live page link copied')+'</span></figcaption></figure>';
+  return '<figure class="fig"><a href="'+page(live)+'" title="Open the live page"><img src="'+ROOT+png(kind,who,1840)+'" width="1840" height="1000" loading="lazy" alt="'+esc(t)+'"></a>'+(kind==='standings'&&window.HK.T?'<div class="ph">'+window.HK.T.standings(LG[who.toUpperCase()])+'</div>':'')+'<figcaption><b>'+esc(name)+'<small>'+fresh()+'</small>'+'</b><span class="cpy"><em class="hide-s">Copy link</em>'+cbtn('1920 × 1080',abs(png(kind,who,1920)),t+': 1920 × 1080 still, link copied','','still')+cbtn('1840 × 1000',abs(png(kind,who,1840)),t+': 1840 × 1000 still, link copied',null,'still')+cbtn('Live page',abs(live+'/'),t+': live page, link copied',null,'motion')+'</span></figcaption></figure>';
 }
 var MARKS='<img src="'+crest(LG.NZIHL)+'" alt="NZIHL"><img src="'+crest(LG.NZWIHL)+'" alt="NZWIHL">';
 /* mast(options): the header of every page, built like a 2027 graphic. It names what the page is about.
@@ -111,10 +113,10 @@ function bar(){
   var h='<a class="tb"'+on('portal')+' href="'+page('')+'">Portal</a><a class="tb"'+on('rosters')+' href="'+page('rosters')+'">Rosters</a><a class="tb"'+on('pw')+' href="'+pw('')+'">Players</a><a class="tb"'+on('games')+' href="'+page('schedule')+'">Games</a>';
   Object.keys(LG).forEach(function(k){var l=LG[k];
     h+='<span class="tb-d"></span><a class="tb lgx"'+on(l.key)+' href="'+page(l.key)+'" title="'+esc(l.name)+'"><img src="'+crest(l)+'" alt="'+l.code+'"></a>';
-    C.filter(function(c){return c.lg===k;}).forEach(function(c){h+='<a class="tb cl"'+on(c.slug)+' style="--c:'+c.web[2]+'" href="'+page(c.slug)+'" title="'+esc(c.name)+'"><img src="'+crest(c)+'" alt="">'+c.code+'</a>';});
+    C.filter(function(c){return c.lg===k;}).forEach(function(c){h+='<a class="tb cl"'+on(c.slug)+' style="--c:'+(c.web[2]===c.bar?c.web[0]:c.web[2])+';--dk:'+c.panel+';--bar:'+c.bar+'" href="'+page(c.slug)+'" title="'+esc(c.name)+'"><img src="'+crest(c)+'" alt="">'+c.code+'</a>';});
   });
   h+='<span class="tb-s"></span><a class="tb ops"'+on('ops')+' href="'+page('ops')+'">Ops</a><button class="tb tb-more" type="button" aria-expanded="false" aria-controls="menu"'+(by[cur]||cur==='nzihl'||cur==='nzwihl'?' aria-current="true"':'')+'><svg viewBox="0 0 18 14" aria-hidden="true"><path d="M0 1h18M0 7h18M0 13h18" stroke="currentColor" stroke-width="2.4"/></svg>Clubs</button>';
-  var mi=function(k){return '<div><h2>'+k+'</h2><div class="mc"><a class="pl" href="'+page(LG[k].key)+'">'+k+' page</a>'+C.filter(function(c){return c.lg===k;}).map(function(c){return '<a href="'+page(c.slug)+'">'+tile(c)+'<span>'+esc(c.nick.replace(/\u00a0/g,' '))+'</span></a>';}).join('')+'</div></div>';};
+  var mi=function(k){return '<div><h2>'+k+'</h2><div class="mc"><a class="pl" href="'+page(LG[k].key)+'">'+k+' page</a>'+C.filter(function(c){return c.lg===k;}).map(function(c){return '<a class="cl" style="--dk:'+c.panel+';--bar:'+c.bar+'" href="'+page(c.slug)+'">'+tile(c)+'<span>'+esc(c.nick.replace(/\u00a0/g,' '))+'</span></a>';}).join('')+'</div></div>';};
   var menu='<div class="menu" id="menu"><div class="mg">'+mi('NZIHL')+mi('NZWIHL')+'</div><div class="mg"><div class="mc"><a class="pl" href="'+page('style-guide')+'">Style guide</a><a class="pl" href="'+page('ops')+'">Ops</a></div></div></div>';
   var n=document.createElement('nav');n.className='topbar';n.setAttribute('aria-label','Portal, leagues, clubs and Ops');n.innerHTML='<div class="tb-w">'+h+'</div>'+menu;document.body.prepend(n);
   var mb=n.querySelector('.tb-more'),mm=n.querySelector('.menu'),show=function(o){mm.toggleAttribute('data-open',o);mb.setAttribute('aria-expanded',o);};
@@ -122,6 +124,6 @@ function bar(){
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mm.hasAttribute('data-open')){show(false);mb.focus();}});
   document.addEventListener('click',function(e){if(mm.hasAttribute('data-open')&&!n.contains(e.target))show(false);});
 }
-window.HK={season:SEASON,stats:STATS,fixtures:FX,announcers:ANN,clubs:C,by:by,leagues:LG,root:ROOT,site:SITE,page:page,pw:pw,abs:abs,pwAbs:pwAbs,top:TOP,pwRoot:TOP+PW+'/',crest:crest,qs:qs,esc:esc,people:PEOPLE,person:bySlug,photo:photo,role:role,team:team,line:line,S:S,sv:sv,gaa:gaa,date:date,today:today,PART:PART,POS:POS,toast:toast,copy:copy,tile:tile,sheet:sheet,sheetPdf:sheetPdf,clubPdf:clubPdf,fresh:fresh,gameMast:gameMast,btn:btn,cbtn:cbtn,figure:figure,png:png,mast:mast,marks:MARKS,sampleTag:sampleTag,GRAPHIC:GRAPHIC};
+window.HK={mark:mark,season:SEASON,stats:STATS,fixtures:FX,announcers:ANN,clubs:C,by:by,leagues:LG,root:ROOT,site:SITE,page:page,pw:pw,abs:abs,pwAbs:pwAbs,top:TOP,pwRoot:TOP+PW+'/',crest:crest,qs:qs,esc:esc,people:PEOPLE,person:bySlug,photo:photo,role:role,team:team,line:line,S:S,sv:sv,gaa:gaa,date:date,today:today,PART:PART,POS:POS,toast:toast,copy:copy,tile:tile,sheet:sheet,sheetPdf:sheetPdf,clubPdf:clubPdf,fresh:fresh,gameMast:gameMast,btn:btn,cbtn:cbtn,figure:figure,png:png,mast:mast,marks:MARKS,sampleTag:sampleTag,GRAPHIC:GRAPHIC};
 if(!document.body.hasAttribute('data-bare'))bar();
 })();

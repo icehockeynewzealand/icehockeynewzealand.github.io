@@ -28,6 +28,9 @@ body.window{background:#07080B}
 .g .bgfx i:nth-child(6){left:1980px;animation-name:m7thinL;animation-duration:46.875s;animation-delay:-13s}
 .g .bgfx i:nth-child(7){left:-180px;animation-name:m7thinR;animation-duration:70.3125s;animation-delay:-33.75s}
 .still .bgfx i{animation-play-state:paused!important}
+/* the club watermark: 90 px along the 12 degree slash and back, 40 seconds each way. It starts in the middle, where the still picture has it */
+.g .drift{will-change:transform;animation:drift 40s ease-in-out -20s infinite alternate}
+@keyframes drift{from{transform:translate(-9.4px,44px) rotate(12deg)}to{transform:translate(9.4px,-44px) rotate(12deg)}}
 @keyframes m7panel{from{transform:translateX(0) skewX(-12deg)}to{transform:translateX(2400px) skewX(-12deg)}}
 @keyframes m7wide{from{transform:translateX(0) skewX(-12deg)}to{transform:translateX(3000px) skewX(-12deg)}}
 @keyframes m7thinR{from{transform:translateX(0) skewX(-12deg)}to{transform:translateX(2250px) skewX(-12deg)}}

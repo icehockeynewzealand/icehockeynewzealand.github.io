@@ -5,6 +5,8 @@
 (function(){
 'use strict';
 var H=window.HK,Q=H.qs,esc=H.esc,K=.2126,by=H.by;
+/* Motion. The league graphics have slow bars behind them, all the same. On Team leaders the club watermark drifts along the slash. With ?still=1 nothing moves: that is what the PNG files are */
+var STILL=!!Q.get('still'),BARS='<div class="bgfx"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>',MOVE='<div class="bg bgm"></div>'+BARS,BACK=STILL?'<div class="bg"></div>':MOVE;
 var FULL=Q.get('size')==='1920',PATCH=/^patch/.test(Q.get('crest')||'');
 var EXTRA=FULL?35:0; /* 1920 x 1080 is 35 px taller at this scale: the rows take it up */
 var s=function(h){return '--s:'+(h*K).toFixed(2)+'px';};
@@ -24,14 +26,14 @@ function head(lg,title,tab){
 function plate(c,x,y,w,h,inner,shade){
   return '<div style="position:absolute;left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+h+'px"><div class="sl" style="'+s(h)+';position:absolute;inset:0;background:rgba(201,211,224,.42)"></div><div class="sl" style="'+s(h-4)+';position:absolute;left:2px;top:2px;width:'+(w-4)+'px;height:'+(h-4)+'px;background:linear-gradient(180deg,rgba(0,0,0,.30),rgba(0,0,0,0) 24%),radial-gradient(ellipse 55% 65% at 50% 42%,rgba(255,255,255,.11),rgba(255,255,255,0) 72%),'+c.tile+';box-shadow:inset 0 '+shade+' rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center">'+inner+'</div></div>';
 }
-var none=function(lg,title,tab,msg){return '<div class="bg"></div>'+head(lg,title,tab)+'<div class="sl" style="'+s(150)+';position:absolute;left:80px;top:420px;width:1680px;height:150px;background:var(--graph);display:flex;align-items:center;justify-content:center"><span class="sk up" style="font-size:44px;font-weight:800;letter-spacing:.04em;color:var(--ice)">'+esc(msg)+'</span></div>';};
+var none=function(lg,title,tab,msg){return BACK+head(lg,title,tab)+'<div class="sl" style="'+s(150)+';position:absolute;left:80px;top:420px;width:1680px;height:150px;background:var(--graph);display:flex;align-items:center;justify-content:center"><span class="sk up" style="font-size:44px;font-weight:800;letter-spacing:.04em;color:var(--ice)">'+esc(msg)+'</span></div>';};
 
 function standings(lg){
   var rows=(H.S.standings||{})[lg.code]||[],n=rows.length,tab=YEAR+' · Regular season'+(H.S.regularFinal?' · Final':'');
   if(!n)return none(lg,'Standings',tab,'No games played yet');
   var top=262+(FULL?8:0),h=n===5?118:n<5?140:Math.floor((676-(n-1)*12)/n),gap=12+(FULL?4:0),x0=900,cw=84,PW=Math.round(h/Math.cos(12*Math.PI/180)+h*K)-4,PX=1760-PW;
   var cols=[['GP','gp'],['W','w'],['OTW','otw'],['OTL','otl'],['L','l'],['GF','gf'],['GA','ga'],['DIFF',function(r){var d=r.gf-r.ga;return (d>0?'+':'')+d;}]];
-  var o='<div class="bg bgm"></div><div class="bgfx"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>'+head(lg,'Standings',tab);
+  var o=MOVE+head(lg,'Standings',tab);
   o+=cols.map(function(c,i){return '<div class="lab" style="position:absolute;top:222px;left:'+(x0+i*cw+(i===7?20:0))+'px;width:'+cw+'px;text-align:center">'+c[0]+'</div>';}).join('')+'<div class="lab" style="position:absolute;top:222px;left:'+PX+'px;width:'+PW+'px;text-align:center">PTS</div>';
   rows.forEach(function(r,i){var c=by[r.team],y=top+i*(h+gap),nd=c.nudge;
     o+='<div class="sl" style="'+s(h)+';position:absolute;left:80px;top:'+y+'px;width:1680px;height:'+h+'px;background:'+(i===0?'#262C35':'var(--graph)')+'"></div>';
@@ -54,7 +56,7 @@ function scorers(lg){
   if(!a.length)return none(lg,'Scoring leaders',tab,'No points scored yet');
   var rk=ranks(a,function(x){return x.pts+'|'+x.g;}),Z=64/60,R=function(v){return Math.round(v*Z);};
   var top=258+(FULL?4:0),h=R(60),gap=6+(FULL?3:0),RW=R(1270),L0=Math.round((1840-RW)/2),RKW=R(96),TW=R(110),xT=L0+RKW,PW=R(96),xP=xT+TW,xN=xP+PW+R(24),NW=R(540),x0=L0+R(880),cw=R(90),PTW=R(110),xPts=L0+RW-PTW,cols=[['GP','gp'],['G','g'],['A','a']];
-  var o='<div class="bg"></div>'+head(lg,'Scoring leaders',tab)+cols.map(function(c,i){return '<div class="lab" style="position:absolute;top:222px;left:'+(x0+i*cw)+'px;width:'+cw+'px;text-align:center">'+c[0]+'</div>';}).join('')+'<div class="lab" style="position:absolute;top:222px;left:'+xPts+'px;width:'+PTW+'px;text-align:center">PTS</div>';
+  var o=BACK+head(lg,'Scoring leaders',tab)+cols.map(function(c,i){return '<div class="lab" style="position:absolute;top:222px;left:'+(x0+i*cw)+'px;width:'+cw+'px;text-align:center">'+c[0]+'</div>';}).join('')+'<div class="lab" style="position:absolute;top:222px;left:'+xPts+'px;width:'+PTW+'px;text-align:center">PTS</div>';
   a.forEach(function(p,i){var y=top+i*(h+gap);
     o+=rowBase(y,i,L0,RW,RKW,h,rk[i],R(30),R(10))+plate(p.c,xT,y,TW,h,'<div class="scCrest" style="display:flex;align-items:center;'+nudge(p.c)+'">'+crest(p.c,R(44),R(70))+'</div>','-6px 10px')+'<div style="position:absolute;left:'+xP+'px;top:'+y+'px">'+photo(p,PW,h)+'</div>';
     o+='<div class="fitx" data-w="'+NW+'" style="position:absolute;left:'+xN+'px;top:'+y+'px;height:'+h+'px;display:flex;align-items:center;gap:'+R(16)+'px;white-space:nowrap"><span class="up" style="font-size:'+R(22)+'px;font-weight:400;color:var(--lab);width:'+R(20)+'px;text-align:center">'+esc(p.pos)+'</span><span class="up" style="font-size:'+R(24)+'px;font-weight:600;color:#C9CED6;letter-spacing:.04em">'+esc(p.f)+'</span><span class="up sk" style="font-size:'+R(36)+'px;font-weight:800">'+esc(p.l)+'</span></div>';
@@ -71,7 +73,7 @@ function goalies(lg){
   var top=258+(FULL?4:0),h=R(60),gap=8+(FULL?4:0),RKW=R(80),TW=R(100),PW=R(86),NW=540,NG=30,SVW=R(108),cols=[['GP','gp',96],['W','w',96],['L','l_',96],['SO','so',96],['GAA','gas',130]],CX=[],CW=0;
   cols.forEach(function(c){CX.push(CW);CW+=c[2];});
   var RW=RKW+TW+PW+R(18)+NW+NG+CW+20+SVW,L0=Math.round((1840-RW)/2),xT=L0+RKW,xP=xT+TW,xN=xP+PW+R(18),x0=xN+NW+NG,xSv=L0+RW-SVW;
-  var o='<div class="bg"></div>'+head(lg,'Goaltenders',tab)+cols.map(function(c,i){return '<div class="lab" style="position:absolute;top:222px;left:'+(x0+CX[i])+'px;width:'+c[2]+'px;text-align:center">'+c[0]+'</div>';}).join('')+'<div class="lab" style="position:absolute;top:222px;left:'+xSv+'px;width:'+SVW+'px;text-align:center">SV%</div>';
+  var o=BACK+head(lg,'Goaltenders',tab)+cols.map(function(c,i){return '<div class="lab" style="position:absolute;top:222px;left:'+(x0+CX[i])+'px;width:'+c[2]+'px;text-align:center">'+c[0]+'</div>';}).join('')+'<div class="lab" style="position:absolute;top:222px;left:'+xSv+'px;width:'+SVW+'px;text-align:center">SV%</div>';
   a.forEach(function(p,i){var y=top+i*(h+gap);
     o+=rowBase(y,i,L0,RW,RKW,h,rk[i],F(32),R(10))+plate(p.c,xT,y,TW,h,'<div class="scCrest" style="display:flex;align-items:center;'+nudge(p.c)+'">'+crest(p.c,R(42),R(66))+'</div>','-6px 10px')+'<div style="position:absolute;left:'+xP+'px;top:'+y+'px">'+photo(p,PW,h)+'</div>';
     o+='<div class="fitx" data-w="'+NW+'" style="position:absolute;left:'+xN+'px;top:'+y+'px;height:'+h+'px;display:flex;align-items:center;gap:'+F(16)+'px;white-space:nowrap"><span class="up" style="font-size:'+F(23)+'px;font-weight:400;color:var(--lab);width:'+F(20)+'px;text-align:center">G</span><span class="up" style="font-size:'+F(25)+'px;font-weight:600;color:#C9CED6;letter-spacing:.04em">'+esc(p.f)+'</span><span class="up sk" style="font-size:'+F(38)+'px;font-weight:800">'+esc(p.l)+'</span></div>';
@@ -84,7 +86,7 @@ function teamLeaders(c){
   var tab=YEAR+' · Regular season',soft0='rgba(255,255,255,.75)',row=(c.row||c.bar)+'E2';
   var mx=function(x){return c.dark?'color-mix(in srgb,'+x+' '+Math.round(100-c.dark*100)+'%,#000)':x;};
   var o='<div style="position:absolute;inset:0;z-index:-1;background:'+(c.field||'radial-gradient(1300px 900px at 38% 58%,'+mx('color-mix(in srgb,'+c.half+' 78%,'+c.bar+')')+' 0%,'+mx(c.half)+' 60%,'+mx('color-mix(in srgb,'+c.half+' 70%,#000)')+' 100%)')+'"></div>';
-  if(c.relief){var r=c.relief;o+='<div style="position:absolute;left:'+r.l+'px;top:'+r.t+'px;width:'+r.w+'px;height:'+r.h+'px;transform:rotate(12deg);mix-blend-mode:hard-light;opacity:'+r.op+';pointer-events:none"><img src="'+H.root+'assets/graphics/relief/'+c.slug+'.png" alt="" style="width:100%;height:100%;display:block"></div>';}
+  if(c.relief){var r=c.relief;o+='<div class="'+(STILL?'':'drift')+'" style="position:absolute;left:'+r.l+'px;top:'+r.t+'px;width:'+r.w+'px;height:'+r.h+'px;transform:rotate(12deg);mix-blend-mode:hard-light;opacity:'+r.op+';pointer-events:none"><img src="'+H.root+'assets/graphics/relief/'+c.slug+'.png" alt="" style="width:100%;height:100%;display:block"></div>';}
   o+='<div class="hd"><div class="mk slr" style="'+s(120)+';background:'+(c.light?c.tile:'rgba(0,0,0,.28)')+'"><img class="crest" src="'+H.crest(c)+'" alt=""></div><div class="tt"><span class="tab sl" style="'+s(36)+';background:'+c.acc+';color:'+c.onAcc+'">'+esc(tab)+'</span><h1>Team leaders</h1></div><div class="rt">'+(SAMPLE?'<span class="si" style="color:'+soft0+';border-color:rgba(255,255,255,.4)">Stand-in · '+YEAR+' data</span>':'')+'<div class="sub up" style="color:#fff">'+esc(c.name)+'</div></div></div>';
   var sk=H.S.skaters.filter(function(x){return x.team===c.code&&x.part==='regular'&&x.g+x.a>0;}).map(person).sort(function(x,y){return y.pts-x.pts||y.g-x.g||x.gp-y.gp||x.l.localeCompare(y.l);}).slice(0,8),rk=ranks(sk,function(x){return x.pts+'|'+x.g;});
   var gl=H.S.goalies.filter(function(x){return x.team===c.code&&x.part==='regular'&&x.gp>0;}).map(person).sort(function(x,y){return y.gp-x.gp||y.secs-x.secs;}).slice(0,2);

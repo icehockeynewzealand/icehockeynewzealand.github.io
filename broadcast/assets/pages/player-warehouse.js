@@ -45,9 +45,9 @@ f.addEventListener('input',draw);f.addEventListener('submit',function(e){e.preve
 
 /* pop-up: every picture of a player, in this order: headshot, photos, banner cut-out, lower third cut-out */
 function shots(p){var m=p.images||{},l=[];function add(f,label,cut){if(f)l.push({f:f,label:label,cut:cut});}
-  add(m.headshot,'Headshot');p.photos.forEach(function(f,i){add(f,'Photo '+(i+1));});add(m.banner,'Banner cut-out',true);add(m.l3,'Lower third cut-out',true);return l;}
+  add(m.headshot,'Headshot');p.photos.forEach(function(f,i){var y=f.season,k=p.photos.slice(0,i+1).filter(function(q){return q.season===y;}).length;add(f,(y?y+' photo':'Photo')+(k>1?' '+k:''));});add(m.banner,'Banner cut-out',true);add(m.l3,'Lower third cut-out',true);return l;}
 function shot(x,p){var f=x.f,u=H.pwRoot+f.file,n=f.file.split('/').pop();
-  return '<li><a class="im'+(x.cut?' cut':'')+'" href="'+esc(u)+'" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="'+esc(u)+'" width="'+f.width+'" height="'+f.height+'" alt=""></a><p class="lb"><b>'+x.label+'</b><span>'+f.width+' × '+f.height+' px'+(f.season?', '+f.season:'')+'</span></p><p class="fn"><a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(n)+'</a></p><p class="acts">'+
+  return '<li><a class="im'+(x.cut?' cut':'')+'" href="'+esc(u)+'" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="'+esc(u)+'" width="'+f.width+'" height="'+f.height+'" alt=""></a><p class="lb"><b>'+x.label+'</b><span>'+f.width+' × '+f.height+' px'+'</span></p><p class="fn"><a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(n)+'</a></p><p class="acts">'+
     H.cbtn('Copy link',H.pwAbs(f.file),n+': link copied','').replace('<button ','<button aria-label="Copy link to '+esc(n)+'" ')+'<a class="btn sl quiet" href="'+esc(u)+'" download="'+esc(n)+'" aria-label="Download '+esc(n)+'">Download</a></p></li>';}
 /* pictures in a row, by the width of the window. When it does not all fit, the pop-up is a full page (class full), and that page scrolls */
 function fit(){if(!dlg||!dlg.open||!dlg.classList.contains('px'))return;var n=+dlg.dataset.n,r=Math.ceil(n/Math.max(1,Math.floor((innerWidth-50)/190)));
