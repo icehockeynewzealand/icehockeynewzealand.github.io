@@ -41,6 +41,7 @@ Old addresses must keep working, so add the new name and keep the old one.
 | Address | What it is |
 |---|---|
 | `/broadcast/nzihl/`, `/broadcast/nzwihl/` | One league: standings, playoffs, graphics, leaders, schedule, games |
+| `/broadcast/style-guide/` | The 2027 Broadcast Style Guide. This is the approved standard for every graphic |
 | `/broadcast/schedule/` | The 2027 schedule |
 | `/broadcast/games/` | Every 2026 game |
 | `/broadcast/ops/` | Checks, graphic links, data files |
