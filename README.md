@@ -1,0 +1,100 @@
+# icehockeynewzealand.github.io
+
+Ice Hockey New Zealand's public site. Static files, with no build step. GitHub Pages publishes the `main` branch.
+
+| Address | What it is |
+|---|---|
+| `/` | A placeholder home page |
+| `/broadcast/` | The broadcast assets portal for the NZIHL and NZWIHL |
+| `/pw27/` | The 2027 Player Warehouse |
+
+Every club, league and graphic has a real folder. Its address is a name, with no question mark.
+
+## Clubs
+
+| Club | Club page | Player Warehouse |
+|---|---|---|
+| Pure NZ Admirals | `/broadcast/admirals/` | `/pw27/admirals/` |
+| Botany Swarm | `/broadcast/swarm/` | `/pw27/swarm/` |
+| Canterbury Red Devils | `/broadcast/red-devils/` | `/pw27/red-devils/` |
+| Dunedin Thunder | `/broadcast/thunder/` | `/pw27/thunder/` |
+| Auckland Mako | `/broadcast/mako/` | `/pw27/mako/` |
+| SkyCity Stampede | `/broadcast/stampede/` | `/pw27/stampede/` |
+| Auckland Steel | `/broadcast/steel/` | `/pw27/steel/` |
+| Canterbury Inferno | `/broadcast/inferno/` | `/pw27/inferno/` |
+| Dunedin Thunder Women | `/broadcast/thunder-women/` | `/pw27/thunder-women/` |
+| Wakatipu Wild | `/broadcast/wild/` | `/pw27/wild/` |
+
+Each club also has a roster sheet to print, such as `/broadcast/red-devils/roster/`.
+
+### When a club changes its name
+
+Old addresses must keep working, so add the new name and keep the old one.
+
+1. In `broadcast/assets/site.js`, change the club's name, colours and `slug`. Put the old slug in `was`, for example `slug:'new-name',was:['wild']`.
+2. Copy the club's folders in `broadcast/` and `pw27/` to the new name. Do the same in `broadcast/graphics/team-leaders/` if the club has one. Change the `<title>` in each copy.
+3. Put the new crest in `broadcast/assets/crests/` and `broadcast/assets/crests/full/`, and the new crest loops in `broadcast/packs/crest-loops/`, with the new name.
+4. Leave every old folder and file where it is.
+
+## Other pages in the portal
+
+| Address | What it is |
+|---|---|
+| `/broadcast/nzihl/`, `/broadcast/nzwihl/` | One league: standings, playoffs, graphics, leaders, schedule, games |
+| `/broadcast/schedule/` | The 2027 schedule |
+| `/broadcast/games/` | Every 2026 game |
+| `/broadcast/ops/` | Checks, graphic links, data files |
+| `/broadcast/game/?id=2026-nzihl-47` | One box score |
+| `/broadcast/roster/?away=thunder&home=stampede` | A roster sheet for a game |
+
+## Graphics
+
+Each graphic has a live page and two PNG files. The names never change, so a switcher can keep the same link all season.
+
+| Graphic | Live page | PNG, in `/broadcast/graphics/png/` |
+|---|---|---|
+| Standings | `/broadcast/graphics/standings/nzihl/` | `standings-nzihl-1920.png` |
+| Scoring leaders | `/broadcast/graphics/scoring-leaders/nzihl/` | `scoring-leaders-nzihl-1920.png` |
+| Goaltenders | `/broadcast/graphics/goaltenders/nzihl/` | `goaltenders-nzihl-1920.png` |
+| Team leaders | `/broadcast/graphics/team-leaders/red-devils/` | `team-leaders-red-devils-1920.png` |
+
+- `1920` is 1920 × 1080, for the whole screen. `1840` is 1840 × 1000 with round corners, to sit over game video.
+- Live pages are 1840 × 1000. Add `?size=1920` for the other size.
+- Standings moves slowly in the background. Add `?still=1` to stop it. Add `?crest=patch` for the raised NZIHL crests.
+- A player with no photo in the Player Warehouse shows the jersey number.
+
+## Files
+
+| Path | What it is |
+|---|---|
+| `pw27/players.json`, `pw27/players.js` | People, clubs, numbers, positions, ages, pronunciations and photo links |
+| `pw27/roster.csv` | The roster list, one row for each player |
+| `pw27/photos-2027/` | Player photos |
+| `broadcast/assets/site.js` | Settings, the club list and colours, the top bar. Every page uses this one copy |
+| `broadcast/assets/graphics.js` | The four graphics |
+| `broadcast/assets/pages/` | One script for each kind of page |
+| `broadcast/data/2027/` | The 2027 schedule |
+| `broadcast/data/2026/` | Results, box scores and figures from 2026, as stand-ins |
+| `broadcast/assets/crests/full/` | Large crests and league marks |
+| `broadcast/packs/crest-loops/` | Crest loop videos, one zip for each club |
+| `404.html` | The "page not found" page. GitHub Pages reads it only from the root |
+
+Each `.js` data file holds the same data as the `.json` file beside it. Change both together.
+
+## When 2027 starts
+
+1. Keep the schedule right. It is in `broadcast/data/2027/fixtures.json` and `fixtures.js`, as the leagues had it on 22 December 2026. Almost every time is still to come. Put the time in as `"time": "7:30 pm"`, and change `checked` to the date you looked. For the playoffs, fill in `away` and `home` with the club codes when they are known.
+2. Add `stats`, `games` and `boxscores` files to `broadcast/data/2027/`, in the same form as 2026.
+3. Point the pages at them: change `data/2026/` to `data/2027/` in the `index.html` files. The stand-in labels then go away.
+4. Draw the PNG files again.
+
+## Photo links are permanent
+
+- Photos: `/pw27/photos-2027/first-last-01.jpg`, then `-02.jpg` and up.
+- Lowercase, with hyphens and no macrons or accents. A second person with the same name gets `-2` after the name.
+- Never move, rename or remove a published photo. After a name change, add a new link and keep the old one.
+- Next season gets its own folder, `/pw28/`. This one stays.
+
+## Everything here is public
+
+Names, clubs, numbers, positions, ages, how to say a name, photos and game figures only. No birth dates, hometowns or internal IDs. Ages are correct on the `age_on` date in the players file. The age is `*` for anyone under 18.

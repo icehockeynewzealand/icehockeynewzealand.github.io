@@ -1,0 +1,17 @@
+(function(){
+'use strict';
+var H=window.HK,T=H.T,esc=H.esc,$=function(i){return document.getElementById(i);};
+var l=H.leagues[document.body.dataset.for];
+document.title=l.code+': broadcast assets';
+$('mast').innerHTML=H.mast({marks:'<img src="'+H.crest(l)+'" alt="'+l.code+'">',tab:H.season+' season',title:l.code,sub:'<p class="sub">'+esc(l.name)+'</p>',right:H.sampleTag});
+var all=(window.HK_GAMES||{games:[]}).games.filter(function(g){return g.league===l.code;}).slice().reverse();
+var po=all.filter(function(g){return g.part==='playoffs';}),rs=all.filter(function(g){return g.part==='regular';}),ex=all.filter(function(g){return g.part==='exhibition';});
+function top(list,fn,cols,head){return '<div class="tw"><table><thead><tr><th></th><th class="hide-s"></th><th class="l">'+head+'</th>'+cols.map(function(c){return '<th>'+c[0]+'</th>';}).join('')+'</tr></thead><tbody>'+list.map(function(x,i){var p=H.person[x.p],c=H.by[x.team],r=H.role(p,x.team)||{};return '<tr><td class="no">'+(i&&fn(list[i-1])===fn(x)?'':list.findIndex(function(y){return fn(y)===fn(x);})+1)+'</td><td class="hide-s" style="width:70px">'+T.face(p,c,r.number)+'</td><td class="l nm"><a href="'+T.pageLink(p)+'">'+esc(p.name)+'</a><small>'+esc(c.name)+'</small></td>'+cols.map(function(q){return '<td'+(q[2]?' class="b"':'')+'>'+q[1](x)+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table></div>';}
+var sk=H.S.skaters.filter(function(x){return x.part==='regular'&&H.by[x.team].lg===l.code&&x.g+x.a>0;}).sort(function(a,b){return b.g+b.a-a.g-a.a||b.g-a.g||a.gp-b.gp;}).slice(0,20);
+var gl=H.S.goalies.filter(function(x){return x.part==='regular'&&H.by[x.team].lg===l.code&&x.gp>=l.minGP;}).sort(function(a,b){return b.sv/b.sa-a.sv/a.sa;});
+$('main').innerHTML='<section><div class="two"><div><div class="sh"><h2>Standings</h2></div>'+T.standings(l)+'<p class="note" style="margin-top:10px">'+H.stats+' regular season, final. Win 3, OT or SO win 2, OT or SO loss 1.</p></div><div><div class="sh"><h2>Clubs</h2></div>'+H.strip('',{only:function(c){return c.lg===l.code;}})+'<div class="sh" style="margin-top:34px"><h2>'+H.stats+' playoffs</h2></div>'+T.clubless(po)+'</div></div></section>'+
+ '<section id="graphics"><div class="sh"><h2>Graphics</h2></div><div class="g3">'+['standings','scoring-leaders','goaltenders'].map(function(k){return H.figure(k,l.key,H.GRAPHIC[k]);}).join('')+'</div></section>'+
+ '<section><div class="two"><div><div class="sh"><h2>Top 20 scorers</h2></div>'+top(sk,function(x){return x.g+x.a+'|'+x.g;},[['GP',function(x){return x.gp;}],['G',function(x){return x.g;}],['A',function(x){return x.a;}],['PTS',function(x){return x.g+x.a;},1]],'Regular season')+'</div><div><div class="sh"><h2>Goaltenders</h2></div>'+top(gl,function(x){return H.sv(x)+H.gaa(x);},[['GP',function(x){return x.gp;}],['W-L',function(x){return x.w+'-'+x.l;}],['GAA',H.gaa],['SV%',H.sv,1]],'Regular season')+'<p class="note" style="margin-top:10px">At least '+l.minGP+' games played.</p></div></div></section>'+
+ '<section id="schedule"><div class="sh"><h2>'+H.season+' schedule</h2></div>'+T.schedule(H.fixtures.filter(function(g){return g.league===l.code;}))+'</section><section id="results"><div class="sh"><h2>'+H.stats+' regular season games</h2></div>'+T.games(rs)+'</section>'+(ex.length?'<section><div class="sh"><h2>'+H.stats+' exhibition games</h2></div>'+T.games(ex)+'</section>':'');
+$('foot').innerHTML='<span>'+esc(l.name)+'</span><span>Figures through '+H.date(H.S.through,true)+'</span>';
+})();

@@ -1,0 +1,33 @@
+(function(){
+'use strict';
+var H=window.HK,T=H.T,esc=H.esc,$=function(i){return document.getElementById(i);};
+var c=H.by[document.body.dataset.for];
+document.title=c.name+': broadcast assets';
+var lg=H.leagues[c.lg],rows=(H.S.standings||{})[c.lg]||[],i=rows.findIndex(function(r){return r.team===c.code;}),st=rows[i];
+var field=c.field?'radial-gradient(1200px 700px at 30% 0,#2A1417 0,#0F0E12 62%,#0B0D11 100%)':'radial-gradient(1200px 640px at 26% 0,'+(c.light?c.bar:c.bar)+' 0,'+c.half+' 100%)';
+document.body.style.setProperty('--field',field);document.body.style.setProperty('--fieldbase','linear-gradient(180deg,'+(c.field?'#0B0D11':c.half)+' 0,#0B0D11 1300px)');
+document.body.style.setProperty('--fieldth',c.field?'#15171B':c.half);document.body.style.setProperty('--acc',c.acc);document.body.style.setProperty('--onacc',c.onAcc);
+var ORD=['','1st','2nd','3rd','4th','5th','6th'];
+$('mast').innerHTML=H.mast({club:true,plate:c.light?c.tile:'rgba(0,0,0,.28)',marks:'<img src="'+H.crest(c)+'" alt="'+esc(c.name)+' crest">',tab:c.lg+' · '+c.code,title:c.name,
+  sub:'<p class="sub">'+(st?ORD[i+1]+' in the '+H.stats+' regular season: '+st.w+'-'+st.otw+'-'+st.otl+'-'+st.l+', '+st.pts+' points':'Development team. Exhibition games only.')+(c.rink?' · '+esc(c.rink):'')+'</p>',right:c.dev?'':H.sampleTag});
+var gs=(window.HK_GAMES||{games:[]}).games.filter(function(g){return g.home===c.code||g.away===c.code;}).slice().reverse(),sq=T.squad(c.code);
+var out='';
+var fx=H.fixtures.filter(function(g){return g.home===c.code||g.away===c.code;});
+var sched=fx.length?'<div><div class="sh"><h2>'+H.season+' schedule</h2></div>'+T.clubSchedule(fx,c.code)+'</div>':'',results=gs.length?'<div><div class="sh"><h2>'+H.stats+' results</h2></div>'+T.clubGames(gs,c.code)+'</div>':'';
+if(sched||results)out+='<section id="games">'+(sched&&results?'<div class="two even">'+sched+results+'</div>':sched+results)+'</section>';
+if(st)out+='<section id="standings"><div class="sh"><h2>Standings</h2><p>'+H.stats+' regular season. Win 3, overtime or shootout win 2, overtime or shootout loss 1.</p></div>'+T.standings(lg)+'</section>';
+if(c.relief)out+='<section id="graphics"><div class="sh"><h2>Graphics</h2></div><div class="g2">'+H.figure('team-leaders',c.slug,'Team leaders')+H.figure('standings',lg.key,c.lg+' standings')+'</div></section>';
+var L=function(p,part){return H.line(H.S.skaters,p.slug,c.code,part);},G=function(p){return H.line(H.S.goalies,p.slug,c.code,'regular');};
+var age=function(p){return p.age==null?'':p.age;};
+var photos=H.team(c.code).filter(function(p){return p.photos.length;}).length;
+if(!sq.skaters.length&&!sq.goalies.length)out+='<section id="roster"><div class="sh"><h2>Roster</h2></div><p class="note">There is no roster for this club yet.</p></section>';
+else out+='<section id="roster"><div class="sh"><h2>Roster</h2><p>'+(sq.skaters.length+sq.goalies.length)+' players. Clubs, numbers and photos are from '+(H.stats!==H.season?H.stats+' until the '+H.season+' rosters are out':H.season)+'. Figures: '+H.stats+' regular season.</p><div class="acts">'+H.btn('Roster sheet to print',H.page(c.slug+'/roster'))+H.btn('Photos in the Player Warehouse',H.pw(c.slug),'quiet')+'</div></div>'+
+ '<div class="tw"><table><thead><tr><th>No</th><th class="hide-s"></th><th class="l">Goalies</th><th>Age</th><th>GP</th><th>W-L</th><th>SV%</th><th>GAA</th><th class="hide-s">SO</th></tr></thead><tbody>'+sq.goalies.map(function(x){var g=G(x.p);return '<tr><td class="no">'+esc(x.r.number)+'</td><td class="hide-s" style="width:70px">'+T.face(x.p,c,x.r.number)+'</td><td class="l nm"><a href="'+T.pageLink(x.p)+'">'+esc(x.p.name)+'</a>'+T.say(x.p)+'</td><td>'+age(x.p)+'</td>'+(g?'<td>'+g.gp+'</td><td>'+g.w+'-'+g.l+'</td><td>'+H.sv(g)+'</td><td>'+H.gaa(g)+'</td><td class="hide-s">'+g.so+'</td>':'<td>0</td><td></td><td></td><td></td><td class="hide-s"></td>')+'</tr>';}).join('')+'</tbody></table></div>'+
+ '<div class="tw" style="margin-top:14px"><table><thead><tr><th>No</th><th class="hide-s"></th><th class="l">Skaters</th><th>Pos</th><th>Age</th><th>GP</th><th>G</th><th>A</th><th>PTS</th><th class="hide-s">PIM</th></tr></thead><tbody>'+sq.skaters.map(function(x){var s=L(x.p,'regular');return '<tr><td class="no">'+esc(x.r.number)+'</td><td class="hide-s" style="width:70px">'+T.face(x.p,c,x.r.number)+'</td><td class="l nm"><a href="'+T.pageLink(x.p)+'">'+esc(x.p.name)+'</a>'+T.say(x.p)+'</td><td>'+esc(x.r.position)+'</td><td>'+age(x.p)+'</td>'+(s?'<td>'+s.gp+'</td><td>'+s.g+'</td><td>'+s.a+'</td><td class="b">'+(s.g+s.a)+'</td><td class="hide-s">'+s.pim+'</td>':'<td>0</td><td></td><td></td><td></td><td class="hide-s"></td>')+'</tr>';}).join('')+'</tbody></table></div>'+
+ (sq.staff.length?'<h3 class="sub3" style="margin-top:26px">Coaches'+(sq.staff.some(function(x){return x.r.role==='announcer';})?' and announcers':'')+'</h3><div class="kv">'+sq.staff.map(function(x){return '<div><span style="color:inherit"><b>'+esc(x.p.name)+'</b>'+T.say(x.p)+'</span><span>'+esc(T.title(x.r))+'</span></div>';}).join('')+'</div>':'')+'</section>';
+out+='<section id="brand"><div class="sh"><h2>Crest and colours</h2></div><div class="g2"><div class="card"><div style="display:flex;flex-wrap:wrap;gap:16px 22px;align-items:center"><span class="tile sl" style="--h:150px;width:210px;--c:'+c.tile+'"><img src="'+H.root+'assets/crests/full/'+c.slug+'.png" alt="'+esc(c.name)+' crest" style="width:130px;height:120px" loading="lazy"></span><div><h3>Crest</h3><p>PNG on a clear background.</p></div></div><div class="acts"><a class="btn sl" href="'+H.root+'assets/crests/full/'+c.slug+'.png" download>Download crest</a>'+H.cbtn('Copy crest link',H.abs('assets/crests/full/'+c.slug+'.png'),'Crest link copied')+'</div></div><div class="card"><div><h3>Colours</h3><p>Click one to copy its code.</p></div><div class="chips">'+c.cols.map(function(x){return '<button class="chip slr" type="button" style="--c:'+x[1]+'" data-hex="'+x[1]+'"><i></i><span>'+x[0]+'<b>'+x[1]+'</b></span></button>';}).join('')+'</div></div></div></section>';
+out+='<section id="loops"><div class="sh"><h2>Crest loop</h2></div><div class="card"><div><h3>The crest moving around a black screen</h3><p>Four 1920 × 1080 videos at 50 frames a second. Each starts in a different corner and loops without a jump.</p></div><div class="acts"><a class="btn sl" href="'+H.root+'packs/crest-loops/'+c.slug+'.zip" download>Download the four loops</a></div></div></section>';
+$('main').innerHTML=out;
+$('foot').innerHTML='<span>'+esc(c.name)+'</span><span>Figures through '+H.date(H.S.through,true)+'</span>';
+if(location.hash){var t=$(location.hash.slice(1));if(t)t.scrollIntoView();}
+})();
