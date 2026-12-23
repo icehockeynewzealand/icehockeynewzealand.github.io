@@ -59,10 +59,19 @@ body.window{background:#07080B}
 /* Standings: each crest starts larger and over the top edge of its tile. After a moment it falls into the tile, last place first, first place last, and settles.
    --n is the turn. The outline follows the tile, and stands wide open until the crest is down */
 .fall{clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%)}
-body:not(.still) .fall{clip-path:polygon(calc(var(--s) - 60px) -60px,calc(100% + 60px) -60px,calc(100% - var(--s) + 60px) calc(100% + 40px),-60px calc(100% + 40px))}
-body:not(.still) .fall>div{scale:1.3;translate:0 -9px}
-.go .fall{animation:tile .16s linear calc(1s + var(--n)*.2s) both}
-.go .fall>div{animation:fall .46s calc(.7s + var(--n)*.2s) both}
+[data-graphic="standings"]:not(.still) .fall{clip-path:polygon(calc(var(--s) - 60px) -60px,calc(100% + 60px) -60px,calc(100% - var(--s) + 60px) calc(100% + 40px),-60px calc(100% + 40px))}
+[data-graphic="standings"]:not(.still) .fall>div{scale:1.3;translate:0 -9px}
+[data-graphic="standings"] .go .fall{animation:tile .16s linear calc(1s + var(--n)*.2s) both}
+[data-graphic="standings"] .go .fall>div{animation:fall .46s calc(.7s + var(--n)*.2s) both}
 @keyframes fall{0%{scale:1.3;translate:0 -9px;animation-timing-function:cubic-bezier(.6,0,.95,.55)}58%{scale:.95;translate:0 2px;animation-timing-function:ease-out}78%{scale:1.02;translate:0 -1px;animation-timing-function:ease-in-out}100%{scale:1;translate:0 0}}
 @keyframes tile{from{clip-path:polygon(calc(var(--s) - 60px) -60px,calc(100% + 60px) -60px,calc(100% - var(--s) + 60px) calc(100% + 40px),-60px calc(100% + 40px))}to{clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%)}}
-@media (prefers-reduced-motion:reduce){body:not(.still) .fall{clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);animation:none}body:not(.still) .fall>div{scale:none;translate:none;animation:none}}
+@media (prefers-reduced-motion:reduce){[data-graphic="standings"]:not(.still) .fall{clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);animation:none}[data-graphic="standings"]:not(.still) .fall>div{scale:none;translate:none;animation:none}}
+/* Standings 2: how it comes on is entrance() in graphics.js. The rows wait out of sight until then */
+.rw{position:absolute;inset:0}
+[data-graphic="standings-2"]:not(.still) .g:not(.on) :is(.rw,.pl){visibility:hidden}
+.fx{position:absolute;inset:0;pointer-events:none}
+.cr{position:absolute;opacity:0;will-change:transform,opacity}
+.cr img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.cr img:first-child{filter:brightness(0) blur(16px)}
+.fxs{position:absolute;left:80px;width:1680px;overflow:hidden}
+.fxs i{position:absolute;left:0;top:0;width:760px;height:100%;transform:skewX(-12deg);background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--c) 45%,transparent) 70%,color-mix(in srgb,var(--c) 85%,transparent) 98.8%,#fff 98.9%)}
