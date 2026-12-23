@@ -154,6 +154,15 @@ section.first{padding-top:28px}
 .g3 .cpy em{display:none}
 /* on a phone the standings are a table, because nobody can read the graphic there. Never both */
 .fig .ph{display:none}
+/* Scoring leaders: the top 10 or the top 7 in one card */
+.lens{min-width:0;display:grid}
+.lens[data-n="10"] .n7,.lens[data-n="7"] .n10{display:none}
+.len{display:inline-flex;gap:6px;justify-self:start}
+.lens .fig figcaption{display:grid;grid-template-columns:1fr auto;align-items:center;gap:9px 14px}.lens .fig .cpy{grid-column:1/-1}
+.len button{font:inherit;font-size:14px;font-weight:700;line-height:1;color:var(--fg);background:none;border:1px solid rgba(255,255,255,.28);min-height:32px;padding:0 12px;cursor:pointer}
+.len button[aria-pressed=true]{background:#fff;color:#0B0D11;border-color:#fff}
+.len button:not([aria-pressed=true]):hover{background:rgba(255,255,255,.12)}
+@media (pointer:coarse){.len button{min-height:44px}}
 
 /* a set: the games of two clubs in one weekend, home club first. Each date opens the roster for that game */
 .srs{display:grid;gap:4px}

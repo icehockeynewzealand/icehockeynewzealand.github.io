@@ -81,14 +81,20 @@ function btn(label,href,cls,attr){return '<a class="btn sl '+(cls||'')+'" href="
 /* the tiny mark on a graphic's button: a still picture, or motion */
 var mark=function(k){return '<i class="mk-'+k+'">'+(k==='still'?'Still':'Motion')+'</i>';};
 function cbtn(label,url,said,cls,k){return '<button class="btn sl '+(cls==null?'quiet':cls)+'" type="button" data-copy="'+esc(url)+'"'+(said?' data-said="'+esc(said)+'"':'')+'>'+(k?'<span>'+esc(label)+mark(k)+'</span>':esc(label))+'</button>';}
-var GRAPHIC={'standings':'Standings','scoring-leaders':'Scoring leaders','goaltenders':'Goaltenders','team-leaders':'Team leaders'};
+var GRAPHIC={'standings':'Standings','scoring-leaders':'Scoring leaders','scoring-leaders-7':'Scoring leaders, top 7','goaltenders':'Goaltenders','team-leaders':'Team leaders'};
 function png(kind,who,size){return 'graphics/png/'+kind+'-'+who+'-'+size+'.png';}
 /* what the figures in the graphics cover: the season is over, or the date of the last game in them */
 function fresh(){return S.regularFinal?STATS+' regular season, final':S.through?'Through '+date(S.through):'';}
 /* figure(kind, league key or club slug, name): preview, then the links a producer needs */
 function figure(kind,who,name){
+  /* Scoring leaders comes in two lengths, each with its own links. The card shows one of them, and its two buttons change which */
+  if(kind==='scoring-leaders')return '<div class="lens" data-n="10">'+[['10',kind],['7',kind+'-7']].map(function(v){return one(v[1],who,name,'<span class="len" role="group" aria-label="Length of the list">'+['10','7'].map(function(n){return '<button type="button" data-len="'+n+'" aria-pressed="'+(n===v[0])+'">Top '+n+'</button>';}).join('')+'</span>').replace('class="fig"','class="fig n'+v[0]+'"');}).join('')+'</div>';
+  return one(kind,who,name,'');
+}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-len]');if(!b)return;var w=b.closest('.lens');w.dataset.n=b.dataset.len;w.querySelector('.n'+b.dataset.len+' [data-len="'+b.dataset.len+'"]').focus();});
+function one(kind,who,name,len){
   var live='graphics/'+kind+'/'+who,t=GRAPHIC[kind]+', '+name;
-  return '<figure class="fig"><a href="'+page(live)+'" title="Open the live page"><img src="'+ROOT+png(kind,who,1840)+'" width="1840" height="1000" loading="lazy" alt="'+esc(t)+'"></a>'+(kind==='standings'&&window.HK.T?'<div class="ph">'+window.HK.T.standings(LG[who.toUpperCase()])+'</div>':'')+'<figcaption><b>'+esc(name)+'<small>'+fresh()+'</small>'+'</b><span class="cpy"><em class="hide-s">Copy link</em>'+cbtn('1920 × 1080',abs(png(kind,who,1920)),t+': 1920 × 1080 still, link copied','','still')+cbtn('1840 × 1000',abs(png(kind,who,1840)),t+': 1840 × 1000 still, link copied',null,'still')+cbtn('Live page',abs(live+'/'),t+': live page, link copied',null,'motion')+'</span></figcaption></figure>';
+  return '<figure class="fig"><a href="'+page(live)+'" title="Open the live page"><img src="'+ROOT+png(kind,who,1840)+'" width="1840" height="1000" loading="lazy" alt="'+esc(t)+'"></a>'+(kind==='standings'&&window.HK.T?'<div class="ph">'+window.HK.T.standings(LG[who.toUpperCase()])+'</div>':'')+'<figcaption><b>'+esc(name)+'<small>'+fresh()+'</small>'+'</b>'+len+'<span class="cpy"><em class="hide-s">Copy link</em>'+cbtn('1920 × 1080',abs(png(kind,who,1920)),t+': 1920 × 1080 still, link copied','','still')+cbtn('1840 × 1000',abs(png(kind,who,1840)),t+': 1840 × 1000 still, link copied',null,'still')+cbtn('Live page',abs(live+'/'),t+': live page, link copied',null,'motion')+'</span></figcaption></figure>';
 }
 var MARKS='<img src="'+crest(LG.NZIHL)+'" alt="NZIHL"><img src="'+crest(LG.NZWIHL)+'" alt="NZWIHL">';
 /* mast(options): the header of every page, built like a 2027 graphic. It names what the page is about.

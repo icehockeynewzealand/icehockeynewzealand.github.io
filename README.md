@@ -61,13 +61,15 @@ Each graphic has a live page and two PNG files. The names never change, so a swi
 |---|---|---|
 | Standings | `/broadcast/graphics/standings/nzihl/` | `standings-nzihl-1920.png` |
 | Scoring leaders | `/broadcast/graphics/scoring-leaders/nzihl/` | `scoring-leaders-nzihl-1920.png` |
+| Scoring leaders, top 7 | `/broadcast/graphics/scoring-leaders-7/nzihl/` | `scoring-leaders-7-nzihl-1920.png` |
 | Goaltenders | `/broadcast/graphics/goaltenders/nzihl/` | `goaltenders-nzihl-1920.png` |
 | Team leaders | `/broadcast/graphics/team-leaders/red-devils/` | `team-leaders-red-devils-1920.png` |
 
 - `1920` is 1920 × 1080, for the whole screen. `1840` is 1840 × 1000 with round corners, to sit over game video.
 - Live pages are 1840 × 1000. Add `?size=1920` for the other size.
-- Team leaders shows seven skaters and two goalies. Scoring leaders shows ten skaters. More goals breaks a tie in points, and nothing else does. If a tie does not fit in the last places, those players share one row.
+- Team leaders shows seven skaters and two goalies. Scoring leaders shows ten skaters, or seven on its own page. More goals breaks a tie in points, and nothing else does. If a tie does not fit in the last places, those players share one row.
 - Live pages move, and the PNG files are still. The league graphics have slow bars behind them, all the same. On Team leaders the club watermark drifts along the slash. Add `?still=1` to stop the motion.
+- On Standings, the crests fall into place when the page opens, last place first. A page that holds the graphic in a frame can send it the message `play` to do it again.
 - Add `?crest=patch` to Standings for the raised NZIHL crests.
 - A player with no photo in the Player Warehouse shows the jersey number.
 
