@@ -22,7 +22,7 @@ var out='<section class="first" id="games">'+(!st?results:'<div class="duo wide"
 
 /* roster, in two columns of about the same height */
 var L=function(p){return H.line(H.S.skaters,p.slug,c.code,'regular');},G=function(p){return H.line(H.S.goalies,p.slug,c.code,'regular');},age=function(p){return p.age==null?'':p.age;};
-var who=function(x){return '<td class="no">'+esc(x.r.number)+'</td><td class="hide-s fc">'+T.face(x.p,c,x.r.number)+'</td><td class="l nm"><a href="'+T.pageLink(x.p)+'">'+esc(x.p.name)+'</a>'+T.say(x.p)+'</td>';};
+var who=function(x){return '<td class="no">'+esc(x.r.number)+'</td><td class="hide-s fc">'+T.face(x.p,c)+'</td><td class="l nm"><a href="'+T.pageLink(x.p)+'">'+esc(x.p.name)+'</a>'+T.say(x.p)+'</td>';};
 var goalie=function(x){var g=G(x.p);return '<tr>'+who(x)+'<td>'+age(x.p)+'</td>'+(g?'<td>'+g.gp+'</td><td class="nw">'+g.w+'-'+g.l+'</td><td>'+H.gaa(g)+'</td><td class="b">'+H.sv(g)+'</td>':'<td>0</td><td></td><td></td><td></td>')+'</tr>';};
 var skater=function(x){var s=L(x.p);return '<tr>'+who(x)+'<td>'+esc(x.r.position)+'</td><td>'+age(x.p)+'</td>'+(s?'<td>'+s.gp+'</td><td>'+s.g+'</td><td>'+s.a+'</td><td class="b">'+(s.g+s.a)+'</td>':'<td>0</td><td></td><td></td><td></td>')+'</tr>';};
 var table=function(head,body){return '<div class="tw"><table><thead><tr><th>No</th><th class="hide-s"></th>'+head+'</tr></thead><tbody>'+body.join('')+'</tbody></table></div>';};

@@ -230,14 +230,17 @@ td.nm small,.say{display:block;font-weight:500;font-size:14px;color:var(--lab);m
 td.nm a{text-decoration:none}
 td.nm a:hover{text-decoration:underline;text-underline-offset:3px}
 td.no{font-weight:800;font-size:19px;width:56px}
-td.fc{width:70px}
+td.fc{width:78px}
 tr.cutline td{border-top:3px dashed rgba(228,231,235,.55)}
 .club-cell{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800}
 .club-cell .tile{--h:44px;width:64px;margin:-3px 0}
 .club-cell .tile img{width:40px;height:34px}
 .club-cell:hover>span:last-child{text-decoration:underline;text-underline-offset:3px}
-.face{--h:46px;display:inline-grid;place-items:center;vertical-align:middle;width:56px;height:var(--h);background:var(--c,#333);overflow:hidden;font-weight:800;font-size:17px;color:rgba(255,255,255,.9)}
-.face img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.face{--h:46px;--w:66px;--up:9px;position:relative;display:inline-block;vertical-align:middle;width:var(--w);height:var(--h);margin-top:6px}
+.face>i{position:absolute;inset:0;background:var(--c,radial-gradient(34px 27px at 50% 26%,rgba(255,255,255,.238) 0%,rgba(255,255,255,.155) 25%,rgba(255,255,255,.084) 50%,rgba(255,255,255,.03) 75%,rgba(255,255,255,0) 100%),linear-gradient(180deg,#16191E,#0A0B0D))}
+.face>b{--e:calc(var(--up)*.2126);--s:calc(var(--h)*.2126);position:absolute;inset:0;clip-path:polygon(calc(var(--s) + var(--e)) calc(var(--up)*-1),calc(100% + var(--e)) calc(var(--up)*-1),calc(100% - var(--s)) 100%,0 100%)}
+.face>b img{position:absolute;left:50%;bottom:0;height:calc(var(--h) + var(--up));width:auto;max-width:none;transform:translateX(-50%)}
+.face.none>img{position:absolute;inset:0;margin:auto;max-width:62%;max-height:78%}
 .wl{display:inline-block;min-width:44px;padding:4px 6px 3px;font-size:14px;font-weight:800;line-height:1;background:#39414D;color:#fff;text-align:center}
 .wl.w{background:#E4E7EB;color:#0B0D11}
 .box{display:inline-flex;align-items:center;min-height:32px;padding:0 6px;margin:-4px 0}
@@ -251,8 +254,8 @@ tr.cutline td{border-top:3px dashed rgba(228,231,235,.55)}
 .r2 td.nm{font-size:16px}
 .r2 td.nm small{margin-top:1px}
 .r2 td.b{font-size:17px}
-.r2 td.fc{width:56px}
-.r2 .face{--h:38px;width:46px;font-size:14px}
+.r2 td.fc{width:72px}
+.r2 .face{--h:44px;--w:62px}
 .r2 .kv>div{padding:9px 12px}
 /* one row of files for each club */
 .kitt td{padding:7px 6px}

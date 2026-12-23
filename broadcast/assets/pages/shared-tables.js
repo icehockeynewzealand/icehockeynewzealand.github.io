@@ -75,7 +75,8 @@ T.games=function(list){
 };
 
 /* ---- players ---- */
-T.face=function(p,c,no){var u=H.photo(p.slug);return '<span class="face sl" style="--c:'+c.panel+'">'+(u?'<img src="'+u+'" alt="" loading="lazy">':(no?'#'+no:''))+'</span>';};
+/* The player on I3, the headshot background in the style guide, with the head over the top edge, as on Team leaders. A player with no photo shows the crest */
+T.face=function(p,c){var f=(p.images||{}).banner;return '<span class="face'+(f?'':' none')+'"'+(f?'':' style="--c:'+c.tile+'"')+'><i class="sl"></i>'+(f?'<b><img src="'+H.pwRoot+f.file+'" alt="" loading="lazy"></b>':'<img class="crest" src="'+H.crest(c)+'" alt="" loading="lazy">')+'</span>';};
 T.say=function(p){return p.say?'<small class="say">'+esc(p.say)+(p.say_note?' ('+esc(p.say_note)+')':'')+'</small>':'';};
 T.num=function(r){return r.number==null?999:+r.number;};
 T.squad=function(code){var a=[],g=[],s=[];H.team(code).forEach(function(p){p.roles.forEach(function(r){if(r.team!==code)return;if(r.role==='player')(r.position==='G'?g:a).push({p:p,r:r});else s.push({p:p,r:r});});});var f=function(x,y){return T.num(x.r)-T.num(y.r)||x.p.last.localeCompare(y.p.last);};a.sort(f);g.sort(f);
