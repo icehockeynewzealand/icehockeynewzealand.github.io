@@ -154,9 +154,9 @@ section.first{padding-top:28px}
 .g3 .cpy em{display:none}
 /* on a phone the standings are a table, because nobody can read the graphic there. Never both */
 .fig .ph{display:none}
-/* two versions in one card: Standings 1 and 2, Scoring leaders top 10 and top 7 */
+/* Scoring leaders: the top 10 or the top 7 in one card */
 .lens{min-width:0;display:grid}
-.lens[data-n="10"] .n7,.lens[data-n="7"] .n10,.lens[data-n="1"] .n2,.lens[data-n="2"] .n1{display:none}
+.lens[data-n="10"] .n7,.lens[data-n="7"] .n10{display:none}
 .len{display:inline-flex;gap:6px;justify-self:start}
 .lens .fig figcaption{display:grid;grid-template-columns:1fr auto;align-items:center;gap:9px 14px}.lens .fig .cpy{grid-column:1/-1}
 .len button{font:inherit;font-size:14px;font-weight:700;line-height:1;color:var(--fg);background:none;border:1px solid rgba(255,255,255,.28);min-height:32px;padding:0 12px;cursor:pointer}

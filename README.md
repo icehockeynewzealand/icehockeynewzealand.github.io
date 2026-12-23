@@ -60,7 +60,6 @@ Each graphic has a live page and two PNG files. The names never change, so a swi
 | Graphic | Live page | PNG, in `/broadcast/graphics/png/` |
 |---|---|---|
 | Standings | `/broadcast/graphics/standings/nzihl/` | `standings-nzihl-1920.png` |
-| Standings 2 | `/broadcast/graphics/standings-2/nzihl/` | `standings-2-nzihl-1920.png` |
 | Scoring leaders | `/broadcast/graphics/scoring-leaders/nzihl/` | `scoring-leaders-nzihl-1920.png` |
 | Scoring leaders, top 7 | `/broadcast/graphics/scoring-leaders-7/nzihl/` | `scoring-leaders-7-nzihl-1920.png` |
 | Goaltenders | `/broadcast/graphics/goaltenders/nzihl/` | `goaltenders-nzihl-1920.png` |
@@ -70,8 +69,8 @@ Each graphic has a live page and two PNG files. The names never change, so a swi
 - Live pages are 1840 × 1000. Add `?size=1920` for the other size.
 - Team leaders shows seven skaters and two goalies. Scoring leaders shows ten skaters, or seven on its own page. More goals breaks a tie in points, and nothing else does. If a tie does not fit in the last places, those players share one row.
 - Live pages move, and the PNG files are still. The league graphics have slow bars behind them, all the same. On Team leaders the club watermark drifts along the slash. Add `?still=1` to stop the motion.
-- Standings and Standings 2 are the same picture. Only the way they come on is different. On Standings, the crests fall into place, last place first. On Standings 2, the rows drop in and stack up, last place first. Then the crests land on them, and the colour of each club runs along its row. This takes about three seconds. A page that holds the graphic in a frame can send it the message `play` to do it again.
-- Add `?crest=patch` to Standings or Standings 2 for the raised NZIHL crests.
+- On Standings, the rows drop in and stack up when the page opens, last place first. Then the crests land on them, and the colour of each club runs along its row. This takes about three seconds. A page that holds the graphic in a frame can send it the message `play` to do it again.
+- Add `?crest=patch` to Standings for the raised NZIHL crests.
 - A player with no photo in the Player Warehouse shows the jersey number.
 
 ## Roster PDFs

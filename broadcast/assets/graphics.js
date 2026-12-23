@@ -59,8 +59,8 @@ function standings(lg){
   rows.forEach(function(r,i){var c=by[r.team],y=308+i*(h+gap),nd=c.nudge,out=i+1>lg.spots,big=h>130?1.12:1;
     o+='<div class="rw" data-y="'+y+'" data-h="'+h+'" data-c="'+(c.cityDark||c.onDark)+'">'+base(y,h,i+1,Math.round(h*.46),out);
     var src=PATCH&&c.relief?'<img class="crest" src="'+H.root+'assets/graphics/patch/'+c.slug+'.png" alt="" style="width:150px;height:'+Math.round(h*.7)+'px">':crest(c,h*.78,150);
-    /* the crest is over the tile, not in it: on Standings it comes from above, and on Standings 2 the tile comes in empty (see entrance). .fall cuts it to the inside of the tile */
-    o+=plate(c,176,y,TW,h,'','-10px 18px')+'<div class="fall" style="'+s(h-4)+';--n:'+(n-1-i)+';position:absolute;left:178px;top:'+(y+2)+'px;width:'+(TW-4)+'px;height:'+(h-4)+'px"><div class="saCrest" style="height:100%;display:flex;align-items:center;justify-content:center;'+(nd?'transform:translate('+nd[0]+'px,'+nd[1]+'px)':'')+'">'+src+'</div></div>';
+    /* the crest is over the tile, not in it, because the tile comes in empty (see entrance). .fall cuts it to the inside of the tile */
+    o+=plate(c,176,y,TW,h,'','-10px 18px')+'<div class="fall" style="'+s(h-4)+';position:absolute;left:178px;top:'+(y+2)+'px;width:'+(TW-4)+'px;height:'+(h-4)+'px"><div class="saCrest" style="height:100%;display:flex;align-items:center;justify-content:center;'+(nd?'transform:translate('+nd[0]+'px,'+nd[1]+'px)':'')+'">'+src+'</div></div>';
     o+='<div style="position:absolute;left:430px;top:'+y+'px;height:'+h+'px;display:flex;flex-direction:column;justify-content:center"><div style="font-size:'+Math.round(23*big)+'px;font-weight:700;letter-spacing:.16em;color:'+(c.cityDark||c.onDark)+';text-transform:uppercase">'+esc(c.city)+'</div><div class="up fitx" data-w="410" style="font-size:'+Math.round(54*big)+'px;font-weight:800;line-height:1;transform:skewX(-12deg);transform-origin:0 100%;margin-top:4px"><span'+(c.wild?' class="wild"':'')+'>'+esc(c.nick)+'</span></div></div>';
     o+=cols.map(function(cc,j){var v=typeof cc[1]==='function'?cc[1](r):r[cc[1]];return fig(X(j),y,cw,h,v,j>4?38:j?46:42,j>4?500:j?800:500,j>4?'#C9CED6':'#fff');}).join('')+key(1590,y,170,h,r.pts,62);
     o+='</div>';
@@ -80,7 +80,7 @@ function face(p,w,h){var z=h/76;if(((H.person[p.p]||{}).images||{}).l3)return cu
 function nameLine(p,TT,x,y,h,w,z){return '<div class="fitx" data-w="'+w+'" style="position:absolute;left:'+x+'px;top:'+y+'px;height:'+h+'px;display:flex;align-items:center;gap:'+Math.round(14*z)+'px;white-space:nowrap">'+(TT?tiedName(TT,Math.round(38*z),'var(--lab)'):'<span class="up" style="font-size:'+Math.round(23*z)+'px;font-weight:400;color:var(--lab);width:'+Math.round(20*z)+'px;text-align:center">'+esc(p.pos||'G')+'</span><span class="up" style="font-size:'+Math.round(25*z)+'px;font-weight:600;color:#D3D7DD">'+esc(p.f)+'</span><span class="up sk" style="font-size:'+Math.round(38*z)+'px;font-weight:800">'+esc(p.l)+'</span>')+'</div>';}
 function clubTile(c,x,y,w,h){return plate(c,x,y,w,h,'<div class="scCrest" style="display:flex;align-items:center;'+nudge(c)+'">'+crest(c,Math.round(h*.74),Math.round(w*.62))+'</div>','-6px 10px');}
 function nudge(c){return c.nudge?'transform:translate('+c.nudge[0]/2+'px,'+c.nudge[1]/2+'px)':'';}
-/* How Standings 2 comes on, last place first. Each row comes out from behind the label strip with an empty tile, down the 12 degree slash line, and stops on the one before it. Then each crest comes down the same line, large and leaning 12 degrees, and stands up straight as it lands. The colour of the club runs along the row, behind the text. The playoff line comes last. Everything is in ms */
+/* How Standings comes on, last place first. Each row comes out from behind the label strip with an empty tile, down the 12 degree slash line, and stops on the one before it. Then each crest comes down the same line, large and leaning 12 degrees, and stands up straight as it lands. The colour of the club runs along the row, behind the text. The playoff line comes last. Everything is in ms */
 var ROW={land:800,step:150},CREST={wait:820,step:200,time:440,size:3.4,from:430},CHASE=824;
 function entrance(g){
   var old=g.querySelector('.fx'),fx=document.createElement('div'),b=g.getBoundingClientRect(),k=b.width/1840,rows=[].slice.call(g.querySelectorAll('.rw')),all=[],end=0;
@@ -168,7 +168,7 @@ var keep=person;person=function(x){var y=keep(x);y.l_=x.l;return y;};
 function fitText(root){root.querySelectorAll('.fitx').forEach(function(el){var w=+el.dataset.w,sw;el.style.whiteSpace='nowrap';if(el.style.display==='flex'){sw=el.scrollWidth;if(sw>w){el.style.transformOrigin='0 50%';el.style.transform='scale('+w/sw+')';}return;}if(!el.style.display)el.style.display='inline-block';var fs=parseFloat(getComputedStyle(el).fontSize),n=0;while(el.scrollWidth>w&&n<30){fs*=.94;el.style.fontSize=fs+'px';n++;}});}
 var kind=document.body.dataset.graphic,who=document.body.dataset.for,W=FULL?1920:1840,HT=FULL?1080:1000,html;
 var lg=H.leagues[who],club=by[who];
-html=kind==='standings'||kind==='standings-2'?standings(lg):kind==='scoring-leaders'?scorers(lg,10):kind==='scoring-leaders-7'?scorers(lg,7):kind==='goaltenders'?goalies(lg):teamLeaders(club);
+html=kind==='standings'?standings(lg):kind==='scoring-leaders'?scorers(lg,10):kind==='scoring-leaders-7'?scorers(lg,7):kind==='goaltenders'?goalies(lg):teamLeaders(club);
 document.title=H.GRAPHIC[kind]+', '+(kind==='team-leaders'?club.name:lg.code);
 if(Q.get('still'))document.body.classList.add('still');
 var st=document.createElement('div');st.className='stage'+(FULL?'':' r');st.innerHTML='<div class="g'+(FULL?' full':'')+'">'+html+'</div>';document.body.appendChild(st);
@@ -180,10 +180,10 @@ function size(){var k=Math.min(innerWidth/W,innerHeight/HT);
 }
 addEventListener('resize',size);size();fitText(st);
 (document.fonts&&document.fonts.ready||Promise.resolve()).then(function(){fitText(st);document.body.setAttribute('data-ready','1');
-  /* Standings and Standings 2 come on when every picture is there, or after three seconds. They do so again when a page around this one says "play", or when the page comes back into view */
-  var g=st.firstChild,two=kind==='standings-2',on=(two||kind==='standings')&&!Q.get('still')&&g.animate&&!(two&&matchMedia('(prefers-reduced-motion:reduce)').matches);
-  if(!on){g.classList.add('on');return;}
-  var play=two?function(){entrance(g);}:function(){st.classList.remove('go');void st.offsetWidth;st.classList.add('go');};
+  /* Standings comes on when every picture is there, or after three seconds. It does so again when a page around this one says "play", or when the page comes back into view */
+  var g=st.firstChild;
+  if(kind!=='standings'||Q.get('still')||!g.animate||matchMedia('(prefers-reduced-motion:reduce)').matches){g.classList.add('on');return;}
+  var play=function(){entrance(g);};
   Promise.race([new Promise(function(r){setTimeout(r,3000);}),Promise.all([].map.call(document.images,function(i){return i.decode?i.decode().catch(function(){}):0;}))]).then(play);
   addEventListener('message',function(e){if(e.data==='play')play();});
   document.addEventListener('visibilitychange',function(){if(!document.hidden)play();});
