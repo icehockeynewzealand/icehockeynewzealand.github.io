@@ -7641,32 +7641,7 @@
      "position": "F"
     }
    ],
-   "photos": [
-    {
-     "file": "photos-2027/zac-vince-26.jpg",
-     "width": 600,
-     "height": 750,
-     "season": 2026
-    }
-   ],
-   "images": {
-    "headshot": {
-     "file": "photos-2027/zac-vince-headshot.jpg",
-     "width": 294,
-     "height": 392
-    },
-    "banner": {
-     "file": "photos-2027/zac-vince-banner.png",
-     "width": 272,
-     "height": 168
-    },
-    "l3": {
-     "file": "photos-2027/zac-vince-l3.png",
-     "width": 440,
-     "height": 280,
-     "top": 44
-    }
-   }
+   "photos": []
   },
   {
    "slug": "sabine-vockins",
