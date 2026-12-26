@@ -331,9 +331,28 @@ dialog::backdrop{background:rgba(4,5,7,.8)}
 
 /* a club page is in the club's colour from top to bottom */
 .club-page{background:linear-gradient(180deg,color-mix(in srgb,var(--half) 62%,#0B0D11) 0,color-mix(in srgb,var(--half) 34%,#0B0D11) 1500px)}
+.club-page{min-height:100vh}
 .club-page .fig,.club-page .sr,.club-page th{background:rgba(255,255,255,.085)}
 .club-page .tw,.club-page .kv>div{background:rgba(0,0,0,.28)}
 .club-page .kv{background:rgba(255,255,255,.09)}
+/* club pages: two equal halves from top to bottom, and columns that stand in line */
+.club-page .duo.half{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 22px}
+.club-page #games{display:grid;gap:28px}.club-page #games>*,.club-page .duo.half>*{min-width:0}
+.club-page #games .sh{margin-bottom:12px}
+.club-page .figs.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 22px}
+.club-page .srs.c2{gap:4px 22px}
+.club-page .sr .d{width:80px;min-width:0;padding:0}
+.club-page .rz{width:90px;padding:0;gap:0}.club-page .rz .wl{width:42px;min-width:0;padding:4px 0 3px}.club-page .rz .sco{flex:1;text-align:center}
+.club-page .r2 table{table-layout:fixed}
+.club-page .r2 th.no,.club-page .r2 td.no{width:46px}.club-page .r2 .fc{width:76px}
+.club-page .r2 th{width:44px;padding-left:0;padding-right:0}.club-page .r2 th.l{width:auto;padding-left:5px}.club-page .r2 th.w{width:56px}.club-page .r2 th.z{width:62px}
+.club-page .r2 td:not(.nm){padding-left:0;padding-right:0}
+.club-page .r2 .st2 th.l,.club-page .r2 .st2 td.nm{padding-left:16px}.club-page .r2 .st2 td{height:52px}.club-page .r2 .st2 td.rl{padding-right:16px;text-align:right;color:var(--lab)}
+.club-page .r2 .st2 table{table-layout:auto}.club-page .r2 .st2 th{width:auto}
+/* a part of a pronunciation moves to the next line whole, and breaks at a hyphen only if it does not fit */
+.say .sw{display:inline-block;max-width:100%}
+.nil{color:var(--lab);opacity:.55;font-weight:500}
+.club-page .key{margin-top:14px;font-size:14px}
 .club-page td{border-color:rgba(255,255,255,.09)}
 .club-page .foot{border-color:rgba(255,255,255,.2)}
 .club-page .fig .btn.quiet{background:rgba(255,255,255,.16)}
@@ -358,7 +377,11 @@ dialog::backdrop{background:rgba(4,5,7,.8)}
  .menu[data-open]{display:block}
 }
 @media (max-width:1100px){.srs.c3,.g3.gfx{grid-template-columns:repeat(2,minmax(0,1fr))}.g3.gfx>:first-child{grid-column:1/-1}}
+@media (min-width:1270px){.club-page .fig .btn{padding:0 11px}.club-page .fig figcaption{gap:8px 10px}}
+@media (min-width:1001px) and (max-width:1180px){.club-page .r2 th{width:36px}.club-page .r2 th.no,.club-page .r2 td.no{width:38px}.club-page .r2 .fc{width:70px}.club-page .r2 th.w{width:46px}.club-page .r2 th.z{width:52px}.club-page .sr:has(.rz:nth-child(3)) .rs{flex-wrap:wrap;align-content:center;width:194px;flex:0 0 auto;padding-block:6px}}
 @media (max-width:1000px){
+ .club-page .duo.half,.club-page .figs.two,.club-page .srs.c2{grid-template-columns:minmax(0,1fr)}
+ .club-page .r2{gap:0}.club-page .r2 .more th{padding-top:0;padding-bottom:0;font-size:0;line-height:0;background:none}
  .duo,.duo.wide,.r2,.srs.c2{grid-template-columns:minmax(0,1fr)}
  .r2{gap:14px}
  .g3{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -427,6 +450,16 @@ dialog::backdrop{background:rgba(4,5,7,.8)}
  .club-cell{gap:8px}.club-cell .tile{--h:38px;width:54px}.club-cell .tile img{width:34px;height:28px}
  .tabs a{padding:0 15px;font-size:15px}
 }
+@media (max-width:760px){
+ .club-page .sr .d{width:61px}.club-page .rz{width:73px}.club-page .rz .wl{width:36px;font-size:13px}
+ .club-page .sr:has(.rz:nth-child(3)) .rs{flex-wrap:wrap;align-content:center;width:156px;flex:0 0 auto;padding-block:6px}
+ .club-page .r2 th{width:25px;font-size:13px}.club-page .r2 th.no,.club-page .r2 td.no{width:32px}.club-page .r2 th.ag,.club-page .r2 th.ps{width:30px}.club-page .r2 th.w{width:41px}.club-page .r2 th.z{width:38px}.club-page .r2 .gl th.z{width:46px}.club-page .r2 td.b{font-size:16px}
+ .club-page .r2 .st2 th.l,.club-page .r2 .st2 td.nm{padding-left:12px}.club-page .r2 .st2 td.rl{padding-right:12px}
+ .club-page .kit .acts{display:grid;width:100%;grid-template-columns:repeat(3,minmax(0,1fr))}.club-page .kit .acts:has(>:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}.club-page .kit .btn{padding:0 8px}
+ .club-page .kit .chips{display:grid;width:100%;grid-template-columns:repeat(3,minmax(0,1fr))}.club-page .kit .chip{padding-right:8px}
+}
+@media (max-width:380px){.club-page .rz{width:66px}.club-page .rz .wl{width:33px}.club-page .sr:has(.rz:nth-child(3)) .rs{width:142px}.club-page .sr .m{gap:7px;padding-right:3px}.club-page .sr .t b{font-size:15px;letter-spacing:-.025em}}
+@media (max-width:349px){.club-page .sr .rs,.club-page .sr:has(.rz:nth-child(3)) .rs{flex-wrap:wrap;align-content:center;width:72px;flex:0 0 auto;padding-block:5px}.club-page .sr .d{width:54px}.club-page .sr .tile{width:42px}.club-page .sr .t b{font-size:14px;letter-spacing:-.035em}.club-page .sr .m{gap:5px;padding-right:1px}}
 @media (max-width:420px){td .wl{min-width:31px;padding:4px 2px 3px}.tw .btn{padding:0 9px;font-size:14px}}
 @media (max-width:399px){.tw .btn{padding:0 7px;font-size:14px}.tw td,.tw th{padding-left:3px;padding-right:3px}th button{padding:0}td.nm small,td.nm{overflow-wrap:anywhere}.st td.b{font-size:17px}}
 @media (max-width:389px){.tb{padding:0 7px}.club-cell .tile{width:46px}.r2 td.no{width:30px}.sr .d,.sr .dg{min-width:48px}}

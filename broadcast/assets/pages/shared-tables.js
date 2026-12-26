@@ -49,7 +49,7 @@ T.clubSet=function(s,code){
   var g=s[0],home=g.home===code,o=H.by[home?g.away:g.home],done=g.homeGoals!=null,t='<b><i>'+(home?'v':'at')+'</i> '+esc(o.nick)+'</b>';
   if(!done)return '<div class="sr"><span class="m">'+H.tile(o)+'<span class="t">'+t+T.where(s)+'</span></span>'+T.dates(s)+'</div>';
   return '<div class="sr"><span class="m">'+H.tile(o)+'<span class="t">'+t+'<small>'+T.days(s)+(g.part==='playoffs'?', '+esc(T.stage(g)):g.part==='exhibition'?', exhibition':'')+'</small></span></span><span class="rs">'+s.map(function(x){
-    var r=T.outcome(x,code),b='<span class="wl'+(/W/.test(r)?' w':'')+'">'+r+'</span>'+(home?x.homeGoals+'-'+x.awayGoals:x.awayGoals+'-'+x.homeGoals);
+    var r=T.outcome(x,code),b='<span class="wl'+(/W/.test(r)?' w':'')+'">'+r+'</span>'+'<span class="sco">'+(home?x.homeGoals+'-'+x.awayGoals:x.awayGoals+'-'+x.homeGoals)+'</span>';
     return x.part==='exhibition'?'<span class="rz">'+b+'</span>':'<a class="rz" href="'+H.page('game','id='+x.id)+'" aria-label="Box score, '+H.date(x.date)+', '+r+'">'+b+'</a>';}).join('')+'</span></div>';
 };
 /* playoffs: one row for each series, newest first. The score has the home club first */
@@ -77,7 +77,7 @@ T.games=function(list){
 /* ---- players ---- */
 /* The player on I3, the headshot background in the style guide, with the head over the top edge, as on Team leaders. A player with no photo shows the crest */
 T.face=function(p,c){var f=(p.images||{}).banner;return '<span class="face'+(f?'':' none')+'"'+(f?'':' style="--c:'+c.tile+'"')+'><i class="sl"></i>'+(f?'<b><img src="'+H.pwRoot+f.file+'" alt="" loading="lazy"></b>':'<img class="crest" src="'+H.crest(c)+'" alt="" loading="lazy">')+'</span>';};
-T.say=function(p){return p.say?'<small class="say">'+esc(p.say)+(p.say_note?' ('+esc(p.say_note)+')':'')+'</small>':'';};
+T.say=function(p){return p.say?'<small class="say">'+esc(p.say).split(' ').map(function(w){return '<span class="sw">'+w+'</span>';}).join(' ')+(p.say_note?' ('+esc(p.say_note)+')':'')+'</small>':'';};
 T.num=function(r){return r.number==null?999:+r.number;};
 T.squad=function(code){var a=[],g=[],s=[];H.team(code).forEach(function(p){p.roles.forEach(function(r){if(r.team!==code)return;if(r.role==='player')(r.position==='G'?g:a).push({p:p,r:r});else s.push({p:p,r:r});});});var f=function(x,y){return T.num(x.r)-T.num(y.r)||x.p.last.localeCompare(y.p.last);};a.sort(f);g.sort(f);
   var k=function(z){var t=(z.r.title||'zz').toLowerCase();return z.r.role!=='coach'?9:/head/.test(t)&&!/assist/.test(t)?0:/assist/.test(t)?1:2;};s.sort(function(x,y){return k(x)-k(y)||x.p.last.localeCompare(y.p.last);});return{skaters:a,goalies:g,staff:s};};
