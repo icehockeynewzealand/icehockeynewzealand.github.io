@@ -358,6 +358,12 @@ dialog::backdrop{background:rgba(4,5,7,.8)}
 .club-page .key{margin-top:14px;font-size:14px}
 .club-page td{border-color:rgba(255,255,255,.09)}
 .club-page .foot{border-color:rgba(255,255,255,.2)}
+/* The two reds. Mixed with the dark base and a white veil, #550000 turns maroon, which is the Swarm's colour. So the Red Devils page is Devil Black with the half-dark red on the headings, and the Inferno page keeps its red clean */
+.club-page[data-for="red-devils"]{background:linear-gradient(180deg,#121317 0,#08090B 1200px)}
+.club-page[data-for="red-devils"] th{background:#550000;color:#fff}
+.club-page[data-for="inferno"]{background:linear-gradient(180deg,#2B0000 0,#160000 1500px)}
+.club-page[data-for="inferno"] .fig,.club-page[data-for="inferno"] .sr,.club-page[data-for="inferno"] th{background:#550000}
+.club-page[data-for="inferno"] td{border-color:rgba(255,120,100,.16)}
 .club-page .fig .btn.quiet{background:rgba(255,255,255,.16)}
 .club-page .fig .btn.quiet:hover{background:rgba(255,255,255,.28)}
 
