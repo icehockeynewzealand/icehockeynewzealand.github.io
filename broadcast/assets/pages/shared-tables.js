@@ -10,6 +10,9 @@ T.standings=function(lg){
 };
 T.outcome=function(g,code){var us=g.home===code?g.homeGoals:g.awayGoals,them=g.home===code?g.awayGoals:g.homeGoals;return us>them?(g.end==='REG'?'W':g.end==='OT'?'OTW':'SOW'):(g.end==='REG'?'L':g.end==='OT'?'OTL':'SOL');};
 
+/* the box with the outcome, in the colours of 2026: win, overtime or shootout win, overtime or shootout loss, loss */
+T.wl=function(r){return '<span class="wl '+(r.length===1?r:'ot'+r.slice(-1)).toLowerCase()+'">'+r+'</span>';};
+
 /* ---- sets: the games of the same two clubs in one weekend share a row. Home club first ---- */
 var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 var utc=function(d){return Date.parse(d+'T00:00:00Z');},gap=function(a,b){return Math.abs(Math.round((utc(b)-utc(a))/864e5));},dm=function(d){return +d.slice(8)+' '+MON[+d.slice(5,7)-1];};
@@ -49,7 +52,7 @@ T.clubSet=function(s,code){
   var g=s[0],home=g.home===code,o=H.by[home?g.away:g.home],done=g.homeGoals!=null,t='<b><i>'+(home?'v':'at')+'</i> '+esc(o.nick)+'</b>';
   if(!done)return '<div class="sr"><span class="m">'+H.tile(o)+'<span class="t">'+t+T.where(s)+'</span></span>'+T.dates(s)+'</div>';
   return '<div class="sr"><span class="m">'+H.tile(o)+'<span class="t">'+t+'<small>'+T.days(s)+(g.part==='playoffs'?', '+esc(T.stage(g)):g.part==='exhibition'?', exhibition':'')+'</small></span></span><span class="rs">'+s.map(function(x){
-    var r=T.outcome(x,code),b='<span class="wl'+(/W/.test(r)?' w':'')+'">'+r+'</span>'+'<span class="sco">'+(home?x.homeGoals+'-'+x.awayGoals:x.awayGoals+'-'+x.homeGoals)+'</span>';
+    var r=T.outcome(x,code),b=T.wl(r)+'<span class="sco">'+(home?x.homeGoals+'-'+x.awayGoals:x.awayGoals+'-'+x.homeGoals)+'</span>';
     return x.part==='exhibition'?'<span class="rz">'+b+'</span>':'<a class="rz" href="'+H.page('game','id='+x.id)+'" aria-label="Box score, '+H.date(x.date)+', '+r+'">'+b+'</a>';}).join('')+'</span></div>';
 };
 /* playoffs: one row for each series, newest first. The score has the home club first */

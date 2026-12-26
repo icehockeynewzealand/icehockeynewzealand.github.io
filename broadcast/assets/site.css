@@ -241,8 +241,11 @@ tr.cutline td{border-top:3px dashed rgba(228,231,235,.55)}
 .face>b{--e:calc(var(--up)*.2126);--s:calc(var(--h)*.2126);position:absolute;inset:0;clip-path:polygon(calc(var(--s) + var(--e)) calc(var(--up)*-1),calc(100% + var(--e)) calc(var(--up)*-1),calc(100% - var(--s)) 100%,0 100%)}
 .face>b img{position:absolute;left:50%;bottom:0;height:calc(var(--h) + var(--up));width:auto;max-width:none;transform:translateX(-50%)}
 .face.none>img{position:absolute;inset:0;margin:auto;max-width:62%;max-height:78%}
-.wl{display:inline-block;min-width:44px;padding:4px 6px 3px;font-size:14px;font-weight:800;line-height:1;background:#39414D;color:#fff;text-align:center}
-.wl.w{background:#E4E7EB;color:#0B0D11}
+.wl{display:inline-block;min-width:44px;padding:4px 6px 3px;font-size:14px;font-weight:800;line-height:1;background:linear-gradient(var(--t),var(--t)),#0E1115;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,currentColor 55%,transparent);text-align:center}
+.wl.w{--t:rgba(46,204,113,.16);color:#3EE382}
+.wl.otw{--t:rgba(163,230,53,.18);color:#BEF264}
+.wl.otl{--t:rgba(249,115,22,.18);color:#FB923C}
+.wl.l{--t:rgba(232,96,96,.18);color:#F87171}
 .box{display:inline-flex;align-items:center;min-height:32px;padding:0 6px;margin:-4px 0}
 /* a club's roster, in two columns */
 .r2{display:grid;gap:0 22px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
