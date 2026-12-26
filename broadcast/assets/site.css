@@ -333,9 +333,10 @@ dialog::backdrop{background:rgba(4,5,7,.8)}
 .foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 30px}
 
 /* a club page is in the club's colour from top to bottom */
-.club-page{background:linear-gradient(180deg,color-mix(in srgb,var(--half) 62%,#0B0D11) 0,color-mix(in srgb,var(--half) 34%,#0B0D11) 1500px)}
+/* The rows are the club's own dark colour, exact. The page is the same colour, darker. No white or grey is mixed in: that turned the colours grey, and the two reds maroon */
+.club-page{background:linear-gradient(180deg,color-mix(in srgb,var(--half) 50%,#000) 0,color-mix(in srgb,var(--half) 26%,#000) 1500px)}
 .club-page{min-height:100vh}
-.club-page .fig,.club-page .sr,.club-page th{background:rgba(255,255,255,.085)}
+.club-page .fig,.club-page .sr,.club-page th{background:var(--half);color:#fff}
 .club-page .tw,.club-page .kv>div{background:rgba(0,0,0,.28)}
 .club-page .kv{background:rgba(255,255,255,.09)}
 /* club pages: two equal halves from top to bottom, and columns that stand in line */
@@ -360,12 +361,9 @@ dialog::backdrop{background:rgba(4,5,7,.8)}
 .club-page .key{margin-top:14px;font-size:14px}
 .club-page td{border-color:rgba(255,255,255,.09)}
 .club-page .foot{border-color:rgba(255,255,255,.2)}
-/* The two reds. Mixed with the dark base and a white veil, #550000 turns maroon, which is the Swarm's colour. So the Red Devils page is Devil Black with the half-dark red on the headings, and the Inferno page keeps its red clean */
+/* The Red Devils are black with red, as on their graphics */
 .club-page[data-for="red-devils"]{background:linear-gradient(180deg,#121317 0,#08090B 1200px)}
-.club-page[data-for="red-devils"] th{background:#550000;color:#fff}
-.club-page[data-for="inferno"]{background:linear-gradient(180deg,#2B0000 0,#160000 1500px)}
-.club-page[data-for="inferno"] .fig,.club-page[data-for="inferno"] .sr,.club-page[data-for="inferno"] th{background:#550000}
-.club-page[data-for="inferno"] td{border-color:rgba(255,120,100,.16)}
+.club-page[data-for="red-devils"] .fig,.club-page[data-for="red-devils"] .sr{background:#202123}
 .club-page .fig .btn.quiet{background:rgba(255,255,255,.16)}
 .club-page .fig .btn.quiet:hover{background:rgba(255,255,255,.28)}
 
