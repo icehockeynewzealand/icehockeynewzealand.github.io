@@ -1,0 +1,168 @@
+{
+ "layout": "list",
+ "frame": "NZIHL",
+ "league": "NZIHL",
+ "seasons": "2005 to 2026",
+ "scope": "regular",
+ "title": "All-time points",
+ "left": "Career",
+ "columns": [
+  "GP",
+  "G",
+  "A"
+ ],
+ "key": "PTS",
+ "photo": false,
+ "rows": [
+  {
+   "rank": 1,
+   "club": "DUN",
+   "first": "Chris",
+   "last": "Eaden",
+   "cols": [
+    255,
+    264,
+    232
+   ],
+   "key": 496
+  },
+  {
+   "rank": 2,
+   "club": "DUN",
+   "first": "Paris",
+   "last": "Heyd",
+   "cols": [
+    209,
+    169,
+    186
+   ],
+   "key": 355
+  },
+  {
+   "rank": 3,
+   "club": "SCS",
+   "first": "Matthew",
+   "last": "Schneider",
+   "cols": [
+    138,
+    165,
+    159
+   ],
+   "key": 324
+  },
+  {
+   "rank": 4,
+   "club": "SCS",
+   "first": "Mike",
+   "last": "Mcrae",
+   "cols": [
+    106,
+    92,
+    184
+   ],
+   "key": 276
+  },
+  {
+   "rank": 5,
+   "club": "SCS",
+   "first": "Colin",
+   "last": "McIntosh",
+   "cols": [
+    99,
+    110,
+    165
+   ],
+   "key": 275
+  },
+  {
+   "rank": 6,
+   "club": "ADM",
+   "first": "Justin",
+   "last": "Daigle",
+   "cols": [
+    167,
+    76,
+    152
+   ],
+   "key": 228
+  },
+  {
+   "rank": 7,
+   "club": "CRD",
+   "first": "Brett",
+   "last": "Speirs",
+   "cols": [
+    152,
+    121,
+    100
+   ],
+   "key": 221
+  }
+ ],
+ "query": "WITH t AS (SELECT person_id, sum(gp) AS gp, sum(goals) AS g, sum(assists) AS a, arg_max(team_id, season_label) AS team_id FROM v_skater_season_default WHERE league_id = 1 AND scope = 'regular' GROUP BY person_id) SELECT rank() OVER (ORDER BY g + a DESC, g DESC) AS rk, tm.code, p.display_name, gp, g, a, g + a AS pts FROM t JOIN person p USING (person_id) JOIN team tm USING (team_id) ORDER BY rk, p.last_name LIMIT 7",
+ "result": [
+  {
+   "rk": 1,
+   "code": "DUN",
+   "display_name": "Chris Eaden",
+   "gp": 255,
+   "g": 264,
+   "a": 232,
+   "pts": 496
+  },
+  {
+   "rk": 2,
+   "code": "DUN",
+   "display_name": "Paris Heyd",
+   "gp": 209,
+   "g": 169,
+   "a": 186,
+   "pts": 355
+  },
+  {
+   "rk": 3,
+   "code": "SCS",
+   "display_name": "Matthew Schneider",
+   "gp": 138,
+   "g": 165,
+   "a": 159,
+   "pts": 324
+  },
+  {
+   "rk": 4,
+   "code": "SCS",
+   "display_name": "Mike Mcrae",
+   "gp": 106,
+   "g": 92,
+   "a": 184,
+   "pts": 276
+  },
+  {
+   "rk": 5,
+   "code": "SCS",
+   "display_name": "Colin McIntosh",
+   "gp": 99,
+   "g": 110,
+   "a": 165,
+   "pts": 275
+  },
+  {
+   "rk": 6,
+   "code": "ADM",
+   "display_name": "Justin Daigle",
+   "gp": 167,
+   "g": 76,
+   "a": 152,
+   "pts": 228
+  },
+  {
+   "rk": 7,
+   "code": "CRD",
+   "display_name": "Brett Speirs",
+   "gp": 152,
+   "g": 121,
+   "a": 100,
+   "pts": 221
+  }
+ ]
+}

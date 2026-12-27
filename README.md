@@ -42,6 +42,7 @@ Old addresses must keep working, so add the new name and keep the old one.
 |---|---|
 | `/broadcast/nzihl/`, `/broadcast/nzwihl/` | One league: its graphics, next games, clubs and 2026 playoffs |
 | `/broadcast/style-guide/` | The 2027 Broadcast Style Guide. This is the approved standard for every graphic |
+| `/broadcast/style-guide/graphics-kit.zip` | The graphics kit for an AI agent. `/broadcast/style-guide/graphics-kit/AGENTS.md` is its instructions. After a change in the folder `graphics-kit/`, make the zip again |
 | `/broadcast/schedule/` | The 2027 schedule |
 | `/broadcast/games/` | Every 2026 game |
 | `/broadcast/stats/` | Every player with a stat line, to sort. Add `?club=red-devils`, `?show=goalies` or `?part=playoffs` |

@@ -1,0 +1,81 @@
+{
+ "layout": "custom",
+ "draw": "custom.js",
+ "frame": "DUN",
+ "league": "NZIHL",
+ "seasons": "2026",
+ "scope": "regular",
+ "title": "Top five scorers",
+ "figures": [
+  41,
+  40,
+  30,
+  28,
+  17
+ ],
+ "bars": [
+  {
+   "first": "Luke",
+   "last": "Stegmann",
+   "v": 41
+  },
+  {
+   "first": "Cole",
+   "last": "Beckstead",
+   "v": 40
+  },
+  {
+   "first": "Samuel",
+   "last": "Loiselle",
+   "v": 30
+  },
+  {
+   "first": "Ian",
+   "last": "Audas",
+   "v": 28
+  },
+  {
+   "first": "Chris",
+   "last": "Eaden",
+   "v": 17
+  }
+ ],
+ "query": "SELECT p.display_name, s.gp, s.goals AS g, s.assists AS a, s.goals + s.assists AS pts FROM v_skater_season_default s JOIN person p USING (person_id) JOIN team tm USING (team_id) WHERE s.league_id = 1 AND s.season_label = '2026' AND s.scope = 'regular' AND tm.code = 'DUN' ORDER BY pts DESC, g DESC LIMIT 5",
+ "result": [
+  {
+   "display_name": "Luke Stegmann",
+   "gp": 16,
+   "g": 18,
+   "a": 23,
+   "pts": 41
+  },
+  {
+   "display_name": "Cole Beckstead",
+   "gp": 16,
+   "g": 15,
+   "a": 25,
+   "pts": 40
+  },
+  {
+   "display_name": "Samuel Loiselle",
+   "gp": 15,
+   "g": 13,
+   "a": 17,
+   "pts": 30
+  },
+  {
+   "display_name": "Ian Audas",
+   "gp": 16,
+   "g": 10,
+   "a": 18,
+   "pts": 28
+  },
+  {
+   "display_name": "Chris Eaden",
+   "gp": 14,
+   "g": 9,
+   "a": 8,
+   "pts": 17
+  }
+ ]
+}

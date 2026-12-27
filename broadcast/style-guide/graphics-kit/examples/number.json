@@ -1,0 +1,41 @@
+{
+ "layout": "number",
+ "frame": "SCS",
+ "league": "NZIHL",
+ "seasons": "2026",
+ "scope": "regular",
+ "title": "Perfect in goal",
+ "number": "8-0",
+ "caption": "Eight games, eight wins",
+ "player": {
+  "club": "SCS",
+  "first": "Joel",
+  "last": "Gerard"
+ },
+ "tiles": [
+  [
+   "Games",
+   8
+  ],
+  [
+   "Save percentage",
+   ".912"
+  ],
+  [
+   "Goals against average",
+   "2.87"
+  ]
+ ],
+ "query": "SELECT p.display_name, tm.code, s.gp, s.wins, s.losses, round(s.saves / s.shots_against, 3) AS sv_pct, round(s.goals_against * 3600.0 / s.minutes_seconds, 2) AS gaa FROM v_goalie_season s JOIN person p USING (person_id) JOIN team tm USING (team_id) WHERE s.league_id = 1 AND s.season_label = '2026' AND s.scope = 'regular' AND p.display_name = 'Joel Gerard'",
+ "result": [
+  {
+   "display_name": "Joel Gerard",
+   "code": "SCS",
+   "gp": 8,
+   "wins": 8,
+   "losses": 0,
+   "sv_pct": 0.912,
+   "gaa": 2.87
+  }
+ ]
+}

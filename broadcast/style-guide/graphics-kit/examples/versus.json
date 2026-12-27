@@ -1,0 +1,67 @@
+{
+ "layout": "versus",
+ "frame": "NZIHL",
+ "league": "NZIHL",
+ "seasons": "2026",
+ "scope": "regular",
+ "title": "Head to head",
+ "home": {
+  "club": "CRD",
+  "first": "Alex",
+  "last": "Gagnon"
+ },
+ "away": {
+  "club": "SCS",
+  "first": "Conner",
+  "last": "Jean"
+ },
+ "stats": [
+  [
+   "Games",
+   16,
+   14,
+   "none"
+  ],
+  [
+   "Goals",
+   31,
+   23
+  ],
+  [
+   "Assists",
+   16,
+   22
+  ],
+  [
+   "Points",
+   47,
+   45
+  ],
+  [
+   "Points a game",
+   "2.94",
+   "3.21"
+  ]
+ ],
+ "query": "SELECT p.display_name, tm.code, s.gp, s.goals AS g, s.assists AS a, s.goals + s.assists AS pts, round((s.goals + s.assists) / s.gp, 2) AS ppg FROM v_skater_season_default s JOIN person p USING (person_id) JOIN team tm USING (team_id) WHERE s.league_id = 1 AND s.season_label = '2026' AND s.scope = 'regular' AND p.display_name IN ('Alex Gagnon', 'Conner Jean')",
+ "result": [
+  {
+   "display_name": "Alex Gagnon",
+   "code": "CRD",
+   "gp": 16,
+   "g": 31,
+   "a": 16,
+   "pts": 47,
+   "ppg": 2.94
+  },
+  {
+   "display_name": "Conner Jean",
+   "code": "SCS",
+   "gp": 14,
+   "g": 23,
+   "a": 22,
+   "pts": 45,
+   "ppg": 3.21
+  }
+ ]
+}
