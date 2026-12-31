@@ -52,7 +52,7 @@ Old addresses must keep working, so add the new name and keep the old one.
 | `/broadcast/rosters/stampede-v-admirals-1/` | The roster for one game, home club first. `-1` is the first of their games at that home rink in the season, `-2` the second, and so on. The PDF is `/broadcast/rosters/stampede-v-admirals-1.pdf` |
 | `/broadcast/rosters/stampede-v-admirals/` | The roster for the next of those games. The PDF is `/broadcast/rosters/stampede-v-admirals.pdf` |
 | `/broadcast/rosters/red-devils.pdf` | The PDF for one club |
-| `/broadcast/rosters/live/#christchurch` | The live roster, for everybody: both teams with the goals, assists and penalties of the game that is on. The name after `#` is the rink. It only reads the score bug, and it has no link to Game Desk or the stream |
+| `/broadcast/rosters/live/#2027-nzihl-05` | The live roster, for everybody: choose a game and both rosters are there. On the day they fill with the goals, assists and penalties. The part after `#` is the `id` of the game in `fixtures.json`. A rink name (`#christchurch`) also works: it shows whatever is on there. It only reads the score bug, and it has no link to Game Desk or the stream |
 | `/broadcast/roster/` | A roster sheet for any one or two clubs |
 
 ## Graphics
