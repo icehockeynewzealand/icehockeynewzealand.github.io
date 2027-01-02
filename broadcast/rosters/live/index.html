@@ -395,7 +395,7 @@ async function choose(){const p=$('#pick');p.hidden=false;if(!games){p.replaceCh
  const put=(box,gs)=>{let d='';for(const g of gs){if(g.date!==d){d=g.date;box.append(el('h2',d===now?'now':'',(d===now?'Today, ':'')+dText(d,1)))}box.append(row(g))}};
  const next=all.filter(g=>g.date>=now),old=all.filter(g=>g.date<now);put(list,next);if(!next.length)list.append(el('p','',games.length?'There are no more games on the schedule.':'The schedule did not load. Check the internet, then try again.'));if(!games.length){games=null;const b=el('button','again','Try again');b.onclick=choose;list.append(b)}
  if(old.length){const d=el('details'),x=el('div','gs');d.append(el('summary','','Games before today ('+old.length+')'),x);put(x,old.reverse());list.append(d)}
- const b=el('a','bk','Rosters to print');b.href='../';const top=el('div','ph');top.append(el('h1','','Live roster'),el('p','','Which game?'),fb);if(S||F){const c=el('button','','Back');c.onclick=()=>{p.hidden=true};fb.append(c)}p.replaceChildren(top,list,b)}
+ const b=el('a','bk','Rosters to print');b.href='../';const top=el('div','ph');top.append(el('h1','','Live roster'),el('p','','Which game? These are the 2026 rosters. The 2027 rosters come later.'),fb);if(S||F){const c=el('button','','Back');c.onclick=()=>{p.hidden=true};fb.append(c)}p.replaceChildren(top,list,b)}
 addEventListener('hashchange',()=>location.reload());$('#rink').onclick=()=>{if($('#pick').hidden)choose();else $('#pick').hidden=true};
 async function start(){fit();tick();document.fonts.ready.then(fitNames);$('#rink').textContent='Change game';if(R){document.title='Live roster, '+R.name;link();return}
  if(GID){games=await schedule();F=games.find(g=>g.id===GID)||null}if(!F){choose();return}
